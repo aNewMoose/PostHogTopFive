@@ -1,0 +1,11 @@
+.DS_Store
+.env
+.env.*
+node_modules/
+
+# Local analysis inputs and planning artifacts are intentionally not published.
+/posthog/
+/research/
+/PLAN.md
+/instructions.md
+

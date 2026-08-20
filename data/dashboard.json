@@ -1,0 +1,158 @@
+{
+  "snapshot": {
+    "status": "Placeholder data",
+    "repository": "PostHog/posthog",
+    "headSha": "HEAD pending",
+    "from": null,
+    "through": null,
+    "totalCommits": null,
+    "dispositions": {
+      "reviewed": null,
+      "botOrMechanical": null,
+      "groupedIntoInitiatives": null
+    }
+  },
+  "methodology": {
+    "rubricVersion": "rubric-v1-placeholder",
+    "initiativeFormula": "round(100 * (4*kpi + 2*reach + 2*durability + complexity + operationalRisk) / 37)",
+    "engineerFormula": "round(0.60*S1 + 0.30*S2 + 0.10*S3)"
+  },
+  "engineers": [
+    {
+      "id": "candidate-a",
+      "rank": 1,
+      "name": "Candidate A",
+      "primaryArea": "Product area pending",
+      "primaryKpi": "KPI hypothesis pending",
+      "score": 86,
+      "confidence": "Medium",
+      "impactThesis": "Placeholder: summarize the most important durable outcome this engineer enabled and why it matters to PostHog."
+    },
+    {
+      "id": "candidate-b",
+      "rank": 2,
+      "name": "Candidate B",
+      "primaryArea": "Product area pending",
+      "primaryKpi": "KPI hypothesis pending",
+      "score": 57,
+      "confidence": "Medium",
+      "impactThesis": "Placeholder: connect shipped work to an expected product, revenue, retention, reliability, or efficiency outcome."
+    },
+    {
+      "id": "candidate-c",
+      "rank": 3,
+      "name": "Candidate C",
+      "primaryArea": "Product area pending",
+      "primaryKpi": "KPI hypothesis pending",
+      "score": 49,
+      "confidence": "Medium",
+      "impactThesis": "Placeholder: explain what changed for users or the business without relying on activity-volume metrics."
+    },
+    {
+      "id": "candidate-d",
+      "rank": 4,
+      "name": "Candidate D",
+      "primaryArea": "Product area pending",
+      "primaryKpi": "KPI hypothesis pending",
+      "score": 47,
+      "confidence": "Medium",
+      "impactThesis": "Placeholder: state the causal chain from implementation to a hypothesized company KPI."
+    },
+    {
+      "id": "candidate-e",
+      "rank": 5,
+      "name": "Candidate E",
+      "primaryArea": "Product area pending",
+      "primaryKpi": "KPI hypothesis pending",
+      "score": 44,
+      "confidence": "Medium",
+      "impactThesis": "Placeholder: highlight the strongest initiative, its reach, durability, and delivery challenge."
+    }
+  ],
+  "initiatives": [
+    {
+      "id": "initiative-a1",
+      "engineerId": "candidate-a",
+      "title": "Highest-impact initiative pending",
+      "productArea": "Analytics",
+      "kpiHypothesis": "Product adoption",
+      "causalChain": "Shipped capability → lower friction → more successful use",
+      "rationale": "Placeholder rationale grounded in the changed code and the user or business outcome it plausibly enables.",
+      "rubric": { "kpi": 5, "reach": 3, "durability": 3, "complexity": 3, "operationalRisk": 2 },
+      "score": 100,
+      "confidence": "Medium",
+      "evidenceLabel": "PR links pending",
+      "evidenceUrl": null
+    },
+    {
+      "id": "initiative-a2",
+      "engineerId": "candidate-a",
+      "title": "Second initiative pending",
+      "productArea": "Platform",
+      "kpiHypothesis": "Reliability and retention",
+      "causalChain": "Safer platform behavior → fewer failures → greater trust",
+      "rationale": "Placeholder rationale for a second independent initiative.",
+      "rubric": { "kpi": 4, "reach": 3, "durability": 3, "complexity": 2, "operationalRisk": 2 },
+      "score": 86,
+      "confidence": "Medium",
+      "evidenceLabel": "PR links pending",
+      "evidenceUrl": null
+    },
+    {
+      "id": "initiative-b1",
+      "engineerId": "candidate-b",
+      "title": "Highest-impact initiative pending",
+      "productArea": "Data infrastructure",
+      "kpiHypothesis": "Gross margin",
+      "causalChain": "More efficient processing → lower service cost → better margin",
+      "rationale": "Placeholder rationale based on system behavior rather than lines changed.",
+      "rubric": { "kpi": 5, "reach": 2, "durability": 3, "complexity": 3, "operationalRisk": 2 },
+      "score": 95,
+      "confidence": "Medium",
+      "evidenceLabel": "PR links pending",
+      "evidenceUrl": null
+    },
+    {
+      "id": "initiative-c1",
+      "engineerId": "candidate-c",
+      "title": "Highest-impact initiative pending",
+      "productArea": "Session replay",
+      "kpiHypothesis": "Paid conversion",
+      "causalChain": "Clearer customer value → stronger activation → paid conversion",
+      "rationale": "Placeholder rationale describing the expected magnitude and affected users.",
+      "rubric": { "kpi": 4, "reach": 3, "durability": 2, "complexity": 3, "operationalRisk": 1 },
+      "score": 81,
+      "confidence": "Low",
+      "evidenceLabel": "PR links pending",
+      "evidenceUrl": null
+    },
+    {
+      "id": "initiative-d1",
+      "engineerId": "candidate-d",
+      "title": "Highest-impact initiative pending",
+      "productArea": "Error tracking",
+      "kpiHypothesis": "Customer retention",
+      "causalChain": "Faster issue resolution → healthier products → greater retention",
+      "rationale": "Placeholder rationale that will be replaced after code review.",
+      "rubric": { "kpi": 4, "reach": 2, "durability": 3, "complexity": 1, "operationalRisk": 2 },
+      "score": 78,
+      "confidence": "Medium",
+      "evidenceLabel": "PR links pending",
+      "evidenceUrl": null
+    },
+    {
+      "id": "initiative-e1",
+      "engineerId": "candidate-e",
+      "title": "Highest-impact initiative pending",
+      "productArea": "Developer experience",
+      "kpiHypothesis": "Engineering velocity",
+      "causalChain": "Reusable tooling → faster safe delivery → more product value",
+      "rationale": "Placeholder rationale for durable internal leverage.",
+      "rubric": { "kpi": 3, "reach": 3, "durability": 3, "complexity": 2, "operationalRisk": 1 },
+      "score": 73,
+      "confidence": "High",
+      "evidenceLabel": "PR links pending",
+      "evidenceUrl": null
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="A transparent, evidence-backed view of engineering impact at PostHog."
+        />
+        <title>PostHog Engineering Impact</title>
+        <link rel="stylesheet" href="styles.css" />
+        <script src="app.js" defer></script>
+    </head>
+    <body>
+        <header class="site-header">
+            <a class="brand" href="#dashboard" aria-label="Engineering impact dashboard home">
+                <span class="brand-mark" aria-hidden="true">P5</span>
+                <span>
+                    <strong>Engineering impact</strong>
+                    <small>PostHog · trailing 90 days</small>
+                </span>
+            </a>
+
+            <nav class="view-tabs" aria-label="Dashboard views">
+                <button class="view-tab is-active" type="button" data-view="dashboard">Dashboard</button>
+                <button class="view-tab" type="button" data-view="data">Evidence</button>
+                <button class="view-tab" type="button" data-view="methodology">Methodology</button>
+            </nav>
+
+            <a class="repo-link" href="https://github.com/aNewMoose/PostHogTopFive" target="_blank" rel="noreferrer">
+                View source <span aria-hidden="true">↗</span>
+            </a>
+        </header>
+
+        <main>
+            <div id="loading-state" class="state-message">Loading dashboard data…</div>
+            <div id="error-state" class="state-message state-message--error" hidden></div>
+
+            <section id="dashboard-view" class="view" data-view-panel="dashboard" hidden>
+                <div class="status-strip">
+                    <span class="status-pill"><span class="status-dot"></span><span id="dataset-status">Placeholder data</span></span>
+                    <span id="coverage-summary">Coverage pending</span>
+                    <span id="snapshot-summary">Snapshot pending</span>
+                </div>
+
+                <div class="hero-copy">
+                    <div>
+                        <p class="eyebrow">Expected company impact, not activity</p>
+                        <h1>Five engineers whose work may have mattered most.</h1>
+                    </div>
+                    <p class="hero-note">
+                        Ranked from shipped initiatives, hypothesized KPI leverage, and code evidence.
+                        Counts of commits, PRs, reviews, and lines changed do not affect the score.
+                    </p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <section class="ranking-panel" aria-labelledby="ranking-title">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="section-label">Executive view</p>
+                                <h2 id="ranking-title">Top five</h2>
+                            </div>
+                            <span class="hint">Select an engineer for evidence</span>
+                        </div>
+                        <ol id="engineer-ranking" class="ranking-list"></ol>
+                    </section>
+
+                    <aside id="engineer-detail" class="detail-panel" aria-live="polite"></aside>
+                </div>
+
+                <div class="method-note">
+                    <strong>How to read this</strong>
+                    <span>Scores are deterministic calculations over frozen, evidence-backed rubric judgments.</span>
+                    <button type="button" data-switch-view="methodology">See the complete method <span aria-hidden="true">→</span></button>
+                </div>
+            </section>
+
+            <section id="data-view" class="view" data-view-panel="data" hidden>
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">Audit the ranking</p>
+                        <h1>Initiative evidence</h1>
+                        <p>Every scored judgment stays attached to the code and causal KPI hypothesis behind it.</p>
+                    </div>
+                    <button id="download-csv" class="secondary-button" type="button">Download CSV</button>
+                </div>
+
+                <div class="filters" aria-label="Evidence filters">
+                    <label class="search-field">
+                        <span class="sr-only">Search evidence</span>
+                        <span aria-hidden="true">⌕</span>
+                        <input id="evidence-search" type="search" placeholder="Search engineer, initiative, or rationale" />
+                    </label>
+                    <label>
+                        <span class="sr-only">Filter by product</span>
+                        <select id="product-filter"><option value="">All products</option></select>
+                    </label>
+                    <label>
+                        <span class="sr-only">Filter by KPI</span>
+                        <select id="kpi-filter"><option value="">All KPI hypotheses</option></select>
+                    </label>
+                    <span id="result-count" class="result-count"></span>
+                </div>
+
+                <div class="table-shell">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Engineer / initiative</th>
+                                <th>Product</th>
+                                <th>KPI hypothesis</th>
+                                <th>Rubric</th>
+                                <th class="number-cell">Score</th>
+                                <th>Confidence</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody id="evidence-rows"></tbody>
+                    </table>
+                    <div id="empty-evidence" class="empty-state" hidden>No initiatives match these filters.</div>
+                </div>
+            </section>
+
+            <section id="methodology-view" class="view" data-view-panel="methodology" hidden>
+                <div class="page-heading methodology-heading">
+                    <div>
+                        <p class="eyebrow">Transparent by design</p>
+                        <h1>What “impact” means here</h1>
+                        <p>Impact is a reasoned estimate of durable company value—not a measurement of developer activity.</p>
+                    </div>
+                    <span id="rubric-version" class="version-chip">Rubric pending</span>
+                </div>
+
+                <div class="methodology-grid">
+                    <article class="method-card method-card--primary">
+                        <span class="method-number">01</span>
+                        <h2>Score initiatives, not commits</h2>
+                        <p>Related changes are grouped into a coherent outcome so splitting work into more commits cannot improve rank.</p>
+                    </article>
+                    <article class="method-card">
+                        <span class="method-number">02</span>
+                        <h2>Connect work to outcomes</h2>
+                        <p>Each initiative states a product area, a hypothesized KPI, and the causal chain connecting code to company value.</p>
+                    </article>
+                    <article class="method-card">
+                        <span class="method-number">03</span>
+                        <h2>Keep the evidence attached</h2>
+                        <p>Scores retain their rubric breakdown, confidence, rationale, and links to the underlying shipped changes.</p>
+                    </article>
+                </div>
+
+                <div class="formula-panel">
+                    <div>
+                        <p class="section-label">Initiative score</p>
+                        <code>100 × (4K + 2R + 2D + C + O) ÷ 37</code>
+                    </div>
+                    <dl class="formula-key">
+                        <div><dt>K · 0–5</dt><dd>Expected KPI effect</dd></div>
+                        <div><dt>R · 0–3</dt><dd>Reach</dd></div>
+                        <div><dt>D · 0–3</dt><dd>Durability / leverage</dd></div>
+                        <div><dt>C · 0–3</dt><dd>Technical difficulty</dd></div>
+                        <div><dt>O · 0–2</dt><dd>Operational risk</dd></div>
+                    </dl>
+                    <div class="engineer-formula">
+                        <p class="section-label">Engineer score</p>
+                        <code>60% × S₁ + 30% × S₂ + 10% × S₃</code>
+                        <p>The three strongest independent initiatives reward repeated impact without rewarding volume.</p>
+                    </div>
+                </div>
+
+                <div class="caveat-panel">
+                    <strong>Important limitation</strong>
+                    <p>PostHog telemetry and internal goals are unavailable. KPI relationships are explicitly labeled hypotheses, and confidence is shown separately from rank.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <span>Built from public Git history.</span>
+            <span id="footer-snapshot">Snapshot pending</span>
+        </footer>
+    </body>
+</html>
+
