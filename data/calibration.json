@@ -1,0 +1,44 @@
+{
+  "calibration_version": "calibration-v1",
+  "registered_before_final_aggregation": true,
+  "quality_gates": {
+    "screening_recall_minimum": 0.9,
+    "high_impact_misses_allowed": 0,
+    "mean_absolute_dimension_error_maximum": 0.75
+  },
+  "models": [
+    {
+      "model": "gpt-5.6-luna",
+      "reasoning": "high",
+      "screening_recall": 1.0,
+      "high_impact_misses": 0,
+      "mean_absolute_dimension_error": 0.325,
+      "latency_seconds": null,
+      "cost_usd": null
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "reasoning": "high",
+      "screening_recall": 1.0,
+      "high_impact_misses": 0,
+      "mean_absolute_dimension_error": 0.0,
+      "latency_seconds": null,
+      "cost_usd": null
+    }
+  ],
+  "measurement_note": "The agent runtime did not expose per-agent token cost or wall-clock latency, so those fields are preserved as unavailable rather than estimated.",
+  "set": [
+    {"commit_id":"75193ee182145ca6894255cfa58dd4a69c1e8c53","stratum":"small high-risk shared fix","human_retain":true,"human_dimensions":[1,1,1,2],"luna":{"retain":true,"dimensions":[3,3,2,2]},"terra":{"retain":true,"dimensions":[1,1,1,2]}},
+    {"commit_id":"ae1e6cd4eecd8ab084bc3c2e06f5d121c17d5b4c","stratum":"shared system","human_retain":true,"human_dimensions":[1,2,2,3],"luna":{"retain":true,"dimensions":[3,3,2,3]},"terra":{"retain":true,"dimensions":[1,2,2,3]}},
+    {"commit_id":"9e4a7eb522cf483c7c29a937b34f72189f1ee78d","stratum":"security","human_retain":true,"human_dimensions":[1,3,3,3],"luna":{"retain":true,"dimensions":[1,3,3,3]},"terra":{"retain":true,"dimensions":[1,3,3,3]}},
+    {"commit_id":"b097fdfe76f610e7420543a9b4130636fa81460d","stratum":"data integrity","human_retain":true,"human_dimensions":[2,1,3,2],"luna":{"retain":true,"dimensions":[2,2,3,3]},"terra":{"retain":true,"dimensions":[2,1,3,2]}},
+    {"commit_id":"59b4ee8acdcbf2f055a4b8ef9ae9de562f15263f","stratum":"developer tooling","human_retain":false,"human_dimensions":[0,0,0,2],"luna":{"retain":false,"dimensions":[0,0,1,2]},"terra":{"retain":false,"dimensions":[0,0,0,2]}},
+    {"commit_id":"a2427a0a4b762538f7e63c6e1842b0751f0845ce","stratum":"migration-only","human_retain":false,"human_dimensions":[0,0,0,1],"luna":{"retain":false,"dimensions":[0,1,0,1]},"terra":{"retain":false,"dimensions":[0,0,0,1]}},
+    {"commit_id":"e4cf851a481d7d360122cf765cabb1f99ae0f1d4","stratum":"bot product fix","human_retain":true,"human_dimensions":[1,1,1,1],"luna":{"retain":true,"dimensions":[1,1,1,1]},"terra":{"retain":true,"dimensions":[1,1,1,1]},"attribution_disposition":"excluded_bot"},
+    {"commit_id":"c488f16911d0be6bf7b629897bd471ae64cd988e","stratum":"cosmetic product UI","human_retain":false,"human_dimensions":[0,1,0,1],"luna":{"retain":false,"dimensions":[0,1,0,1]},"terra":{"retain":false,"dimensions":[0,1,0,1]}},
+    {"commit_id":"d423db23c0914bec666a7a9233428dcac7733424","stratum":"product KPI diagnostic","human_retain":true,"human_dimensions":[2,1,2,2],"luna":{"retain":true,"dimensions":[3,1,2,2]},"terra":{"retain":true,"dimensions":[2,1,2,2]}},
+    {"commit_id":"88df11ce27a72bb607cb55948f3db5253ca62577","stratum":"security follow-up","human_retain":true,"human_dimensions":[1,2,3,3],"luna":{"retain":true,"dimensions":[1,2,3,3]},"terra":{"retain":true,"dimensions":[1,2,3,3]},"grouping_note":"Correlated with and grouped into the leaked-credential revocation initiative."}
+  ],
+  "result": "passed",
+  "routing_decision": "Use Luna for high-recall screening, Terra for independent conservative scoring, and Sol for all material disagreement and the top-eight boundary."
+}

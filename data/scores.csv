@@ -1,0 +1,20 @@
+rank,engineer,aggregate_score,initiative,person_score,share,kpi,grade
+1,Matt Brooker,77,OAuth server-side scope ceiling,89.0,1.0,Healthy customer workload rate,D
+2,Tom Piccirello,70,Leaked-credential self-revocation,81.0,1.0,Healthy customer workload rate,D
+3,Carlos Marchal,68,Shared 204/205 API parsing,78.0,1.0,Healthy customer workload rate,D
+3,Yasen,68,Scoped-token tenant boundary,78.0,1.0,Healthy customer workload rate,D
+5,Alex Lider,66,RBAC effective-access correctness,75.65,0.85,Healthy customer workload rate,D
+6,Phil Haack,64,"Feature-flag evaluation, cache, and lifecycle consistency",74.0,1.0,Healthy customer workload rate,D
+7,Sandy Spicer,49,Large-result query-cache storage,56.7,0.7,Healthy customer workload rate,D
+8,Eli Reisman,48,Capture rate-limiter bounds,55.5,0.75,Healthy customer workload rate,D
+9,Daniel RC,46,Warehouse CDC correctness and recovery,52.65,0.65,Healthy customer workload rate,D
+10,Tom Owers,44,Warehouse source catalog expansion,48.0,1.0,Multi-product context organizations,D
+10,Tom Owers,44,Warehouse CDC correctness and recovery,28.35,0.35,Healthy customer workload rate,D
+11,Robbie,38,Replay anonymizer replacement and library,44.0,1.0,Validated assisted-iteration outcomes,D
+12,José Sequeira,31,"Personhog lifecycle, coordination, and recovery",35.6,0.4,Healthy customer workload rate,D
+12,Zach Brown,31,"Personhog lifecycle, coordination, and recovery",35.6,0.4,Healthy customer workload rate,D
+14,Paweł Ledwoń,16,Capture rate-limiter bounds,18.5,0.25,Healthy customer workload rate,D
+15,Nick Best,15,"Personhog lifecycle, coordination, and recovery",17.8,0.2,Healthy customer workload rate,D
+16,Andy Zhao,14,Large-result query-cache storage,16.2,0.2,Healthy customer workload rate,D
+17,Reece Jones,12,RBAC effective-access correctness,13.35,0.15,Healthy customer workload rate,D
+18,Paul D'Ambra,7,Large-result query-cache storage,8.1,0.1,Healthy customer workload rate,D

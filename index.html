@@ -8,6 +8,7 @@
             content="A transparent, evidence-backed view of engineering impact at PostHog."
         />
         <title>PostHog Engineering Impact</title>
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f6c344'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial' font-size='22' font-weight='700' fill='%2317202a'%3EP5%3C/text%3E%3C/svg%3E" />
         <link rel="stylesheet" href="styles.css" />
         <script src="app.js" defer></script>
     </head>
@@ -38,18 +39,19 @@
 
             <section id="dashboard-view" class="view" data-view-panel="dashboard" hidden>
                 <div class="status-strip">
-                    <span class="status-pill"><span class="status-dot"></span><span id="dataset-status">Placeholder data</span></span>
+                    <span class="status-pill"><span class="status-dot"></span><span id="dataset-status">Analysis frozen</span></span>
                     <span id="coverage-summary">Coverage pending</span>
                     <span id="snapshot-summary">Snapshot pending</span>
+                    <span id="sensitivity-summary">Sensitivity pending</span>
                 </div>
 
                 <div class="hero-copy">
                     <div>
-                        <p class="eyebrow">Expected company impact, not activity</p>
-                        <h1>Five engineers whose work may have mattered most.</h1>
+                        <p class="eyebrow">Evidence-backed impact potential, not activity</p>
+                        <h1>Who are the top five—and why?</h1>
                     </div>
                     <p class="hero-note">
-                        Ranked from shipped initiatives, hypothesized KPI leverage, and code evidence.
+                        Ranked from grouped initiatives, hypothesized KPI leverage, and inspected code evidence.
                         Counts of commits, PRs, reviews, and lines changed do not affect the score.
                     </p>
                 </div>
@@ -83,7 +85,10 @@
                         <h1>Initiative evidence</h1>
                         <p>Every scored judgment stays attached to the code and causal KPI hypothesis behind it.</p>
                     </div>
-                    <button id="download-csv" class="secondary-button" type="button">Download CSV</button>
+                    <div class="download-actions">
+                        <a class="secondary-button" href="data/dashboard.json" download>Download JSON</a>
+                        <button id="download-csv" class="secondary-button" type="button">Download CSV</button>
+                    </div>
                 </div>
 
                 <div class="filters" aria-label="Evidence filters">
@@ -93,12 +98,24 @@
                         <input id="evidence-search" type="search" placeholder="Search engineer, initiative, or rationale" />
                     </label>
                     <label>
+                        <span class="sr-only">Filter by engineer</span>
+                        <select id="engineer-filter"><option value="">All engineers</option></select>
+                    </label>
+                    <label>
                         <span class="sr-only">Filter by product</span>
                         <select id="product-filter"><option value="">All products</option></select>
                     </label>
                     <label>
                         <span class="sr-only">Filter by KPI</span>
                         <select id="kpi-filter"><option value="">All KPI hypotheses</option></select>
+                    </label>
+                    <label>
+                        <span class="sr-only">Filter by evidence grade</span>
+                        <select id="grade-filter"><option value="">All evidence grades</option></select>
+                    </label>
+                    <label>
+                        <span class="sr-only">Filter by measurement state</span>
+                        <select id="measurement-filter"><option value="">All measurement states</option></select>
                     </label>
                     <span id="result-count" class="result-count"></span>
                 </div>
@@ -110,9 +127,9 @@
                                 <th>Engineer / initiative</th>
                                 <th>Product</th>
                                 <th>KPI hypothesis</th>
-                                <th>Rubric</th>
-                                <th class="number-cell">Score</th>
-                                <th>Confidence</th>
+                                <th>Rubric / credit</th>
+                                <th class="number-cell">Potential</th>
+                                <th>State / confidence</th>
                                 <th>Evidence</th>
                             </tr>
                         </thead>
@@ -127,7 +144,7 @@
                     <div>
                         <p class="eyebrow">Transparent by design</p>
                         <h1>What “impact” means here</h1>
-                        <p>Impact is a reasoned estimate of durable company value—not a measurement of developer activity.</p>
+                        <p>Impact potential is a reasoned estimate of durable company value—not realized KPI movement or developer activity.</p>
                     </div>
                     <span id="rubric-version" class="version-chip">Rubric pending</span>
                 </div>
@@ -140,38 +157,37 @@
                     </article>
                     <article class="method-card">
                         <span class="method-number">02</span>
-                        <h2>Connect work to outcomes</h2>
-                        <p>Each initiative states a product area, a hypothesized KPI, and the causal chain connecting code to company value.</p>
+                        <h2>Verify a bounded causal path</h2>
+                        <p>Each initiative states a behavioral predicate and typed path from changed code to workload, product, and KPI hypothesis.</p>
                     </article>
                     <article class="method-card">
                         <span class="method-number">03</span>
-                        <h2>Keep the evidence attached</h2>
-                        <p>Scores retain their rubric breakdown, confidence, rationale, and links to the underlying shipped changes.</p>
+                        <h2>Allocate shared credit once</h2>
+                        <p>Contribution shares sum to one. Correlated feature chains cannot occupy several independent scoring slots.</p>
                     </article>
                 </div>
 
                 <div class="formula-panel">
                     <div>
                         <p class="section-label">Initiative score</p>
-                        <code>100 × (4K + 2R + 2D + C + O) ÷ 37</code>
+                        <code>100 × (3×K + 2×B + 2×O + L) ÷ 27</code>
                     </div>
                     <dl class="formula-key">
-                        <div><dt>K · 0–5</dt><dd>Expected KPI effect</dd></div>
-                        <div><dt>R · 0–3</dt><dd>Reach</dd></div>
-                        <div><dt>D · 0–3</dt><dd>Durability / leverage</dd></div>
-                        <div><dt>C · 0–3</dt><dd>Technical difficulty</dd></div>
-                        <div><dt>O · 0–2</dt><dd>Operational risk</dd></div>
+                        <div><dt>K · 0–4</dt><dd>KPI directness</dd></div>
+                        <div><dt>B · 0–3</dt><dd>Verified system breadth</dd></div>
+                        <div><dt>O · 0–3</dt><dd>Outcome depth</dd></div>
+                        <div><dt>L · 0–3</dt><dd>Durability / leverage</dd></div>
                     </dl>
                     <div class="engineer-formula">
                         <p class="section-label">Engineer score</p>
-                        <code>60% × S₁ + 30% × S₂ + 10% × S₃</code>
-                        <p>The three strongest independent initiatives reward repeated impact without rewarding volume.</p>
+                        <code>(S₁ + .10S₂ + .05S₃) ÷ 1.15</code>
+                        <p>Scores use each person’s three strongest independent, share-adjusted initiatives. Missing initiatives are zero.</p>
                     </div>
                 </div>
 
                 <div class="caveat-panel">
                     <strong>Important limitation</strong>
-                    <p>PostHog telemetry and internal goals are unavailable. KPI relationships are explicitly labeled hypotheses, and confidence is shown separately from rank.</p>
+                    <p>PostHog telemetry and internal goals are unavailable. Grade-D results describe potential reach through verified systems; missing telemetry means “not measured,” never “no impact.”</p>
                 </div>
             </section>
         </main>
@@ -182,4 +198,3 @@
         </footer>
     </body>
 </html>
-

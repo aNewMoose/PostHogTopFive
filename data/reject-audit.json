@@ -1,0 +1,18 @@
+{
+  "audit_version":"reject-audit-v1",
+  "sampling":"Stratified across product UI, shared frontend, AI, migrations, CI, local developer tooling, and infrastructure authors.",
+  "sample":[
+    {"commit_id":"f4b76fd0fc10bb1f51115616b3f411dda99daf41","stratum":"product UI","decision":"confirmed rejection","reason":"Bounded footer visibility fix; no evidence of meaningful completion, reliability, or KPI mechanism."},
+    {"commit_id":"d5945bfda66e4541aa2836fd34a2f3bda6e1f631","stratum":"AI product UI","decision":"confirmed rejection","reason":"Button-local spinner correction is bounded interface clarity, not a supported outcome-depth nomination."},
+    {"commit_id":"93874a120d70ce890afe6516320305f87502da1f","stratum":"desktop UI","decision":"confirmed rejection","reason":"Control spacing only."},
+    {"commit_id":"c488f16911d0be6bf7b629897bd471ae64cd988e","stratum":"cosmetic UI","decision":"confirmed rejection","reason":"Label/spacing adjustment only; calibration reviewers agreed."},
+    {"commit_id":"d89dfec6dc9faf90ddc363f7148800df435a5ef1","stratum":"AI documentation/setup","decision":"confirmed rejection","reason":"Setup/documentation change lacks a verified customer runtime outcome path."},
+    {"commit_id":"1660f2a391b80aa9284f5c6ad7b404eaaf9ffc9f","stratum":"cleanup","decision":"confirmed rejection","reason":"Removes a completed migration banner; no surviving outcome beyond cleanup."},
+    {"commit_id":"c4c1b930a1a2d52db849c61e1b73586289b8c352","stratum":"CI reliability","decision":"confirmed rejection","reason":"Developer delivery infrastructure only; technical value remains visible but does not enter the frozen customer KPI rank."},
+    {"commit_id":"370bdc8a842184cd83d91e105f5b128214ceb43f","stratum":"local environment","decision":"confirmed rejection","reason":"Developer-environment dependency fix with no customer runtime path."},
+    {"commit_id":"59b4ee8acdcbf2f055a4b8ef9ae9de562f15263f","stratum":"developer tooling","decision":"confirmed rejection","reason":"Well-tested browser login for Hogli, but calibration found no verified customer workload/KPI path."},
+    {"commit_id":"a2427a0a4b762538f7e63c6e1842b0751f0845ce","stratum":"migration/generated contracts","decision":"confirmed rejection","reason":"Adds an integration enum/migration without inspected customer workflow behavior; grade E for nomination."}
+  ],
+  "plausible_high_impact_misses":0,
+  "repeat_screening_required":false
+}

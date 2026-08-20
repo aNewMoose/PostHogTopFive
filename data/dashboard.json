@@ -1,158 +1,3836 @@
 {
   "snapshot": {
-    "status": "Placeholder data",
     "repository": "PostHog/posthog",
-    "headSha": "HEAD pending",
-    "from": null,
-    "through": null,
-    "totalCommits": null,
-    "dispositions": {
-      "reviewed": null,
-      "botOrMechanical": null,
-      "groupedIntoInitiatives": null
+    "repository_url": "https://github.com/PostHog/posthog",
+    "head_sha": "6bc0bf2a1b4019771296528cc8e1766b6648fa85",
+    "window_start": "2026-05-22T05:23:14Z",
+    "window_end": "2026-08-20T05:23:14Z",
+    "window_basis": "Trailing 90 days in UTC, frozen at analysis start and evaluated by committer timestamp.",
+    "rubric_version": "impact-rubric-v1",
+    "prompt_versions": [
+      "screening-v1",
+      "scoring-v1",
+      "adjudication-v1"
+    ],
+    "registered_dimension_weights": {
+      "directness": 3,
+      "breadth": 2,
+      "depth": 2,
+      "durability": 1
+    },
+    "registered_aggregation_weights": {
+      "S1": 1,
+      "S2": 0.1,
+      "S3": 0.05
+    },
+    "models": [
+      {
+        "role": "screening",
+        "model": "gpt-5.6-luna",
+        "reasoning": "high"
+      },
+      {
+        "role": "independent_review",
+        "model": "gpt-5.6-terra",
+        "reasoning": "high"
+      },
+      {
+        "role": "adjudication",
+        "model": "gpt-5.6-sol",
+        "reasoning": "xhigh"
+      }
+    ],
+    "calibration_metrics": {
+      "screening_recall": 1.0,
+      "high_impact_misses": 0,
+      "luna_mean_absolute_dimension_error": 0.325,
+      "terra_mean_absolute_dimension_error": 0.0,
+      "latency_seconds": null,
+      "cost_usd": null,
+      "unavailable_measurement_note": "The agent runtime did not expose per-agent latency or token cost; values were not estimated."
+    },
+    "identity_normalization": "Case-folded author email with a frozen manual alias table; named co-authors receive credit only when material code evidence was visible.",
+    "identity_aliases": [
+      {
+        "identity": "Ross",
+        "emails": [
+          "ross@posthog.com",
+          "rossagray@gmail.com"
+        ]
+      },
+      {
+        "identity": "Thomas Obermüller",
+        "emails": [
+          "thomas@posthog.com",
+          "thomas.obermueller@gmail.com"
+        ]
+      }
+    ],
+    "exclusion_rules": {
+      "excluded_bot": "Author name/email identifies a bot; code remains in coverage but is not attributed to a human.",
+      "excluded_mechanical": "Dependency, generated, translation, or equivalent registered mechanical subject pattern.",
+      "grouped": "Inspected commit belongs to one scored initiative feature chain.",
+      "rejected_after_review": "Title and changed-path screening found no scored nomination, or inspected evidence did not clear grade E."
+    },
+    "commit_total": 13378,
+    "disposition_counts": {
+      "excluded_bot": 954,
+      "excluded_mechanical": 27,
+      "grouped": 148,
+      "rejected_after_review": 12249
+    },
+    "sensitivity": {
+      "method": "All 128 ±20% high/low perturbations of four dimension and three aggregation weights; each score is renormalized by its perturbed maximum.",
+      "scenario_count": 128,
+      "stable_top_five_count": 4,
+      "minimum_top_eight_spearman": 0.905,
+      "mean_top_eight_spearman": 0.975,
+      "engineers": {
+        "matt-brooker": {
+          "top_five_rate": 1.0,
+          "rank_range": [
+            1,
+            1
+          ]
+        },
+        "tom-piccirello": {
+          "top_five_rate": 1.0,
+          "rank_range": [
+            2,
+            3
+          ]
+        },
+        "carlos-marchal": {
+          "top_five_rate": 1.0,
+          "rank_range": [
+            2,
+            5
+          ]
+        },
+        "yasen": {
+          "top_five_rate": 1.0,
+          "rank_range": [
+            3,
+            5
+          ]
+        },
+        "alex-lider": {
+          "top_five_rate": 0.914,
+          "rank_range": [
+            3,
+            6
+          ]
+        },
+        "phil-haack": {
+          "top_five_rate": 0.086,
+          "rank_range": [
+            5,
+            6
+          ]
+        },
+        "sandy-spicer": {
+          "top_five_rate": 0.0,
+          "rank_range": [
+            7,
+            8
+          ]
+        },
+        "eli-reisman": {
+          "top_five_rate": 0.0,
+          "rank_range": [
+            7,
+            9
+          ]
+        },
+        "daniel-rc": {
+          "top_five_rate": 0.0,
+          "rank_range": [
+            8,
+            10
+          ]
+        },
+        "tom-owers": {
+          "top_five_rate": 0.0,
+          "rank_range": [
+            8,
+            10
+          ]
+        },
+        "robbie": {
+          "top_five_rate": 0.0,
+          "rank_range": [
+            11,
+            11
+          ]
+        },
+        "jose-sequeira": {
+          "top_five_rate": 0.0,
+          "rank_range": [
+            12,
+            12
+          ]
+        },
+        "zach-brown": {
+          "top_five_rate": 0.0,
+          "rank_range": [
+            13,
+            13
+          ]
+        },
+        "pawel-ledwon": {
+          "top_five_rate": 0.0,
+          "rank_range": [
+            14,
+            15
+          ]
+        },
+        "nick-best": {
+          "top_five_rate": 0.0,
+          "rank_range": [
+            14,
+            16
+          ]
+        },
+        "andy-zhao": {
+          "top_five_rate": 0.0,
+          "rank_range": [
+            15,
+            16
+          ]
+        },
+        "reece-jones": {
+          "top_five_rate": 0.0,
+          "rank_range": [
+            17,
+            17
+          ]
+        },
+        "paul-dambra": {
+          "top_five_rate": 0.0,
+          "rank_range": [
+            18,
+            18
+          ]
+        }
+      }
     }
   },
   "methodology": {
-    "rubricVersion": "rubric-v1-placeholder",
-    "initiativeFormula": "round(100 * (4*kpi + 2*reach + 2*durability + complexity + operationalRisk) / 37)",
-    "engineerFormula": "round(0.60*S1 + 0.30*S2 + 0.10*S3)"
+    "rubric_version": "impact-rubric-v1",
+    "initiative_formula": "round(100 * (3*directness + 2*breadth + 2*depth + durability) / 27)",
+    "engineer_formula": "round((S1 + 0.10*S2 + 0.05*S3) / 1.15)",
+    "claim_limit": "All results are evidence-backed impact potential. Grade D does not establish exposure, affected organizations, or realized KPI movement.",
+    "unit_of_analysis": "A distinct initiative objective/root cause/delivered outcome, with shared contribution allocated once.",
+    "sensitivity": "All 128 high/low ±20% perturbations of dimension and aggregation weights, renormalized to their perturbed maximum."
   },
+  "kpis": [
+    {
+      "id": "kpi_activation",
+      "name": "Meaningfully activated organizations",
+      "hypothesis": "More organizations reach a versioned product-specific value event inside its activation window.",
+      "confidence": "medium"
+    },
+    {
+      "id": "kpi_retention",
+      "name": "Retained-value organizations",
+      "hypothesis": "More mature organization cohorts repeat a meaningful product-value event at D30/D90.",
+      "confidence": "medium"
+    },
+    {
+      "id": "kpi_context",
+      "name": "Multi-product context organizations",
+      "hypothesis": "More organizations use context from multiple product families in one decision workflow.",
+      "confidence": "medium"
+    },
+    {
+      "id": "kpi_health",
+      "name": "Healthy customer workload rate",
+      "hypothesis": "A higher share of eligible tenant workload completes correctly, freshly, and within its latency target.",
+      "confidence": "high where instrumented"
+    },
+    {
+      "id": "kpi_iteration",
+      "name": "Validated assisted-iteration outcomes",
+      "hypothesis": "More assisted actions complete and show a predeclared beneficial outcome without guardrail regression.",
+      "confidence": "low-emerging"
+    }
+  ],
   "engineers": [
     {
-      "id": "candidate-a",
+      "id": "matt-brooker",
+      "name": "Matt Brooker",
+      "email": "matt@posthog.com",
+      "aggregate_score": 77,
+      "impact_thesis": "Had high potential reach by enforcing least-privilege OAuth scopes across shared authorization paths.",
+      "primary_kpi": "Healthy customer workload rate",
+      "person_initiative_scores": [
+        {
+          "initiative_id": "oauth-scope-ceiling",
+          "score": 89.0,
+          "initiative_impact": 89,
+          "contribution_share": 1.0
+        }
+      ],
+      "initiative_ids": [
+        "oauth-scope-ceiling"
+      ],
       "rank": 1,
-      "name": "Candidate A",
-      "primaryArea": "Product area pending",
-      "primaryKpi": "KPI hypothesis pending",
-      "score": 86,
-      "confidence": "Medium",
-      "impactThesis": "Placeholder: summarize the most important durable outcome this engineer enabled and why it matters to PostHog."
+      "sensitivity": {
+        "top_five_rate": 1.0,
+        "rank_range": [
+          1,
+          1
+        ]
+      }
     },
     {
-      "id": "candidate-b",
+      "id": "tom-piccirello",
+      "name": "Tom Piccirello",
+      "email": "8296030+Piccirello@users.noreply.github.com",
+      "aggregate_score": 70,
+      "impact_thesis": "Created a durable self-service path that revokes supported leaked credentials and their paired sessions.",
+      "primary_kpi": "Healthy customer workload rate",
+      "person_initiative_scores": [
+        {
+          "initiative_id": "leaked-credential-revocation",
+          "score": 81.0,
+          "initiative_impact": 81,
+          "contribution_share": 1.0
+        }
+      ],
+      "initiative_ids": [
+        "leaked-credential-revocation"
+      ],
       "rank": 2,
-      "name": "Candidate B",
-      "primaryArea": "Product area pending",
-      "primaryKpi": "KPI hypothesis pending",
-      "score": 57,
-      "confidence": "Medium",
-      "impactThesis": "Placeholder: connect shipped work to an expected product, revenue, retention, reliability, or efficiency outcome."
+      "sensitivity": {
+        "top_five_rate": 1.0,
+        "rank_range": [
+          2,
+          3
+        ]
+      }
     },
     {
-      "id": "candidate-c",
+      "id": "carlos-marchal",
+      "name": "Carlos Marchal",
+      "email": "carlos@posthog.com",
+      "aggregate_score": 68,
+      "impact_thesis": "Prevented eligible shared frontend requests from failing when a successful response has no body.",
+      "primary_kpi": "Healthy customer workload rate",
+      "person_initiative_scores": [
+        {
+          "initiative_id": "shared-204-205",
+          "score": 78.0,
+          "initiative_impact": 78,
+          "contribution_share": 1.0
+        }
+      ],
+      "initiative_ids": [
+        "shared-204-205"
+      ],
       "rank": 3,
-      "name": "Candidate C",
-      "primaryArea": "Product area pending",
-      "primaryKpi": "KPI hypothesis pending",
-      "score": 49,
-      "confidence": "Medium",
-      "impactThesis": "Placeholder: explain what changed for users or the business without relying on activity-volume metrics."
+      "sensitivity": {
+        "top_five_rate": 1.0,
+        "rank_range": [
+          2,
+          5
+        ]
+      }
     },
     {
-      "id": "candidate-d",
-      "rank": 4,
-      "name": "Candidate D",
-      "primaryArea": "Product area pending",
-      "primaryKpi": "KPI hypothesis pending",
-      "score": 47,
-      "confidence": "Medium",
-      "impactThesis": "Placeholder: state the causal chain from implementation to a hypothesized company KPI."
+      "id": "yasen",
+      "name": "Yasen",
+      "email": "yasen@posthog.com",
+      "aggregate_score": 68,
+      "impact_thesis": "Closed project, organization, and current-object escape paths for scoped API and OAuth tokens.",
+      "primary_kpi": "Healthy customer workload rate",
+      "person_initiative_scores": [
+        {
+          "initiative_id": "scoped-token-boundary",
+          "score": 78.0,
+          "initiative_impact": 78,
+          "contribution_share": 1.0
+        }
+      ],
+      "initiative_ids": [
+        "scoped-token-boundary"
+      ],
+      "rank": 3,
+      "sensitivity": {
+        "top_five_rate": 1.0,
+        "rank_range": [
+          3,
+          5
+        ]
+      }
     },
     {
-      "id": "candidate-e",
+      "id": "alex-lider",
+      "name": "Alex Lider",
+      "email": "alex.lider@posthog.com",
+      "aggregate_score": 66,
+      "impact_thesis": "Had high potential reach by making inherited and default access resolve correctly across protected product resources.",
+      "primary_kpi": "Healthy customer workload rate",
+      "person_initiative_scores": [
+        {
+          "initiative_id": "rbac-effective-access",
+          "score": 75.65,
+          "initiative_impact": 89,
+          "contribution_share": 0.85
+        }
+      ],
+      "initiative_ids": [
+        "rbac-effective-access"
+      ],
       "rank": 5,
-      "name": "Candidate E",
-      "primaryArea": "Product area pending",
-      "primaryKpi": "KPI hypothesis pending",
-      "score": 44,
-      "confidence": "Medium",
-      "impactThesis": "Placeholder: highlight the strongest initiative, its reach, durability, and delivery challenge."
+      "sensitivity": {
+        "top_five_rate": 0.914,
+        "rank_range": [
+          3,
+          6
+        ]
+      }
+    },
+    {
+      "id": "phil-haack",
+      "name": "Phil Haack",
+      "email": "haacked@gmail.com",
+      "aggregate_score": 64,
+      "impact_thesis": "Made feature-flag evaluation evidence and cache lifecycle behavior more durable and inspectable.",
+      "primary_kpi": "Healthy customer workload rate",
+      "person_initiative_scores": [
+        {
+          "initiative_id": "flags-evaluation-lifecycle",
+          "score": 74.0,
+          "initiative_impact": 74,
+          "contribution_share": 1.0
+        }
+      ],
+      "initiative_ids": [
+        "flags-evaluation-lifecycle"
+      ],
+      "rank": 6,
+      "sensitivity": {
+        "top_five_rate": 0.086,
+        "rank_range": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "id": "sandy-spicer",
+      "name": "Sandy Spicer",
+      "email": "sandy@posthog.com",
+      "aggregate_score": 49,
+      "impact_thesis": "Delivered the mechanism that moves oversized shared query-cache results behind an S3 pointer.",
+      "primary_kpi": "Healthy customer workload rate",
+      "person_initiative_scores": [
+        {
+          "initiative_id": "large-result-query-cache",
+          "score": 56.7,
+          "initiative_impact": 81,
+          "contribution_share": 0.7
+        }
+      ],
+      "initiative_ids": [
+        "large-result-query-cache"
+      ],
+      "rank": 7,
+      "sensitivity": {
+        "top_five_rate": 0.0,
+        "rank_range": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "id": "eli-reisman",
+      "name": "Eli Reisman",
+      "email": "eli.r@posthog.com",
+      "aggregate_score": 48,
+      "impact_thesis": "Bound shared capture rate-limiter work to enforceable keys under high-cardinality traffic.",
+      "primary_kpi": "Healthy customer workload rate",
+      "person_initiative_scores": [
+        {
+          "initiative_id": "capture-limiter-bounds",
+          "score": 55.5,
+          "initiative_impact": 74,
+          "contribution_share": 0.75
+        }
+      ],
+      "initiative_ids": [
+        "capture-limiter-bounds"
+      ],
+      "rank": 8,
+      "sensitivity": {
+        "top_five_rate": 0.0,
+        "rank_range": [
+          7,
+          9
+        ]
+      }
+    },
+    {
+      "id": "daniel-rc",
+      "name": "Daniel RC",
+      "email": "daniel.c@posthog.com",
+      "aggregate_score": 46,
+      "impact_thesis": "Owned most of the CDC correctness and recovery paths protecting queryable warehouse data.",
+      "primary_kpi": "Healthy customer workload rate",
+      "person_initiative_scores": [
+        {
+          "initiative_id": "warehouse-cdc-correctness",
+          "score": 52.65,
+          "initiative_impact": 81,
+          "contribution_share": 0.65
+        }
+      ],
+      "initiative_ids": [
+        "warehouse-cdc-correctness"
+      ],
+      "rank": 9,
+      "sensitivity": {
+        "top_five_rate": 0.0,
+        "rank_range": [
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "id": "tom-owers",
+      "name": "Tom Owers",
+      "email": "tom@posthog.com",
+      "aggregate_score": 44,
+      "impact_thesis": "Expanded connectable warehouse context and contributed recovery paths, without treating connector count as adoption.",
+      "primary_kpi": "Multi-product context organizations",
+      "person_initiative_scores": [
+        {
+          "initiative_id": "warehouse-source-catalog",
+          "score": 48.0,
+          "initiative_impact": 48,
+          "contribution_share": 1.0
+        },
+        {
+          "initiative_id": "warehouse-cdc-correctness",
+          "score": 28.35,
+          "initiative_impact": 81,
+          "contribution_share": 0.35
+        }
+      ],
+      "initiative_ids": [
+        "warehouse-cdc-correctness",
+        "warehouse-source-catalog"
+      ],
+      "rank": 10,
+      "sensitivity": {
+        "top_five_rate": 0.0,
+        "rank_range": [
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "id": "robbie",
+      "name": "Robbie",
+      "email": "robbie.coomber@gmail.com",
+      "aggregate_score": 38,
+      "impact_thesis": "Turned replay anonymization into reusable fail-closed infrastructure for offline consumers.",
+      "primary_kpi": "Validated assisted-iteration outcomes",
+      "person_initiative_scores": [
+        {
+          "initiative_id": "replay-anonymizer",
+          "score": 44.0,
+          "initiative_impact": 44,
+          "contribution_share": 1.0
+        }
+      ],
+      "initiative_ids": [
+        "replay-anonymizer"
+      ],
+      "rank": 11,
+      "sensitivity": {
+        "top_five_rate": 0.0,
+        "rank_range": [
+          11,
+          11
+        ]
+      }
+    },
+    {
+      "id": "jose-sequeira",
+      "name": "José Sequeira",
+      "email": "jose@posthog.com",
+      "aggregate_score": 31,
+      "impact_thesis": "Built a material share of Personhog lifecycle safety for critical identity writes.",
+      "primary_kpi": "Healthy customer workload rate",
+      "person_initiative_scores": [
+        {
+          "initiative_id": "personhog-lifecycle",
+          "score": 35.6,
+          "initiative_impact": 89,
+          "contribution_share": 0.4
+        }
+      ],
+      "initiative_ids": [
+        "personhog-lifecycle"
+      ],
+      "rank": 12,
+      "sensitivity": {
+        "top_five_rate": 0.0,
+        "rank_range": [
+          12,
+          12
+        ]
+      }
+    },
+    {
+      "id": "zach-brown",
+      "name": "Zach Brown",
+      "email": "zach.b@posthog.com",
+      "aggregate_score": 31,
+      "impact_thesis": "Built a material share of Personhog coordination and recovery for critical identity writes.",
+      "primary_kpi": "Healthy customer workload rate",
+      "person_initiative_scores": [
+        {
+          "initiative_id": "personhog-lifecycle",
+          "score": 35.6,
+          "initiative_impact": 89,
+          "contribution_share": 0.4
+        }
+      ],
+      "initiative_ids": [
+        "personhog-lifecycle"
+      ],
+      "rank": 12,
+      "sensitivity": {
+        "top_five_rate": 0.0,
+        "rank_range": [
+          13,
+          13
+        ]
+      }
+    },
+    {
+      "id": "pawel-ledwon",
+      "name": "Paweł Ledwoń",
+      "email": "pawel.l@posthog.com",
+      "aggregate_score": 16,
+      "impact_thesis": "Removed unnecessary global-limiter work when person processing is disabled.",
+      "primary_kpi": "Healthy customer workload rate",
+      "person_initiative_scores": [
+        {
+          "initiative_id": "capture-limiter-bounds",
+          "score": 18.5,
+          "initiative_impact": 74,
+          "contribution_share": 0.25
+        }
+      ],
+      "initiative_ids": [
+        "capture-limiter-bounds"
+      ],
+      "rank": 14,
+      "sensitivity": {
+        "top_five_rate": 0.0,
+        "rank_range": [
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "id": "nick-best",
+      "name": "Nick Best",
+      "email": "nick@posthog.com",
+      "aggregate_score": 15,
+      "impact_thesis": "Owned the narrower merge/fold slice of the shared Personhog lifecycle program.",
+      "primary_kpi": "Healthy customer workload rate",
+      "person_initiative_scores": [
+        {
+          "initiative_id": "personhog-lifecycle",
+          "score": 17.8,
+          "initiative_impact": 89,
+          "contribution_share": 0.2
+        }
+      ],
+      "initiative_ids": [
+        "personhog-lifecycle"
+      ],
+      "rank": 15,
+      "sensitivity": {
+        "top_five_rate": 0.0,
+        "rank_range": [
+          14,
+          16
+        ]
+      }
+    },
+    {
+      "id": "andy-zhao",
+      "name": "Andy Zhao",
+      "email": "andy.z@posthog.com",
+      "aggregate_score": 14,
+      "impact_thesis": "Contributed query-cache size handling and low-cardinality operational foundations.",
+      "primary_kpi": "Healthy customer workload rate",
+      "person_initiative_scores": [
+        {
+          "initiative_id": "large-result-query-cache",
+          "score": 16.2,
+          "initiative_impact": 81,
+          "contribution_share": 0.2
+        }
+      ],
+      "initiative_ids": [
+        "large-result-query-cache"
+      ],
+      "rank": 16,
+      "sensitivity": {
+        "top_five_rate": 0.0,
+        "rank_range": [
+          15,
+          16
+        ]
+      }
+    },
+    {
+      "id": "reece-jones",
+      "name": "Reece Jones",
+      "email": "reece@posthog.com",
+      "aggregate_score": 12,
+      "impact_thesis": "Provided property-based access-control evidence and a bounded share of the RBAC correctness program.",
+      "primary_kpi": "Healthy customer workload rate",
+      "person_initiative_scores": [
+        {
+          "initiative_id": "rbac-effective-access",
+          "score": 13.35,
+          "initiative_impact": 89,
+          "contribution_share": 0.15
+        }
+      ],
+      "initiative_ids": [
+        "rbac-effective-access"
+      ],
+      "rank": 17,
+      "sensitivity": {
+        "top_five_rate": 0.0,
+        "rank_range": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "id": "paul-dambra",
+      "name": "Paul D'Ambra",
+      "email": "paul@posthog.com",
+      "aggregate_score": 7,
+      "impact_thesis": "Contributed the consolidated process-wide cache client foundation used by large-result storage.",
+      "primary_kpi": "Healthy customer workload rate",
+      "person_initiative_scores": [
+        {
+          "initiative_id": "large-result-query-cache",
+          "score": 8.1,
+          "initiative_impact": 81,
+          "contribution_share": 0.1
+        }
+      ],
+      "initiative_ids": [
+        "large-result-query-cache"
+      ],
+      "rank": 18,
+      "sensitivity": {
+        "top_five_rate": 0.0,
+        "rank_range": [
+          18,
+          18
+        ]
+      }
     }
   ],
   "initiatives": [
     {
-      "id": "initiative-a1",
-      "engineerId": "candidate-a",
-      "title": "Highest-impact initiative pending",
-      "productArea": "Analytics",
-      "kpiHypothesis": "Product adoption",
-      "causalChain": "Shipped capability → lower friction → more successful use",
-      "rationale": "Placeholder rationale grounded in the changed code and the user or business outcome it plausibly enables.",
-      "rubric": { "kpi": 5, "reach": 3, "durability": 3, "complexity": 3, "operationalRisk": 2 },
-      "score": 100,
-      "confidence": "Medium",
-      "evidenceLabel": "PR links pending",
-      "evidenceUrl": null
+      "id": "oauth-scope-ceiling",
+      "title": "OAuth server-side scope ceiling",
+      "objective": "Prevent OAuth authorization and refresh flows from minting scopes outside the application’s server-held ceiling.",
+      "contributions": [
+        {
+          "person_id": "matt-brooker",
+          "role": "lead implementation",
+          "contribution_summary": "Owned the scope model, issuance/refresh enforcement, narrowing, migrations, and regression tests.",
+          "contribution_share": 1.0,
+          "owned_prs": [
+            60477,
+            61223,
+            61225,
+            61759,
+            61711,
+            61744,
+            62180,
+            62478,
+            62486,
+            62583,
+            64087,
+            65601,
+            70538,
+            71355,
+            74913,
+            77562,
+            80748,
+            83368
+          ],
+          "person_initiative_score": 89.0
+        }
+      ],
+      "contributor_roles": [
+        "authorization model",
+        "token issuance and refresh",
+        "scope tests"
+      ],
+      "product_area": "Identity and OAuth",
+      "component_ids": [
+        "oauth-views",
+        "scope-registry",
+        "oauth-token-model"
+      ],
+      "workload_ids": [
+        "oauth-authorization",
+        "oauth-token-refresh",
+        "api-scope-permission"
+      ],
+      "behavioral_predicate": "An OAuth application requests or refreshes resource scopes that must be clamped to its configured ceiling.",
+      "breadth_scope": "Shared authorization workload with verified API, MCP, and provisioning consumers.",
+      "breadth_basis": "Runtime token issuance and permission checks, not import counts.",
+      "affected_components": [
+        "OAuth authorize",
+        "OAuth refresh",
+        "MCP authorization",
+        "provisioning tokens"
+      ],
+      "affected_products": [
+        "MCP",
+        "agentic provisioning",
+        "shared API"
+      ],
+      "unresolved_exposure": "eligible OAuth applications, token refresh volume, and prevented scope escalation are unknown",
+      "kpi_relationship": "direct",
+      "kpi_id": "kpi_health",
+      "kpi_hypothesis": "Healthy customer workload rate",
+      "causal_chain": [
+        "configured app scope ceiling",
+        "token issuance and refresh clamp",
+        "endpoint scope enforcement",
+        "correctly authorized customer workload"
+      ],
+      "outcome_depth_basis": "Prevents a severe authorization failure for an eligible token rather than changing cosmetic behavior.",
+      "dimensions": {
+        "directness": 3,
+        "breadth": 3,
+        "depth": 3,
+        "durability": 3
+      },
+      "technical_delivery_context": "Introduced durable model state and enforcement across authorize, refresh, DCR/CIMD, consent, and tests.",
+      "evidence_grade": "D",
+      "judgment_confidence": "high",
+      "reviewer_agreement": "adjudicated_material_disagreement",
+      "uncertainties": [
+        "No exposure or security-incident telemetry.",
+        "Current net behavior narrows/clamps rather than preserving the earliest rejection behavior."
+      ],
+      "correlated_initiative_ids": [],
+      "delivery_state": "shipped",
+      "measurement_state": "potential",
+      "reviewer_outputs": [
+        {
+          "model": "gpt-5.6-luna",
+          "dimensions": {
+            "directness": 1,
+            "breadth": 3,
+            "depth": 3,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-terra",
+          "dimensions": {
+            "directness": 1,
+            "breadth": 3,
+            "depth": 3,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "dimensions": {
+            "directness": 3,
+            "breadth": 3,
+            "depth": 3,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "high"
+        }
+      ],
+      "escalation_result": {
+        "model": "gpt-5.6-sol",
+        "reason": "Directness differed by two points.",
+        "result": "Direct KPI4 correctness mechanism; grade D caps directness at 3, not 1."
+      },
+      "rationale": "Had high potential reach through a verified shared authorization path by constraining what OAuth tokens can access. Realized exposure is not measured.",
+      "graph_paths": [
+        {
+          "nodes": [
+            "posthog/api/oauth/views.py",
+            "posthog/scopes.py",
+            "token issuance/refresh",
+            "API scope permissions",
+            "product endpoints",
+            "KPI 4"
+          ],
+          "edge_types": [
+            "runtime call",
+            "dataflow",
+            "permission check",
+            "registered endpoint",
+            "curated KPI"
+          ],
+          "unresolved_edges": [
+            "deployment exposure",
+            "tenant outcome"
+          ]
+        }
+      ],
+      "commit_ids": [
+        "fa818301bf0cd03bab21f046f5caecdf349ad748",
+        "cb634256d3d09768fc25c5f87a7e693184bdd771",
+        "12d94ca24e49e5ace2e739980fb3913745f6516e",
+        "fd9ee3d07bd3c5bd5b4fd88b0e916089e72a1d9b",
+        "09316a612867f4c69290d93429ac5d36689816f7",
+        "df336612c80caf3c4350a8b09dd5f588fd155a8a",
+        "fd55d9cc2d259bafd1c21bc424e9ccbd008eff2a",
+        "758d32a60cc44839a7b516fe538f44822fa6105b",
+        "f2339e67fde881acbccda0781976d8f4e7be1d27",
+        "14e89cda123a167b0fcce0c68a1ae6c40547c061",
+        "d9102d4c270fe8c8a760068b827b81db35fc78d3",
+        "4e0dc88430decd40395d8d69755946abdbad0866",
+        "97bbe5c241a19b5c8e6640665303f7ff1279d652",
+        "bc62bc0c3e6e40c2fe1b8be5581b3b7e30479dac",
+        "fc7fd49462cd6b7946614b0137ff1d0d795bac37",
+        "5f6635f4dc1a3ccaf9b21b5eb48592781a093f09",
+        "f6a2c3341aff4edddc1273a5eb8651d5447e5c58",
+        "9e4a7eb522cf483c7c29a937b34f72189f1ee78d"
+      ],
+      "impact_potential": 89,
+      "evidence": [
+        {
+          "commit_id": "fa818301bf0cd03bab21f046f5caecdf349ad748",
+          "subject": "fix(integrations): narrow stripe app oauth scopes to the five it calls (#83368)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/fa818301bf0cd03bab21f046f5caecdf349ad748",
+          "pr_number": 83368,
+          "pr_url": "https://github.com/PostHog/posthog/pull/83368"
+        },
+        {
+          "commit_id": "cb634256d3d09768fc25c5f87a7e693184bdd771",
+          "subject": "fix(oauth): only promote registered partners to confidential CIMD clients (#80748)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/cb634256d3d09768fc25c5f87a7e693184bdd771",
+          "pr_number": 80748,
+          "pr_url": "https://github.com/PostHog/posthog/pull/80748"
+        },
+        {
+          "commit_id": "12d94ca24e49e5ace2e739980fb3913745f6516e",
+          "subject": "fix(oauth): bind CIMD verification tokens to their metadata URL (#74913)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/12d94ca24e49e5ace2e739980fb3913745f6516e",
+          "pr_number": 74913,
+          "pr_url": "https://github.com/PostHog/posthog/pull/74913"
+        },
+        {
+          "commit_id": "fd9ee3d07bd3c5bd5b4fd88b0e916089e72a1d9b",
+          "subject": "feat(oauth): stop rejecting authorize requests on scope grounds (#77562)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/fd9ee3d07bd3c5bd5b4fd88b0e916089e72a1d9b",
+          "pr_number": 77562,
+          "pr_url": "https://github.com/PostHog/posthog/pull/77562"
+        },
+        {
+          "commit_id": "09316a612867f4c69290d93429ac5d36689816f7",
+          "subject": "feat(oauth): narrow wildcard scope requests to the app scope ceiling (#70538)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/09316a612867f4c69290d93429ac5d36689816f7",
+          "pr_number": 70538,
+          "pr_url": "https://github.com/PostHog/posthog/pull/70538"
+        },
+        {
+          "commit_id": "df336612c80caf3c4350a8b09dd5f588fd155a8a",
+          "subject": "fix(oauth): derive MCP consent scopes from both tool catalogs (#71355)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/df336612c80caf3c4350a8b09dd5f588fd155a8a",
+          "pr_number": 71355,
+          "pr_url": "https://github.com/PostHog/posthog/pull/71355"
+        },
+        {
+          "commit_id": "fd55d9cc2d259bafd1c21bc424e9ccbd008eff2a",
+          "subject": "fix(oauth): preload MCP scopes server-side on consent page (#65601)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/fd55d9cc2d259bafd1c21bc424e9ccbd008eff2a",
+          "pr_number": 65601,
+          "pr_url": "https://github.com/PostHog/posthog/pull/65601"
+        },
+        {
+          "commit_id": "758d32a60cc44839a7b516fe538f44822fa6105b",
+          "subject": "feat(oauth): editable consent screen with explicit-locked scope rule (#62583)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/758d32a60cc44839a7b516fe538f44822fa6105b",
+          "pr_number": 62583,
+          "pr_url": "https://github.com/PostHog/posthog/pull/62583"
+        },
+        {
+          "commit_id": "f2339e67fde881acbccda0781976d8f4e7be1d27",
+          "subject": "fix(agentic-provisioning): hydrate token scope at issuance and refresh (#61744)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/f2339e67fde881acbccda0781976d8f4e7be1d27",
+          "pr_number": 61744,
+          "pr_url": "https://github.com/PostHog/posthog/pull/61744"
+        },
+        {
+          "commit_id": "14e89cda123a167b0fcce0c68a1ae6c40547c061",
+          "subject": "feat(oauth): @default union scope ceilings (#64087)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/14e89cda123a167b0fcce0c68a1ae6c40547c061",
+          "pr_number": 64087,
+          "pr_url": "https://github.com/PostHog/posthog/pull/64087"
+        },
+        {
+          "commit_id": "d9102d4c270fe8c8a760068b827b81db35fc78d3",
+          "subject": "fix(mcp): advertise only scopes the enabled tools require (#62486)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/d9102d4c270fe8c8a760068b827b81db35fc78d3",
+          "pr_number": 62486,
+          "pr_url": "https://github.com/PostHog/posthog/pull/62486"
+        },
+        {
+          "commit_id": "4e0dc88430decd40395d8d69755946abdbad0866",
+          "subject": "fix(oauth): reject CIMD scope sets that strip to nothing (#62478)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/4e0dc88430decd40395d8d69755946abdbad0866",
+          "pr_number": 62478,
+          "pr_url": "https://github.com/PostHog/posthog/pull/62478"
+        },
+        {
+          "commit_id": "97bbe5c241a19b5c8e6640665303f7ff1279d652",
+          "subject": "refactor(oauth): consolidate DCR and CIMD scope filtering (#62180)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/97bbe5c241a19b5c8e6640665303f7ff1279d652",
+          "pr_number": 62180,
+          "pr_url": "https://github.com/PostHog/posthog/pull/62180"
+        },
+        {
+          "commit_id": "bc62bc0c3e6e40c2fe1b8be5581b3b7e30479dac",
+          "subject": "feat(oauth): app-wide session revoke + refresh narrowing tests (#61711)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/bc62bc0c3e6e40c2fe1b8be5581b3b7e30479dac",
+          "pr_number": 61711,
+          "pr_url": "https://github.com/PostHog/posthog/pull/61711"
+        },
+        {
+          "commit_id": "fc7fd49462cd6b7946614b0137ff1d0d795bac37",
+          "subject": "feat(oauth): CIMD com.posthog namespace for verification_token + scopes (#61759)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/fc7fd49462cd6b7946614b0137ff1d0d795bac37",
+          "pr_number": 61759,
+          "pr_url": "https://github.com/PostHog/posthog/pull/61759"
+        },
+        {
+          "commit_id": "5f6635f4dc1a3ccaf9b21b5eb48592781a093f09",
+          "subject": "feat(oauth): add RFC 7591 scope field to DCR registration (#61225)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/5f6635f4dc1a3ccaf9b21b5eb48592781a093f09",
+          "pr_number": 61225,
+          "pr_url": "https://github.com/PostHog/posthog/pull/61225"
+        },
+        {
+          "commit_id": "f6a2c3341aff4edddc1273a5eb8651d5447e5c58",
+          "subject": "refactor(provisioning): enforce app.scopes ceiling on token mint (#61223)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/f6a2c3341aff4edddc1273a5eb8651d5447e5c58",
+          "pr_number": 61223,
+          "pr_url": "https://github.com/PostHog/posthog/pull/61223"
+        },
+        {
+          "commit_id": "9e4a7eb522cf483c7c29a937b34f72189f1ee78d",
+          "subject": "feat(oauth): server-side scope assignment + /authorize enforcement (#60477)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/9e4a7eb522cf483c7c29a937b34f72189f1ee78d",
+          "pr_number": 60477,
+          "pr_url": "https://github.com/PostHog/posthog/pull/60477"
+        }
+      ]
     },
     {
-      "id": "initiative-a2",
-      "engineerId": "candidate-a",
-      "title": "Second initiative pending",
-      "productArea": "Platform",
-      "kpiHypothesis": "Reliability and retention",
-      "causalChain": "Safer platform behavior → fewer failures → greater trust",
-      "rationale": "Placeholder rationale for a second independent initiative.",
-      "rubric": { "kpi": 4, "reach": 3, "durability": 3, "complexity": 2, "operationalRisk": 2 },
-      "score": 86,
-      "confidence": "Medium",
-      "evidenceLabel": "PR links pending",
-      "evidenceUrl": null
+      "id": "personhog-lifecycle",
+      "title": "Personhog lifecycle, coordination, and recovery",
+      "objective": "Keep shared person identity writes safe through merge/delete lifecycle operations, leadership changes, handoffs, and recovery.",
+      "contributions": [
+        {
+          "person_id": "jose-sequeira",
+          "role": "lifecycle and fencing lead",
+          "contribution_summary": "Owned lifecycle tables, saga flow, fencing, and the surviving allowlisted re-land.",
+          "contribution_share": 0.4,
+          "owned_prs": [
+            74124,
+            74126,
+            74203,
+            77360,
+            78258,
+            81219,
+            82199,
+            82575,
+            80062
+          ],
+          "person_initiative_score": 35.6
+        },
+        {
+          "person_id": "zach-brown",
+          "role": "coordination and recovery lead",
+          "contribution_summary": "Owned coordinator failover, handoff/recovery, lifecycle management, and persons-store work.",
+          "contribution_share": 0.4,
+          "owned_prs": [
+            70910,
+            71244,
+            71321,
+            71774,
+            73972,
+            74025,
+            74502,
+            76100,
+            76169,
+            76358,
+            79748,
+            79960,
+            81624
+          ],
+          "person_initiative_score": 35.6
+        },
+        {
+          "person_id": "nick-best",
+          "role": "merge/fold implementation",
+          "contribution_summary": "Owned the narrower merge saga/RPC slice and contributed to lifecycle evidence.",
+          "contribution_share": 0.2,
+          "owned_prs": [
+            79225,
+            79228,
+            81381,
+            81382,
+            82270
+          ],
+          "person_initiative_score": 17.8
+        }
+      ],
+      "contributor_roles": [
+        "lifecycle saga",
+        "leader fencing",
+        "coordination recovery",
+        "merge/fold RPC"
+      ],
+      "product_area": "Identity and ingestion",
+      "component_ids": [
+        "personhog-coordinator",
+        "personhog-lifecycle",
+        "persons-store"
+      ],
+      "workload_ids": [
+        "person-write",
+        "person-merge",
+        "person-delete",
+        "partition-handoff"
+      ],
+      "behavioral_predicate": "Personhog store mode, lifecycle RPC, merge/delete, leadership handoff, or recovery executes.",
+      "breadth_scope": "One shared identity workload with verified consumers across analytics, flags, and cohorts.",
+      "breadth_basis": "Ingestion dataflow and downstream identity joins.",
+      "affected_components": [
+        "person writes",
+        "lifecycle saga",
+        "leader election",
+        "merge service"
+      ],
+      "affected_products": [
+        "product analytics",
+        "feature flags",
+        "cohorts",
+        "shared identity"
+      ],
+      "unresolved_exposure": "allowlisted teams, eligible lifecycle operations, and avoided failures are unknown",
+      "kpi_relationship": "direct",
+      "kpi_id": "kpi_health",
+      "kpi_hypothesis": "Healthy customer workload rate",
+      "causal_chain": [
+        "person write or lifecycle request",
+        "coordinator and leader fencing",
+        "persons store and saga",
+        "correct identity for downstream workloads"
+      ],
+      "outcome_depth_basis": "A qualifying failure can strand, duplicate, or misapply critical identity state.",
+      "dimensions": {
+        "directness": 3,
+        "breadth": 3,
+        "depth": 3,
+        "durability": 3
+      },
+      "technical_delivery_context": "A multi-author lifecycle program with chaos/integration tests and an allowlisted net re-land.",
+      "evidence_grade": "D",
+      "judgment_confidence": "medium",
+      "reviewer_agreement": "adjudicated_share_and_grouping",
+      "uncertainties": [
+        "Git cannot measure design, review, or coordination work.",
+        "The first tombstone implementation was fully reverted; only the later allowlisted behavior survives.",
+        "Runtime exposure is unknown."
+      ],
+      "correlated_initiative_ids": [],
+      "delivery_state": "shipped",
+      "measurement_state": "awaiting_maturation",
+      "reviewer_outputs": [
+        {
+          "model": "gpt-5.6-luna",
+          "dimensions": {
+            "directness": 2,
+            "breadth": 3,
+            "depth": 3,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-terra",
+          "dimensions": {
+            "directness": 1,
+            "breadth": 3,
+            "depth": 3,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "medium"
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "dimensions": {
+            "directness": 3,
+            "breadth": 3,
+            "depth": 3,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "medium"
+        }
+      ],
+      "escalation_result": {
+        "model": "gpt-5.6-sol",
+        "reason": "Contribution shares, grouping, directness, and reverted behavior were disputed.",
+        "result": "One program; José and Zach 40% each, Nick 20%; reverted #78944 earns zero surviving credit."
+      },
+      "rationale": "Had high potential reach through the shared person-identity layer, with credit allocated once across the three material code owners.",
+      "graph_paths": [
+        {
+          "nodes": [
+            "ingestion person write",
+            "coordinator/leader fencing",
+            "lifecycle/persons store",
+            "identity joins",
+            "analytics/flags/cohorts",
+            "KPI 4"
+          ],
+          "edge_types": [
+            "queue/dataflow",
+            "runtime call",
+            "RPC",
+            "table access",
+            "curated KPI"
+          ],
+          "unresolved_edges": [
+            "allowlist exposure",
+            "tenant correctness outcome"
+          ]
+        }
+      ],
+      "commit_ids": [
+        "19428389cc1a46ecfd6a4417c46368a5d7b43ce5",
+        "00190e9730a80a958eb052c5803c42e0be1e3524",
+        "56d0cfb81796f71654d960546ebdf3b96384575b",
+        "5191575fafd15f3f7ab40ee6a41ab06a996b6fce",
+        "f49883e00ba96140782a43db3840afc8eee4f597",
+        "cda2554ad65fd97cfa98d1f0bafcfb5452f03867",
+        "1c9bfb95bed43dba8e5133d3a42809e3e08a1683",
+        "98c4156cbeeabf56e14a752de62e3f89d7c4d9e5",
+        "25d00807d08509d933ae0d612d4c462d4a1bb895",
+        "4776f8c14ebf6487d3c7c986b689a2e9a906b68a",
+        "c93384b2f0a19a4bb963be694c71499cda29f3b7",
+        "508909d761991401a1c4cf9b028e49e7e442076b",
+        "71a5092755d7bd4da58468c7046baf2fd1af4a70",
+        "90b61952d719a851a40074b7adea10445348dcd5",
+        "4352ba21db0e7b095b573b71d89774fe7be56efa",
+        "262ef757a0a0bfeef8cc270007a6879aa8efd21f",
+        "fa1a9a60d471e0ab0882d28bd636ea27fa643f97",
+        "7adab667095ce5bbbd16f3a652e2d5a333c64930",
+        "adc74ebe7a30d88bf41cf02243021ecb51edc80d",
+        "5177b56c595948dc9b498e67954dcf5707f06bb4",
+        "1cabb66a12d5c65602f1737c50d0878e649962be",
+        "97d3086f21bd6ad2d19ee06050424ae6fad678f5",
+        "062311347d5bd2bf9c51f51d5124806ff69b38c7",
+        "e2e77839975bb264c892e3ddcc7d0a2567a75fd9",
+        "188d46c6bc471baa615cad8cc6b578bbebbd1767",
+        "42830b48409d85c1a06d354b57d45cde8d1a0f03",
+        "108c7d22f7439ee6563ae6d65ad433ed09ab0f64",
+        "32a7d759c9ebe7ad9dfb679e62d8f2849db5915f",
+        "5bb18c0c477835f4e16f4651bb18ae8eab0171db"
+      ],
+      "impact_potential": 89,
+      "evidence": [
+        {
+          "commit_id": "19428389cc1a46ecfd6a4417c46368a5d7b43ce5",
+          "subject": "feat(personhog): route ingestion person writes by store mode (#81624)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/19428389cc1a46ecfd6a4417c46368a5d7b43ce5",
+          "pr_number": 81624,
+          "pr_url": "https://github.com/PostHog/posthog/pull/81624"
+        },
+        {
+          "commit_id": "00190e9730a80a958eb052c5803c42e0be1e3524",
+          "subject": "fix(personhog): harden MergePersons payload handling and retry contract (#82270)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/00190e9730a80a958eb052c5803c42e0be1e3524",
+          "pr_number": 82270,
+          "pr_url": "https://github.com/PostHog/posthog/pull/82270"
+        },
+        {
+          "commit_id": "56d0cfb81796f71654d960546ebdf3b96384575b",
+          "subject": "feat(personhog): rollout-aware partition placement during deployment rollouts (#82575)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/56d0cfb81796f71654d960546ebdf3b96384575b",
+          "pr_number": 82575,
+          "pr_url": "https://github.com/PostHog/posthog/pull/82575"
+        },
+        {
+          "commit_id": "5191575fafd15f3f7ab40ee6a41ab06a996b6fce",
+          "subject": "fix(personhog): stop lifecycle claims from queueing on the op row (#82199)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/5191575fafd15f3f7ab40ee6a41ab06a996b6fce",
+          "pr_number": 82199,
+          "pr_url": "https://github.com/PostHog/posthog/pull/82199"
+        },
+        {
+          "commit_id": "f49883e00ba96140782a43db3840afc8eee4f597",
+          "subject": "feat(personhog): establish unresolved merge targets in MergePersons (#81382)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/f49883e00ba96140782a43db3840afc8eee4f597",
+          "pr_number": 81382,
+          "pr_url": "https://github.com/PostHog/posthog/pull/81382"
+        },
+        {
+          "commit_id": "cda2554ad65fd97cfa98d1f0bafcfb5452f03867",
+          "subject": "feat(personhog): attach personless sources inline in MergePersons (#81381)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/cda2554ad65fd97cfa98d1f0bafcfb5452f03867",
+          "pr_number": 81381,
+          "pr_url": "https://github.com/PostHog/posthog/pull/81381"
+        },
+        {
+          "commit_id": "1c9bfb95bed43dba8e5133d3a42809e3e08a1683",
+          "subject": "feat(personhog): MergePersons RPC on the lifecycle service (#79228)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/1c9bfb95bed43dba8e5133d3a42809e3e08a1683",
+          "pr_number": 79228,
+          "pr_url": "https://github.com/PostHog/posthog/pull/79228"
+        },
+        {
+          "commit_id": "98c4156cbeeabf56e14a752de62e3f89d7c4d9e5",
+          "subject": "feat(personhog): fence delete victims through the leader (#81219)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/98c4156cbeeabf56e14a752de62e3f89d7c4d9e5",
+          "pr_number": 81219,
+          "pr_url": "https://github.com/PostHog/posthog/pull/81219"
+        },
+        {
+          "commit_id": "25d00807d08509d933ae0d612d4c462d4a1bb895",
+          "subject": "feat(personhog): personhog persons store (#79960)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/25d00807d08509d933ae0d612d4c462d4a1bb895",
+          "pr_number": 79960,
+          "pr_url": "https://github.com/PostHog/posthog/pull/79960"
+        },
+        {
+          "commit_id": "4776f8c14ebf6487d3c7c986b689a2e9a906b68a",
+          "subject": "feat(ingestion): reland tombstone merges behind the team allowlist (#80062)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/4776f8c14ebf6487d3c7c986b689a2e9a906b68a",
+          "pr_number": 80062,
+          "pr_url": "https://github.com/PostHog/posthog/pull/80062"
+        },
+        {
+          "commit_id": "c93384b2f0a19a4bb963be694c71499cda29f3b7",
+          "subject": "feat(personhog): add FoldPersonDocument leader RPC (#79225)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/c93384b2f0a19a4bb963be694c71499cda29f3b7",
+          "pr_number": 79225,
+          "pr_url": "https://github.com/PostHog/posthog/pull/79225"
+        },
+        {
+          "commit_id": "508909d761991401a1c4cf9b028e49e7e442076b",
+          "subject": "feat(personhog): add lifecycle fencing to the leader (#78258)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/508909d761991401a1c4cf9b028e49e7e442076b",
+          "pr_number": 78258,
+          "pr_url": "https://github.com/PostHog/posthog/pull/78258"
+        },
+        {
+          "commit_id": "71a5092755d7bd4da58468c7046baf2fd1af4a70",
+          "subject": "feat(personhog): warm pools before serving, fix histogram fidelity (#79748)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/71a5092755d7bd4da58468c7046baf2fd1af4a70",
+          "pr_number": 79748,
+          "pr_url": "https://github.com/PostHog/posthog/pull/79748"
+        },
+        {
+          "commit_id": "90b61952d719a851a40074b7adea10445348dcd5",
+          "subject": "revert(ingestion): tombstone merges and lifecycle marks behind a flag (#79682)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/90b61952d719a851a40074b7adea10445348dcd5",
+          "pr_number": 79682,
+          "pr_url": "https://github.com/PostHog/posthog/pull/79682"
+        },
+        {
+          "commit_id": "4352ba21db0e7b095b573b71d89774fe7be56efa",
+          "subject": "feat(ingestion): tombstone merges and lifecycle marks behind a flag (#78944)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/4352ba21db0e7b095b573b71d89774fe7be56efa",
+          "pr_number": 78944,
+          "pr_url": "https://github.com/PostHog/posthog/pull/78944"
+        },
+        {
+          "commit_id": "262ef757a0a0bfeef8cc270007a6879aa8efd21f",
+          "subject": "feat(personhog): add delete saga engine and DeletePersons endpoint flow (#77360)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/262ef757a0a0bfeef8cc270007a6879aa8efd21f",
+          "pr_number": 77360,
+          "pr_url": "https://github.com/PostHog/posthog/pull/77360"
+        },
+        {
+          "commit_id": "fa1a9a60d471e0ab0882d28bd636ea27fa643f97",
+          "subject": "feat(personhog): add lifecycle service skeleton and DeletePersons proto (#74203)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/fa1a9a60d471e0ab0882d28bd636ea27fa643f97",
+          "pr_number": 74203,
+          "pr_url": "https://github.com/PostHog/posthog/pull/74203"
+        },
+        {
+          "commit_id": "7adab667095ce5bbbd16f3a652e2d5a333c64930",
+          "subject": "feat(personhog): tombstone-aware reads and revival on recreate (#74126)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/7adab667095ce5bbbd16f3a652e2d5a333c64930",
+          "pr_number": 74126,
+          "pr_url": "https://github.com/PostHog/posthog/pull/74126"
+        },
+        {
+          "commit_id": "adc74ebe7a30d88bf41cf02243021ecb51edc80d",
+          "subject": "fix(personhog): complete the handoff that was verified, not the one at the key (#76358)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/adc74ebe7a30d88bf41cf02243021ecb51edc80d",
+          "pr_number": 76358,
+          "pr_url": "https://github.com/PostHog/posthog/pull/76358"
+        },
+        {
+          "commit_id": "5177b56c595948dc9b498e67954dcf5707f06bb4",
+          "subject": "feat(personhog): gate serving on a published lease claim (#76169)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/5177b56c595948dc9b498e67954dcf5707f06bb4",
+          "pr_number": 76169,
+          "pr_url": "https://github.com/PostHog/posthog/pull/76169"
+        },
+        {
+          "commit_id": "1cabb66a12d5c65602f1737c50d0878e649962be",
+          "subject": "feat(personhog): broker-enforced epoch fencing via transaction windows (#76100)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/1cabb66a12d5c65602f1737c50d0878e649962be",
+          "pr_number": 76100,
+          "pr_url": "https://github.com/PostHog/posthog/pull/76100"
+        },
+        {
+          "commit_id": "97d3086f21bd6ad2d19ee06050424ae6fad678f5",
+          "subject": "feat(personhog): add lifecycle saga tables and is_deleted columns (#74124)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/97d3086f21bd6ad2d19ee06050424ae6fad678f5",
+          "pr_number": 74124,
+          "pr_url": "https://github.com/PostHog/posthog/pull/74124"
+        },
+        {
+          "commit_id": "062311347d5bd2bf9c51f51d5124806ff69b38c7",
+          "subject": "feat(personhog): warm partitions in parallel during handoffs (#74502)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/062311347d5bd2bf9c51f51d5124806ff69b38c7",
+          "pr_number": 74502,
+          "pr_url": "https://github.com/PostHog/posthog/pull/74502"
+        },
+        {
+          "commit_id": "e2e77839975bb264c892e3ddcc7d0a2567a75fd9",
+          "subject": "fix(personhog): snapshot freeze quorum and bound handoff age (#74025)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/e2e77839975bb264c892e3ddcc7d0a2567a75fd9",
+          "pr_number": 74025,
+          "pr_url": "https://github.com/PostHog/posthog/pull/74025"
+        },
+        {
+          "commit_id": "188d46c6bc471baa615cad8cc6b578bbebbd1767",
+          "subject": "feat(personhog-test-harness): add continuous chaos executor (#73972)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/188d46c6bc471baa615cad8cc6b578bbebbd1767",
+          "pr_number": 73972,
+          "pr_url": "https://github.com/PostHog/posthog/pull/73972"
+        },
+        {
+          "commit_id": "42830b48409d85c1a06d354b57d45cde8d1a0f03",
+          "subject": "fix(personhog): a stuck handoff defers only its own partition (#71774)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/42830b48409d85c1a06d354b57d45cde8d1a0f03",
+          "pr_number": 71774,
+          "pr_url": "https://github.com/PostHog/posthog/pull/71774"
+        },
+        {
+          "commit_id": "108c7d22f7439ee6563ae6d65ad433ed09ab0f64",
+          "subject": "feat(personhog): recover evicted dirty persons from the changelog (#70910)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/108c7d22f7439ee6563ae6d65ad433ed09ab0f64",
+          "pr_number": 70910,
+          "pr_url": "https://github.com/PostHog/posthog/pull/70910"
+        },
+        {
+          "commit_id": "32a7d759c9ebe7ad9dfb679e62d8f2849db5915f",
+          "subject": "fix(personhog): make coordinator election failover fast and reliable (#71321)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/32a7d759c9ebe7ad9dfb679e62d8f2849db5915f",
+          "pr_number": 71321,
+          "pr_url": "https://github.com/PostHog/posthog/pull/71321"
+        },
+        {
+          "commit_id": "5bb18c0c477835f4e16f4651bb18ae8eab0171db",
+          "subject": "feat(personhog): ordered shutdown phases for the lifecycle manager (#71244)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/5bb18c0c477835f4e16f4651bb18ae8eab0171db",
+          "pr_number": 71244,
+          "pr_url": "https://github.com/PostHog/posthog/pull/71244"
+        }
+      ]
     },
     {
-      "id": "initiative-b1",
-      "engineerId": "candidate-b",
-      "title": "Highest-impact initiative pending",
-      "productArea": "Data infrastructure",
-      "kpiHypothesis": "Gross margin",
-      "causalChain": "More efficient processing → lower service cost → better margin",
-      "rationale": "Placeholder rationale based on system behavior rather than lines changed.",
-      "rubric": { "kpi": 5, "reach": 2, "durability": 3, "complexity": 3, "operationalRisk": 2 },
-      "score": 95,
-      "confidence": "Medium",
-      "evidenceLabel": "PR links pending",
-      "evidenceUrl": null
+      "id": "rbac-effective-access",
+      "title": "RBAC effective-access correctness",
+      "objective": "Make inherited, default, settings, and member visibility access resolve from the correct rule without stale or re-derived overrides.",
+      "contributions": [
+        {
+          "person_id": "alex-lider",
+          "role": "lead implementation",
+          "contribution_summary": "Owned resolver semantics, inherited/default fixes, and protected settings/member consumers.",
+          "contribution_share": 0.85,
+          "owned_prs": [
+            76045,
+            77981,
+            83468,
+            83510,
+            85351
+          ],
+          "person_initiative_score": 75.65
+        },
+        {
+          "person_id": "reece-jones",
+          "role": "property-test foundation",
+          "contribution_summary": "Provided the stateful property-based test foundation for access-control behavior.",
+          "contribution_share": 0.15,
+          "owned_prs": [
+            63262
+          ],
+          "person_initiative_score": 13.35
+        }
+      ],
+      "contributor_roles": [
+        "RBAC resolver",
+        "protected API consumers",
+        "property-based tests"
+      ],
+      "product_area": "Permissions and RBAC",
+      "component_ids": [
+        "rbac-resolver",
+        "access-control-mixin",
+        "member-visibility"
+      ],
+      "workload_ids": [
+        "object-authorization",
+        "settings-authorization",
+        "member-visibility"
+      ],
+      "behavioral_predicate": "An entitled organization has object, member, default, or inherited rules whose precedence affects a protected request.",
+      "breadth_scope": "Shared authorization resolver with verified consumers in several product families.",
+      "breadth_basis": "Permission runtime calls into protected dashboards, notebooks, replay, AI, and settings paths.",
+      "affected_components": [
+        "effective-access resolver",
+        "object defaults",
+        "settings visibility",
+        "member visibility"
+      ],
+      "affected_products": [
+        "dashboards",
+        "notebooks",
+        "session replay",
+        "PostHog AI",
+        "settings"
+      ],
+      "unresolved_exposure": "organizations using affected rule combinations and prevented authorization errors are unknown",
+      "kpi_relationship": "direct",
+      "kpi_id": "kpi_health",
+      "kpi_hypothesis": "Healthy customer workload rate",
+      "causal_chain": [
+        "stored access rules",
+        "effective-access resolution",
+        "protected API/resource decision",
+        "correctly authorized product workload"
+      ],
+      "outcome_depth_basis": "A qualifying precedence error can expose or block critical protected resources.",
+      "dimensions": {
+        "directness": 3,
+        "breadth": 3,
+        "depth": 3,
+        "durability": 3
+      },
+      "technical_delivery_context": "Systemic resolver and consumer corrections backed by unit and property-based evidence.",
+      "evidence_grade": "D",
+      "judgment_confidence": "high",
+      "reviewer_agreement": "adjudicated_material_disagreement",
+      "uncertainties": [
+        "No tenant exposure or authorization-failure telemetry.",
+        "Unavailable coordination work is not inferred."
+      ],
+      "correlated_initiative_ids": [],
+      "delivery_state": "shipped",
+      "measurement_state": "awaiting_maturation",
+      "reviewer_outputs": [
+        {
+          "model": "gpt-5.6-luna",
+          "dimensions": {
+            "directness": 1,
+            "breadth": 3,
+            "depth": 3,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-terra",
+          "dimensions": {
+            "directness": 1,
+            "breadth": 3,
+            "depth": 3,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "medium-high"
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "dimensions": {
+            "directness": 3,
+            "breadth": 3,
+            "depth": 3,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "high"
+        }
+      ],
+      "escalation_result": {
+        "model": "gpt-5.6-sol",
+        "reason": "Directness, grouping, contribution share, and fifth-place boundary were disputed.",
+        "result": "Direct KPI4 authorization mechanism; Alex 85%, Reece 15%; fifth place is sensitivity-dependent."
+      },
+      "rationale": "Had high potential reach through verified authorization consumers, with 85% of initiative impact credited to Alex rather than awarding every collaborator the full score.",
+      "graph_paths": [
+        {
+          "nodes": [
+            "RBAC rule resolver",
+            "access-control consumers",
+            "protected product APIs",
+            "authorized customer workload",
+            "KPI 4"
+          ],
+          "edge_types": [
+            "runtime call",
+            "permission check",
+            "registered endpoint",
+            "curated KPI"
+          ],
+          "unresolved_edges": [
+            "tenant rule population",
+            "observed authorization outcome"
+          ]
+        }
+      ],
+      "commit_ids": [
+        "dee0815fd8bc3d7f927bd48acad30c75e03ef49d",
+        "f8a9e08e8f8443de680408566854c66e4b2ab6d5",
+        "cf4335651cc162a7e6b52d172c4c4354df323a36",
+        "bfbe3ab2b990a8754d501c85bebe308a10a3c7cc",
+        "3607efa1a46b6df1a331f719d4617e2a350a6a02",
+        "284101c54f00affe5c8f16cbe18fd0487a8914fd"
+      ],
+      "impact_potential": 89,
+      "evidence": [
+        {
+          "commit_id": "dee0815fd8bc3d7f927bd48acad30c75e03ef49d",
+          "subject": "fix(rbac): keep a project's own default from being overridden (#85351)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/dee0815fd8bc3d7f927bd48acad30c75e03ef49d",
+          "pr_number": 85351,
+          "pr_url": "https://github.com/PostHog/posthog/pull/85351"
+        },
+        {
+          "commit_id": "f8a9e08e8f8443de680408566854c66e4b2ab6d5",
+          "subject": "fix(rbac): kill re-derived effective access for settings and member visibility (#83510)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/f8a9e08e8f8443de680408566854c66e4b2ab6d5",
+          "pr_number": 83510,
+          "pr_url": "https://github.com/PostHog/posthog/pull/83510"
+        },
+        {
+          "commit_id": "cf4335651cc162a7e6b52d172c4c4354df323a36",
+          "subject": "fix(rbac): correctly resolve the inherited level for object default (#83468)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/cf4335651cc162a7e6b52d172c4c4354df323a36",
+          "pr_number": 83468,
+          "pr_url": "https://github.com/PostHog/posthog/pull/83468"
+        },
+        {
+          "commit_id": "bfbe3ab2b990a8754d501c85bebe308a10a3c7cc",
+          "subject": "refactor(rbac): report which rule supplied the access level (#76045)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/bfbe3ab2b990a8754d501c85bebe308a10a3c7cc",
+          "pr_number": 76045,
+          "pr_url": "https://github.com/PostHog/posthog/pull/76045"
+        },
+        {
+          "commit_id": "3607efa1a46b6df1a331f719d4617e2a350a6a02",
+          "subject": "fix(access-control): honor member-specific denial (#77981)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/3607efa1a46b6df1a331f719d4617e2a350a6a02",
+          "pr_number": 77981,
+          "pr_url": "https://github.com/PostHog/posthog/pull/77981"
+        },
+        {
+          "commit_id": "284101c54f00affe5c8f16cbe18fd0487a8914fd",
+          "subject": "chore: add property-based testing for rbac (#63262)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/284101c54f00affe5c8f16cbe18fd0487a8914fd",
+          "pr_number": 63262,
+          "pr_url": "https://github.com/PostHog/posthog/pull/63262"
+        }
+      ]
     },
     {
-      "id": "initiative-c1",
-      "engineerId": "candidate-c",
-      "title": "Highest-impact initiative pending",
-      "productArea": "Session replay",
-      "kpiHypothesis": "Paid conversion",
-      "causalChain": "Clearer customer value → stronger activation → paid conversion",
-      "rationale": "Placeholder rationale describing the expected magnitude and affected users.",
-      "rubric": { "kpi": 4, "reach": 3, "durability": 2, "complexity": 3, "operationalRisk": 1 },
-      "score": 81,
-      "confidence": "Low",
-      "evidenceLabel": "PR links pending",
-      "evidenceUrl": null
+      "id": "leaked-credential-revocation",
+      "title": "Leaked-credential self-revocation",
+      "objective": "Let public reports safely identify and atomically revoke supported leaked personal, project, and OAuth credentials plus paired sessions.",
+      "contributions": [
+        {
+          "person_id": "tom-piccirello",
+          "role": "sole implementation owner",
+          "contribution_summary": "Owned the endpoint, typed detection, throttle, atomic revocation, paired-session handling, notifications, and regression tests.",
+          "contribution_share": 1.0,
+          "owned_prs": [
+            81587,
+            81631
+          ],
+          "person_initiative_score": 81.0
+        }
+      ],
+      "contributor_roles": [
+        "public revocation endpoint",
+        "credential models",
+        "security regression tests"
+      ],
+      "product_area": "Security and credentials",
+      "component_ids": [
+        "leaked-key-endpoint",
+        "credential-revocation"
+      ],
+      "workload_ids": [
+        "public-key-report",
+        "credential-authentication"
+      ],
+      "behavioral_predicate": "A reporter or GitHub scanner submits the exact supported leaked credential within the endpoint throttle.",
+      "breadth_scope": "Shared authentication boundary covering several credential types.",
+      "breadth_basis": "Typed lookup and atomic model revocation paths.",
+      "affected_components": [
+        "personal API keys",
+        "project secret keys",
+        "OAuth tokens",
+        "refresh sessions"
+      ],
+      "affected_products": [
+        "shared API",
+        "OAuth integrations"
+      ],
+      "unresolved_exposure": "report volume, valid leaks, and compromises prevented are unknown",
+      "kpi_relationship": "direct",
+      "kpi_id": "kpi_health",
+      "kpi_hypothesis": "Healthy customer workload rate",
+      "causal_chain": [
+        "leaked credential report",
+        "typed lookup and atomic revoke",
+        "subsequent authentication rejected",
+        "trusted workload"
+      ],
+      "outcome_depth_basis": "For an eligible leak, revocation removes a severe security failure rather than bounded friction.",
+      "dimensions": {
+        "directness": 3,
+        "breadth": 2,
+        "depth": 3,
+        "durability": 3
+      },
+      "technical_delivery_context": "Public fail-safe endpoint with rate limiting, exact matching, atomic revocation, and broad regression tests.",
+      "evidence_grade": "D",
+      "judgment_confidence": "high",
+      "reviewer_agreement": "adjudicated_directness",
+      "uncertainties": [
+        "No observed leaked-key reports or compromise comparison.",
+        "Only supported credential formats meeting the predicate benefit."
+      ],
+      "correlated_initiative_ids": [],
+      "delivery_state": "shipped",
+      "measurement_state": "awaiting_maturation",
+      "reviewer_outputs": [
+        {
+          "model": "gpt-5.6-luna",
+          "dimensions": {
+            "directness": 1,
+            "breadth": 2,
+            "depth": 3,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-terra",
+          "dimensions": {
+            "directness": 1,
+            "breadth": 2,
+            "depth": 3,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "dimensions": {
+            "directness": 3,
+            "breadth": 2,
+            "depth": 3,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "high"
+        }
+      ],
+      "escalation_result": {
+        "model": "gpt-5.6-sol",
+        "reason": "KPI directness differed by two points.",
+        "result": "Direct workload trust mechanism for eligible credentials; exposure remains unknown."
+      },
+      "rationale": "Had high potential reach at a shared authentication boundary by turning a supported public leak report into durable revocation.",
+      "graph_paths": [
+        {
+          "nodes": [
+            "public report endpoint",
+            "credential lookup",
+            "atomic revoke",
+            "authentication rejection",
+            "KPI 4"
+          ],
+          "edge_types": [
+            "registered route",
+            "dataflow",
+            "model write",
+            "runtime authentication",
+            "curated KPI"
+          ],
+          "unresolved_edges": [
+            "report exposure",
+            "prevented compromise"
+          ]
+        }
+      ],
+      "commit_ids": [
+        "88df11ce27a72bb607cb55948f3db5253ca62577",
+        "df60301591b8832be8c2d445534a0d9afe6bf7fb"
+      ],
+      "impact_potential": 81,
+      "evidence": [
+        {
+          "commit_id": "88df11ce27a72bb607cb55948f3db5253ca62577",
+          "subject": "fix(security): address post-merge findings on leaked-key revocation (#81631)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/88df11ce27a72bb607cb55948f3db5253ca62577",
+          "pr_number": 81631,
+          "pr_url": "https://github.com/PostHog/posthog/pull/81631"
+        },
+        {
+          "commit_id": "df60301591b8832be8c2d445534a0d9afe6bf7fb",
+          "subject": "feat(security): add public self-service leaked API key revocation (#81587)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/df60301591b8832be8c2d445534a0d9afe6bf7fb",
+          "pr_number": 81587,
+          "pr_url": "https://github.com/PostHog/posthog/pull/81587"
+        }
+      ]
     },
     {
-      "id": "initiative-d1",
-      "engineerId": "candidate-d",
-      "title": "Highest-impact initiative pending",
-      "productArea": "Error tracking",
-      "kpiHypothesis": "Customer retention",
-      "causalChain": "Faster issue resolution → healthier products → greater retention",
-      "rationale": "Placeholder rationale that will be replaced after code review.",
-      "rubric": { "kpi": 4, "reach": 2, "durability": 3, "complexity": 1, "operationalRisk": 2 },
-      "score": 78,
-      "confidence": "Medium",
-      "evidenceLabel": "PR links pending",
-      "evidenceUrl": null
+      "id": "warehouse-cdc-correctness",
+      "title": "Warehouse CDC correctness and recovery",
+      "objective": "Keep CDC/xmin extraction correct and recoverable through ordering, delete enrichment, resnapshot, slot loss, redelivery, and buffering.",
+      "contributions": [
+        {
+          "person_id": "daniel-rc",
+          "role": "CDC correctness lead",
+          "contribution_summary": "Owned extraction ordering, slot/resnapshot recovery, delete/update enrichment, and most CDC workflow behavior.",
+          "contribution_share": 0.65,
+          "owned_prs": [
+            63133,
+            64713,
+            64719,
+            64725,
+            65458,
+            65585,
+            65589,
+            65594,
+            65903,
+            65905,
+            65908,
+            66202,
+            69049,
+            71560,
+            72435,
+            74877,
+            82568,
+            82696,
+            85687
+          ],
+          "person_initiative_score": 52.65
+        },
+        {
+          "person_id": "tom-owers",
+          "role": "recovery-path contributor",
+          "contribution_summary": "Owned complementary sync/retry/recovery behavior in the same delivered CDC chain.",
+          "contribution_share": 0.35,
+          "owned_prs": [
+            63748,
+            64122,
+            64938,
+            66781,
+            69097,
+            72142,
+            76012,
+            78583,
+            83455
+          ],
+          "person_initiative_score": 28.35
+        }
+      ],
+      "contributor_roles": [
+        "CDC extraction",
+        "slot and resnapshot recovery",
+        "buffer/import recovery"
+      ],
+      "product_area": "Data warehouse",
+      "component_ids": [
+        "cdc-extractor",
+        "cdc-buffer",
+        "warehouse-importer"
+      ],
+      "workload_ids": [
+        "postgres-cdc",
+        "xmin-sync",
+        "warehouse-table-write"
+      ],
+      "behavioral_predicate": "Postgres CDC/xmin extraction, resnapshot, lost-slot recovery, redelivery, update, or delete enrichment executes.",
+      "breadth_scope": "Several verified correctness/recovery workflows inside one warehouse product family.",
+      "breadth_basis": "Temporal/extractor dataflow from source WAL/table to queryable warehouse table.",
+      "affected_components": [
+        "CDC extractor",
+        "replication slots",
+        "buffering",
+        "delete enrichment",
+        "warehouse writer"
+      ],
+      "affected_products": [
+        "data warehouse"
+      ],
+      "unresolved_exposure": "teams using affected sync methods, freshness, and avoided data errors are unknown",
+      "kpi_relationship": "direct",
+      "kpi_id": "kpi_health",
+      "kpi_hypothesis": "Healthy customer workload rate",
+      "causal_chain": [
+        "source WAL or table",
+        "CDC extraction/recovery",
+        "ordered enriched warehouse write",
+        "correct customer query data"
+      ],
+      "outcome_depth_basis": "Eligible failures can silently stale, delete, or misorder critical customer data.",
+      "dimensions": {
+        "directness": 3,
+        "breadth": 2,
+        "depth": 3,
+        "durability": 3
+      },
+      "technical_delivery_context": "One correlated CDC reliability program across extractors, durable workflows, buffering, and recovery.",
+      "evidence_grade": "D",
+      "judgment_confidence": "medium",
+      "reviewer_agreement": "adjudicated_share_and_grouping",
+      "uncertainties": [
+        "No source-level freshness or tenant error telemetry.",
+        "Git cannot distinguish unavailable coordination work."
+      ],
+      "correlated_initiative_ids": [],
+      "delivery_state": "shipped",
+      "measurement_state": "potential",
+      "reviewer_outputs": [
+        {
+          "model": "gpt-5.6-luna",
+          "dimensions": {
+            "directness": 2,
+            "breadth": 2,
+            "depth": 3,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-terra",
+          "dimensions": {
+            "directness": 2,
+            "breadth": 1,
+            "depth": 3,
+            "durability": 2
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "dimensions": {
+            "directness": 3,
+            "breadth": 2,
+            "depth": 3,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "medium"
+        }
+      ],
+      "escalation_result": {
+        "model": "gpt-5.6-sol",
+        "reason": "Breadth, directness, grouping, and contribution shares were disputed.",
+        "result": "One CDC program, Daniel 65% and Tom 35%; separate import-recovery nomination merged here."
+      },
+      "rationale": "Had high potential reach for organizations using affected warehouse sync paths; the initiative protects correctness but does not prove an observed freshness gain.",
+      "graph_paths": [
+        {
+          "nodes": [
+            "source WAL/table",
+            "extractor/slot/buffer",
+            "warehouse table write",
+            "warehouse query",
+            "KPI 4"
+          ],
+          "edge_types": [
+            "dataflow",
+            "Temporal workflow",
+            "object-store edge",
+            "table access",
+            "curated KPI"
+          ],
+          "unresolved_edges": [
+            "tenant exposure",
+            "observed freshness/correctness"
+          ]
+        }
+      ],
+      "commit_ids": [
+        "d02622ea3c086b4b523fc08d3efdef345b8662b6",
+        "8d4dc279a08a2ed42390bc4e559f4f2da58ba6ee",
+        "b097fdfe76f610e7420543a9b4130636fa81460d",
+        "e44d02354b17484a46dc61500129a06dec3b3106",
+        "fa0497fc14580a46e7e03dd9739081295e902be1",
+        "1e306deb57cd4b6ff8680bf9db037063c5fb27c9",
+        "c3ee2bcecb7f69331cb5c22d6dd1b4cb14b98658",
+        "90e9183c692147494d1efeb8f9f31cd992db0c4b",
+        "ab7eb229e6ab39ad40b5aa3b75e4a66a116f9b50",
+        "e33c527d9a287bbc5bccf4dac333ea0d85a1ef85",
+        "4578021e4f234ff67e2f9af1b2832bfc0f0c676e",
+        "d3e8dfff7adcf87657d848ab88004700e71de457",
+        "03f6954e24252e3b9597153b26689a576d36a3cc",
+        "4c3f6fdeb7aba3a5423af27294f8715cfcacf4f2",
+        "29fbb563139054e00aea1e55ae8ec531269ef7f2",
+        "317297676eb7dd60574641ddf0f52a99e484dea2",
+        "ec99d552d0504c3f91255e82b386b080677033f7",
+        "cc3a3177a0acb57368bf1d59268223911a2321aa",
+        "a4f282015e13cccc9500bf3faa517f11c5ec8c7d",
+        "62394d8c333b9c6889274119aed44aa872753ad3",
+        "1c7ebfc63c415e3ecad520eed6cca622b3bb55bc",
+        "2acd5a1ece678d79e2168dbb9ab642c69321d55f",
+        "7adbe096061fd43dd584c9d8ac3ddaae27a60831",
+        "89cdb0913ec9c69bc75bfa060f0fb4dc7e333e37",
+        "9f78caf45110190bfe3d17d245d115eb484c445f",
+        "3dd3e9cf8949222a16099756bd4cfcc17d4dfefd",
+        "a4ffc87f711ea07d6bb0cea536fa43b4bc72a565",
+        "7b33f2b0697646ff3f99a113003b0448e4b45751"
+      ],
+      "impact_potential": 81,
+      "evidence": [
+        {
+          "commit_id": "d02622ea3c086b4b523fc08d3efdef345b8662b6",
+          "subject": "fix(warehouse-sources): read the whole table on an xmin backfill (#85687)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/d02622ea3c086b4b523fc08d3efdef345b8662b6",
+          "pr_number": 85687,
+          "pr_url": "https://github.com/PostHog/posthog/pull/85687"
+        },
+        {
+          "commit_id": "8d4dc279a08a2ed42390bc4e559f4f2da58ba6ee",
+          "subject": "fix(warehouse-sources): surface unclassified CDC extraction failures to triage (#83455)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/8d4dc279a08a2ed42390bc4e559f4f2da58ba6ee",
+          "pr_number": 83455,
+          "pr_url": "https://github.com/PostHog/posthog/pull/83455"
+        },
+        {
+          "commit_id": "b097fdfe76f610e7420543a9b4130636fa81460d",
+          "subject": "feat(warehouse-sources): resolve CDC batch ordering and verify delete enrichment before the write (#82568)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/b097fdfe76f610e7420543a9b4130636fa81460d",
+          "pr_number": 82568,
+          "pr_url": "https://github.com/PostHog/posthog/pull/82568"
+        },
+        {
+          "commit_id": "e44d02354b17484a46dc61500129a06dec3b3106",
+          "subject": "fix(warehouse-sources): stop wiping cdc companion history on redelivery (#82696)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/e44d02354b17484a46dc61500129a06dec3b3106",
+          "pr_number": 82696,
+          "pr_url": "https://github.com/PostHog/posthog/pull/82696"
+        },
+        {
+          "commit_id": "fa0497fc14580a46e7e03dd9739081295e902be1",
+          "subject": "feat(warehouse-sources): shadow-write CDC changes to an S3 buffer (Phase A of buffered ingress) (#74877)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/fa0497fc14580a46e7e03dd9739081295e902be1",
+          "pr_number": 74877,
+          "pr_url": "https://github.com/PostHog/posthog/pull/74877"
+        },
+        {
+          "commit_id": "1e306deb57cd4b6ff8680bf9db037063c5fb27c9",
+          "subject": "fix(postgres): stop CDC retrying an unreachable SSH gateway forever (#78583)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/1e306deb57cd4b6ff8680bf9db037063c5fb27c9",
+          "pr_number": 78583,
+          "pr_url": "https://github.com/PostHog/posthog/pull/78583"
+        },
+        {
+          "commit_id": "c3ee2bcecb7f69331cb5c22d6dd1b4cb14b98658",
+          "subject": "fix(data-imports): don't abort CDC extraction on a heartbeat send timeout (#76012)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/c3ee2bcecb7f69331cb5c22d6dd1b4cb14b98658",
+          "pr_number": 76012,
+          "pr_url": "https://github.com/PostHog/posthog/pull/76012"
+        },
+        {
+          "commit_id": "90e9183c692147494d1efeb8f9f31cd992db0c4b",
+          "subject": "fix(data-warehouse): preserve unchanged TOAST columns in postgres CDC updates (#72435)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/90e9183c692147494d1efeb8f9f31cd992db0c4b",
+          "pr_number": 72435,
+          "pr_url": "https://github.com/PostHog/posthog/pull/72435"
+        },
+        {
+          "commit_id": "ab7eb229e6ab39ad40b5aa3b75e4a66a116f9b50",
+          "subject": "fix(postgres): reconnect on transient WAL peek connection drops in CDC (#72142)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/ab7eb229e6ab39ad40b5aa3b75e4a66a116f9b50",
+          "pr_number": 72142,
+          "pr_url": "https://github.com/PostHog/posthog/pull/72142"
+        },
+        {
+          "commit_id": "e33c527d9a287bbc5bccf4dac333ea0d85a1ef85",
+          "subject": "feat(data-warehouse): resume paused CDC source without a re-sync (#71560)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/e33c527d9a287bbc5bccf4dac333ea0d85a1ef85",
+          "pr_number": 71560,
+          "pr_url": "https://github.com/PostHog/posthog/pull/71560"
+        },
+        {
+          "commit_id": "4578021e4f234ff67e2f9af1b2832bfc0f0c676e",
+          "subject": "feat(data-warehouse): add repair CDC action for lost replication slots (#69049)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/4578021e4f234ff67e2f9af1b2832bfc0f0c676e",
+          "pr_number": 69049,
+          "pr_url": "https://github.com/PostHog/posthog/pull/69049"
+        },
+        {
+          "commit_id": "d3e8dfff7adcf87657d848ab88004700e71de457",
+          "subject": "fix(postgres): retry CDC slot recreation on transient connection drops (#69097)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/d3e8dfff7adcf87657d848ab88004700e71de457",
+          "pr_number": 69097,
+          "pr_url": "https://github.com/PostHog/posthog/pull/69097"
+        },
+        {
+          "commit_id": "03f6954e24252e3b9597153b26689a576d36a3cc",
+          "subject": "fix(postgres): disable idle-in-transaction timeout on CDC stream connection (#66781)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/03f6954e24252e3b9597153b26689a576d36a3cc",
+          "pr_number": 66781,
+          "pr_url": "https://github.com/PostHog/posthog/pull/66781"
+        },
+        {
+          "commit_id": "4c3f6fdeb7aba3a5423af27294f8715cfcacf4f2",
+          "subject": "feat(data-warehouse): mark CDC sources broken instead of looping (#65905)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/4c3f6fdeb7aba3a5423af27294f8715cfcacf4f2",
+          "pr_number": 65905,
+          "pr_url": "https://github.com/PostHog/posthog/pull/65905"
+        },
+        {
+          "commit_id": "29fbb563139054e00aea1e55ae8ec531269ef7f2",
+          "subject": "fix(data-warehouse): bound CDC WAL reads, cap decoder tx buffer (#65908)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/29fbb563139054e00aea1e55ae8ec531269ef7f2",
+          "pr_number": 65908,
+          "pr_url": "https://github.com/PostHog/posthog/pull/65908"
+        },
+        {
+          "commit_id": "317297676eb7dd60574641ddf0f52a99e484dea2",
+          "subject": "feat(data-warehouse): cdc extraction heartbeat and failure job rows (#65903)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/317297676eb7dd60574641ddf0f52a99e484dea2",
+          "pr_number": 65903,
+          "pr_url": "https://github.com/PostHog/posthog/pull/65903"
+        },
+        {
+          "commit_id": "ec99d552d0504c3f91255e82b386b080677033f7",
+          "subject": "fix(data-warehouse): stabilize CDC column types across micro-batches (#66202)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/ec99d552d0504c3f91255e82b386b080677033f7",
+          "pr_number": 66202,
+          "pr_url": "https://github.com/PostHog/posthog/pull/66202"
+        },
+        {
+          "commit_id": "cc3a3177a0acb57368bf1d59268223911a2321aa",
+          "subject": "feat(data-warehouse): add CDC extraction and sweeper metrics (#65589)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/cc3a3177a0acb57368bf1d59268223911a2321aa",
+          "pr_number": 65589,
+          "pr_url": "https://github.com/PostHog/posthog/pull/65589"
+        },
+        {
+          "commit_id": "a4f282015e13cccc9500bf3faa517f11c5ec8c7d",
+          "subject": "fix(data-warehouse): prevent sync_type_config lost updates in CDC (#65594)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/a4f282015e13cccc9500bf3faa517f11c5ec8c7d",
+          "pr_number": 65594,
+          "pr_url": "https://github.com/PostHog/posthog/pull/65594"
+        },
+        {
+          "commit_id": "62394d8c333b9c6889274119aed44aa872753ad3",
+          "subject": "fix(data-warehouse): reset warehouse table on CDC re-snapshot (#65585)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/62394d8c333b9c6889274119aed44aa872753ad3",
+          "pr_number": 65585,
+          "pr_url": "https://github.com/PostHog/posthog/pull/65585"
+        },
+        {
+          "commit_id": "1c7ebfc63c415e3ecad520eed6cca622b3bb55bc",
+          "subject": "fix(data-warehouse): harden CDC table syncs (#65458)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/1c7ebfc63c415e3ecad520eed6cca622b3bb55bc",
+          "pr_number": 65458,
+          "pr_url": "https://github.com/PostHog/posthog/pull/65458"
+        },
+        {
+          "commit_id": "2acd5a1ece678d79e2168dbb9ab642c69321d55f",
+          "subject": "fix(postgres): qualify each table by its own schema when rebuilding CDC publication (#64938)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/2acd5a1ece678d79e2168dbb9ab642c69321d55f",
+          "pr_number": 64938,
+          "pr_url": "https://github.com/PostHog/posthog/pull/64938"
+        },
+        {
+          "commit_id": "7adbe096061fd43dd584c9d8ac3ddaae27a60831",
+          "subject": "fix(data-warehouse): CDC improvements — fix dead orphan-slot sweeper (#64725)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/7adbe096061fd43dd584c9d8ac3ddaae27a60831",
+          "pr_number": 64725,
+          "pr_url": "https://github.com/PostHog/posthog/pull/64725"
+        },
+        {
+          "commit_id": "89cdb0913ec9c69bc75bfa060f0fb4dc7e333e37",
+          "subject": "fix(data-warehouse): CDC improvements — enforce SSL on CDC data-path connections (#64713)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/89cdb0913ec9c69bc75bfa060f0fb4dc7e333e37",
+          "pr_number": 64713,
+          "pr_url": "https://github.com/PostHog/posthog/pull/64713"
+        },
+        {
+          "commit_id": "9f78caf45110190bfe3d17d245d115eb484c445f",
+          "subject": "fix(data-warehouse): CDC improvements — advance slot only past fully-flushed transactions (#64719)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/9f78caf45110190bfe3d17d245d115eb484c445f",
+          "pr_number": 64719,
+          "pr_url": "https://github.com/PostHog/posthog/pull/64719"
+        },
+        {
+          "commit_id": "3dd3e9cf8949222a16099756bd4cfcc17d4dfefd",
+          "subject": "fix(postgres): retry transient connection drop when advancing CDC slot (#64122)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/3dd3e9cf8949222a16099756bd4cfcc17d4dfefd",
+          "pr_number": 64122,
+          "pr_url": "https://github.com/PostHog/posthog/pull/64122"
+        },
+        {
+          "commit_id": "a4ffc87f711ea07d6bb0cea536fa43b4bc72a565",
+          "subject": "fix(postgres): retry transient dropped connection on CDC connect (#63748)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/a4ffc87f711ea07d6bb0cea536fa43b4bc72a565",
+          "pr_number": 63748,
+          "pr_url": "https://github.com/PostHog/posthog/pull/63748"
+        },
+        {
+          "commit_id": "7b33f2b0697646ff3f99a113003b0448e4b45751",
+          "subject": "fix(data-warehouse): auto-recover CDC when replication slot is invalidated (#63133)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/7b33f2b0697646ff3f99a113003b0448e4b45751",
+          "pr_number": 63133,
+          "pr_url": "https://github.com/PostHog/posthog/pull/63133"
+        }
+      ]
     },
     {
-      "id": "initiative-e1",
-      "engineerId": "candidate-e",
-      "title": "Highest-impact initiative pending",
-      "productArea": "Developer experience",
-      "kpiHypothesis": "Engineering velocity",
-      "causalChain": "Reusable tooling → faster safe delivery → more product value",
-      "rationale": "Placeholder rationale for durable internal leverage.",
-      "rubric": { "kpi": 3, "reach": 3, "durability": 3, "complexity": 2, "operationalRisk": 1 },
-      "score": 73,
-      "confidence": "High",
-      "evidenceLabel": "PR links pending",
-      "evidenceUrl": null
+      "id": "large-result-query-cache",
+      "title": "Large-result query-cache storage",
+      "objective": "Keep shared query results cacheable when compressed payloads exceed Redis-friendly sizes by storing an S3 pointer with safe fallback.",
+      "contributions": [
+        {
+          "person_id": "sandy-spicer",
+          "role": "storage mechanism lead",
+          "contribution_summary": "Owned the S3-pointer format, rollout behavior, bounded uploads, reads/fallback, metrics, and storage tests.",
+          "contribution_share": 0.7,
+          "owned_prs": [
+            82910
+          ],
+          "person_initiative_score": 56.7
+        },
+        {
+          "person_id": "andy-zhao",
+          "role": "size/failure foundation",
+          "contribution_summary": "Owned earlier cache-size and failure behavior used by the mechanism.",
+          "contribution_share": 0.2,
+          "owned_prs": [
+            72777,
+            73425,
+            82393
+          ],
+          "person_initiative_score": 16.2
+        },
+        {
+          "person_id": "paul-dambra",
+          "role": "shared client foundation",
+          "contribution_summary": "Owned consolidated process-wide Redis discovery/client work used by the cache facade.",
+          "contribution_share": 0.1,
+          "owned_prs": [
+            60912,
+            61363
+          ],
+          "person_initiative_score": 8.1
+        }
+      ],
+      "contributor_roles": [
+        "S3 pointer storage",
+        "cache-size/failure handling",
+        "Redis client foundation"
+      ],
+      "product_area": "Query platform",
+      "component_ids": [
+        "query-cache",
+        "redis-cache",
+        "object-storage"
+      ],
+      "workload_ids": [
+        "query-result-cache-read",
+        "query-result-cache-write"
+      ],
+      "behavioral_predicate": "A compressed result meets the configured large-result threshold and rollout is shadow/on, or a reader encounters an existing S3 pointer.",
+      "breadth_scope": "Shared query facade with verified product analytics, web analytics, and recurring/reminder consumers.",
+      "breadth_basis": "Runtime cache facade consumers and pointer dataflow, not dependency count.",
+      "affected_components": [
+        "query cache facade",
+        "Redis entries",
+        "S3 result storage"
+      ],
+      "affected_products": [
+        "product analytics",
+        "web analytics",
+        "recurring insights",
+        "reminders"
+      ],
+      "unresolved_exposure": "rollout enrollment, qualifying result sizes, latency, cache hits, and query completion changes are unknown",
+      "kpi_relationship": "direct",
+      "kpi_id": "kpi_health",
+      "kpi_hypothesis": "Healthy customer workload rate",
+      "causal_chain": [
+        "large query result",
+        "Redis inline or S3 pointer write",
+        "cache read/fallback",
+        "completed product query"
+      ],
+      "outcome_depth_basis": "Prevents meaningful query completion/reliability failures for qualifying results without claiming every query benefits.",
+      "dimensions": {
+        "directness": 3,
+        "breadth": 3,
+        "depth": 2,
+        "durability": 3
+      },
+      "technical_delivery_context": "Backwards-compatible pointer storage with feature rollout, bounded async behavior, metrics, and extensive tests.",
+      "evidence_grade": "D",
+      "judgment_confidence": "medium",
+      "reviewer_agreement": "adjudicated_share_and_directness",
+      "uncertainties": [
+        "The threshold and rollout sharply narrow exposure.",
+        "No latency or completion telemetry.",
+        "Shares reflect visible code only."
+      ],
+      "correlated_initiative_ids": [],
+      "delivery_state": "shipped",
+      "measurement_state": "awaiting_maturation",
+      "reviewer_outputs": [
+        {
+          "model": "gpt-5.6-luna",
+          "dimensions": {
+            "directness": 3,
+            "breadth": 3,
+            "depth": 2,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-terra",
+          "dimensions": {
+            "directness": 1,
+            "breadth": 2,
+            "depth": 2,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "dimensions": {
+            "directness": 3,
+            "breadth": 3,
+            "depth": 2,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "medium"
+        }
+      ],
+      "escalation_result": {
+        "model": "gpt-5.6-sol",
+        "reason": "Directness, breadth, and contribution shares were disputed.",
+        "result": "Sandy 70%, Andy 20%, Paul 10%; shared verified query consumers support breadth 3, predicate remains explicit."
+      },
+      "rationale": "Had high potential reach through the shared query facade for qualifying oversized results; 70% of impact is credited to Sandy’s delivered storage mechanism.",
+      "graph_paths": [
+        {
+          "nodes": [
+            "query runner/cache facade",
+            "Redis inline or S3 pointer",
+            "cache read/recompute",
+            "analytics/reminder consumers",
+            "KPI 4"
+          ],
+          "edge_types": [
+            "runtime call",
+            "dataflow",
+            "object-store pointer",
+            "verified consumer",
+            "curated KPI"
+          ],
+          "unresolved_edges": [
+            "rollout exposure",
+            "latency/completion outcome"
+          ]
+        }
+      ],
+      "commit_ids": [
+        "ae1e6cd4eecd8ab084bc3c2e06f5d121c17d5b4c",
+        "01e0225450f1316ad9d6a568d612cd074ad655bd",
+        "890f6bd223fc19ee528a9cf4a6b2bfc1ce44997f",
+        "dd25283cd3a812b26299f6eddcf5ba2d737c483b",
+        "9d1d07ec51d99737c217ca970271a607d5fb6dd6",
+        "31ba0307936a215fffa44e8107c5d882707f8dd3"
+      ],
+      "impact_potential": 81,
+      "evidence": [
+        {
+          "commit_id": "ae1e6cd4eecd8ab084bc3c2e06f5d121c17d5b4c",
+          "subject": "feat(query-cache): store large cached results in S3 behind a Redis pointer (#82910)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/ae1e6cd4eecd8ab084bc3c2e06f5d121c17d5b4c",
+          "pr_number": 82910,
+          "pr_url": "https://github.com/PostHog/posthog/pull/82910"
+        },
+        {
+          "commit_id": "01e0225450f1316ad9d6a568d612cd074ad655bd",
+          "subject": "feat(query-cache): break on TOO_MANY_BYTES failures (#82393)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/01e0225450f1316ad9d6a568d612cd074ad655bd",
+          "pr_number": 82393,
+          "pr_url": "https://github.com/PostHog/posthog/pull/82393"
+        },
+        {
+          "commit_id": "890f6bd223fc19ee528a9cf4a6b2bfc1ce44997f",
+          "subject": "feat(query): cache deterministic query failures with a circuit breaker (#72777)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/890f6bd223fc19ee528a9cf4a6b2bfc1ce44997f",
+          "pr_number": 72777,
+          "pr_url": "https://github.com/PostHog/posthog/pull/72777"
+        },
+        {
+          "commit_id": "dd25283cd3a812b26299f6eddcf5ba2d737c483b",
+          "subject": "chore(query): consolidate query result caching into posthog/query_cache (#73425)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/dd25283cd3a812b26299f6eddcf5ba2d737c483b",
+          "pr_number": 73425,
+          "pr_url": "https://github.com/PostHog/posthog/pull/73425"
+        },
+        {
+          "commit_id": "9d1d07ec51d99737c217ca970271a607d5fb6dd6",
+          "subject": "fix(caching): share query_cache RedisCluster client process-wide (#61363)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/9d1d07ec51d99737c217ca970271a607d5fb6dd6",
+          "pr_number": 61363,
+          "pr_url": "https://github.com/PostHog/posthog/pull/61363"
+        },
+        {
+          "commit_id": "31ba0307936a215fffa44e8107c5d882707f8dd3",
+          "subject": "feat(caching): instrument and prewarm query_cache RedisCluster discovery (#60912)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/31ba0307936a215fffa44e8107c5d882707f8dd3",
+          "pr_number": 60912,
+          "pr_url": "https://github.com/PostHog/posthog/pull/60912"
+        }
+      ]
+    },
+    {
+      "id": "scoped-token-boundary",
+      "title": "Scoped-token tenant boundary",
+      "objective": "Keep scoped personal, OAuth, and ID-JAG token paths inside their teams and organizations, including current/self and moved-project cases.",
+      "commit_ids": [
+        "989e88e0027cb67eb4d646c93c4029e6b78e82f8"
+      ],
+      "contributions": [
+        {
+          "person_id": "yasen",
+          "role": "sole implementation owner",
+          "contribution_summary": "Owned shared authenticator scope helpers, queryset/current-object fixes, moved-project reconciliation, and cross-authenticator tests.",
+          "contribution_share": 1.0,
+          "owned_prs": [
+            83205
+          ],
+          "person_initiative_score": 78.0
+        }
+      ],
+      "contributor_roles": [
+        "authenticator scope helpers",
+        "project/team APIs",
+        "tenant-boundary tests"
+      ],
+      "product_area": "API tenant isolation",
+      "component_ids": [
+        "api-permissions",
+        "project-viewset",
+        "team-viewset"
+      ],
+      "workload_ids": [
+        "scoped-api-request",
+        "current-project-resolution"
+      ],
+      "behavioral_predicate": "A PAK, OAuth, or ID-JAG token has non-empty team/organization scope and uses an affected project/team/current/self path, including a moved project.",
+      "breadth_scope": "Shared control-plane tenant boundary across multiple authenticator types and project/team APIs.",
+      "breadth_basis": "Runtime permission/queryset/object-resolution paths.",
+      "affected_components": [
+        "project API",
+        "team API",
+        "data management API",
+        "token scope helpers"
+      ],
+      "affected_products": [
+        "shared API",
+        "OAuth",
+        "ID-JAG"
+      ],
+      "unresolved_exposure": "scoped token population, affected paths, and prevented cross-scope access are unknown",
+      "kpi_relationship": "direct",
+      "kpi_id": "kpi_health",
+      "kpi_hypothesis": "Healthy customer workload rate",
+      "causal_chain": [
+        "scoped token",
+        "authenticator scope helper",
+        "queryset/current-object restriction",
+        "tenant-correct API workload"
+      ],
+      "outcome_depth_basis": "An eligible failure crosses a critical tenant authorization boundary.",
+      "dimensions": {
+        "directness": 3,
+        "breadth": 2,
+        "depth": 3,
+        "durability": 2
+      },
+      "technical_delivery_context": "Focused control-plane correction spanning PAK, OAuth, and ID-JAG with regression coverage.",
+      "evidence_grade": "D",
+      "judgment_confidence": "high",
+      "reviewer_agreement": "adjudicated_directness_and_boundary",
+      "uncertainties": [
+        "Very recent work is awaiting maturation.",
+        "No token exposure or observed authorization outcome."
+      ],
+      "correlated_initiative_ids": [],
+      "delivery_state": "shipped",
+      "measurement_state": "awaiting_maturation",
+      "reviewer_outputs": [
+        {
+          "model": "gpt-5.6-luna",
+          "dimensions": {
+            "directness": 1,
+            "breadth": 3,
+            "depth": 3,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-terra",
+          "dimensions": {
+            "directness": 1,
+            "breadth": 3,
+            "depth": 3,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "dimensions": {
+            "directness": 3,
+            "breadth": 2,
+            "depth": 3,
+            "durability": 2
+          },
+          "grade": "D",
+          "confidence": "high"
+        }
+      ],
+      "escalation_result": {
+        "model": "gpt-5.6-sol",
+        "reason": "Directness and top-five boundary required adjudication.",
+        "result": "Direct KPI4 tenant-correctness mechanism; breadth 2 due shared control plane rather than proven multi-product dataflow."
+      },
+      "rationale": "Had high potential reach through scoped API authorization, with a severe outcome for eligible boundary failures and unknown runtime exposure.",
+      "graph_paths": [
+        {
+          "nodes": [
+            "PAK/OAuth/ID-JAG authenticator",
+            "scope helpers",
+            "project/team queryset or current object",
+            "control-plane API",
+            "KPI 4"
+          ],
+          "edge_types": [
+            "runtime authentication",
+            "permission check",
+            "query filter",
+            "registered endpoint",
+            "curated KPI"
+          ],
+          "unresolved_edges": [
+            "token exposure",
+            "observed denial/cross-scope outcome"
+          ]
+        }
+      ],
+      "impact_potential": 78,
+      "evidence": [
+        {
+          "commit_id": "989e88e0027cb67eb4d646c93c4029e6b78e82f8",
+          "subject": "fix(api): keep scoped tokens inside their projects and organizations (#83205)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/989e88e0027cb67eb4d646c93c4029e6b78e82f8",
+          "pr_number": 83205,
+          "pr_url": "https://github.com/PostHog/posthog/pull/83205"
+        }
+      ]
+    },
+    {
+      "id": "shared-204-205",
+      "title": "Shared 204/205 API parsing",
+      "objective": "Resolve successful empty-body responses before the browser attempts to read a body that is not there.",
+      "commit_ids": [
+        "75193ee182145ca6894255cfa58dd4a69c1e8c53"
+      ],
+      "contributions": [
+        {
+          "person_id": "carlos-marchal",
+          "role": "sole human implementation owner",
+          "contribution_summary": "Owned the shared response predicate and regression test; bot/model co-authors receive no human credit.",
+          "contribution_share": 1.0,
+          "owned_prs": [
+            82511
+          ],
+          "person_initiative_score": 78.0
+        }
+      ],
+      "contributor_roles": [
+        "shared API helper",
+        "frontend regression test"
+      ],
+      "product_area": "Shared frontend",
+      "component_ids": [
+        "frontend-api-client"
+      ],
+      "workload_ids": [
+        "frontend-api-response-parse"
+      ],
+      "behavioral_predicate": "A shared frontend API caller receives HTTP 204, HTTP 205, or a null body.",
+      "breadth_scope": "Verified shared helper callers across many product surfaces, bounded by a narrow response predicate.",
+      "breadth_basis": "Typed imports plus the actual shared runtime response path; importer count is not user reach.",
+      "affected_components": [
+        "frontend API client"
+      ],
+      "affected_products": [
+        "shared web app",
+        "multiple product surfaces"
+      ],
+      "unresolved_exposure": "endpoints returning eligible response shapes, browser mix, requests, and failures prevented are unknown",
+      "kpi_relationship": "direct",
+      "kpi_id": "kpi_health",
+      "kpi_hypothesis": "Healthy customer workload rate",
+      "causal_chain": [
+        "successful empty response",
+        "shared API response predicate",
+        "skip empty-body read",
+        "successful frontend mutation"
+      ],
+      "outcome_depth_basis": "Prevents meaningful completion failures for eligible interactions; the predicate prevents assuming every caller benefits.",
+      "dimensions": {
+        "directness": 3,
+        "breadth": 3,
+        "depth": 2,
+        "durability": 2
+      },
+      "technical_delivery_context": "A concise shared behavior correction with an exact regression test; size and difficulty did not score.",
+      "evidence_grade": "D",
+      "judgment_confidence": "high",
+      "reviewer_agreement": "adjudicated_material_disagreement",
+      "uncertainties": [
+        "Static caller breadth is only an upper bound.",
+        "Runtime endpoint and browser exposure are unknown."
+      ],
+      "correlated_initiative_ids": [],
+      "delivery_state": "shipped",
+      "measurement_state": "awaiting_maturation",
+      "reviewer_outputs": [
+        {
+          "model": "gpt-5.6-luna",
+          "dimensions": {
+            "directness": 3,
+            "breadth": 3,
+            "depth": 2,
+            "durability": 2
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-terra",
+          "dimensions": {
+            "directness": 1,
+            "breadth": 1,
+            "depth": 1,
+            "durability": 2
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "dimensions": {
+            "directness": 3,
+            "breadth": 3,
+            "depth": 2,
+            "durability": 2
+          },
+          "grade": "D",
+          "confidence": "high"
+        }
+      ],
+      "escalation_result": {
+        "model": "gpt-5.6-sol",
+        "reason": "Reviewers differed by 45 initiative points and this candidate was at the top-five boundary.",
+        "result": "Direct KPI4 parsing mechanism and breadth 3 through verified shared callers; behavioral predicate remains explicit."
+      },
+      "rationale": "Had high potential reach through the verified shared API client while benefiting only the unknown subset of requests with empty successful responses.",
+      "graph_paths": [
+        {
+          "nodes": [
+            "frontend/src/lib/api.ts",
+            "shared API callers",
+            "product mutations",
+            "successful eligible interaction",
+            "KPI 4"
+          ],
+          "edge_types": [
+            "runtime call",
+            "typed import",
+            "verified product consumer",
+            "curated KPI"
+          ],
+          "unresolved_edges": [
+            "eligible endpoint population",
+            "browser exposure",
+            "failure-rate outcome"
+          ]
+        }
+      ],
+      "impact_potential": 78,
+      "evidence": [
+        {
+          "commit_id": "75193ee182145ca6894255cfa58dd4a69c1e8c53",
+          "subject": "fix(api): resolve empty 204/205 bodies to null before reading them (#82511)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/75193ee182145ca6894255cfa58dd4a69c1e8c53",
+          "pr_number": 82511,
+          "pr_url": "https://github.com/PostHog/posthog/pull/82511"
+        }
+      ]
+    },
+    {
+      "id": "flags-evaluation-lifecycle",
+      "title": "Feature-flag evaluation, cache, and lifecycle consistency",
+      "objective": "Keep cached flag definitions and durable evaluation records correct, repairable, and deletable across their lifecycle.",
+      "contributions": [
+        {
+          "person_id": "phil-haack",
+          "role": "sole grouped initiative owner",
+          "contribution_summary": "Owned the correlated cache verification/repair, evaluation-table, schema, and deletion-lifecycle work.",
+          "contribution_share": 1.0,
+          "owned_prs": [
+            60533,
+            62817,
+            64073,
+            66209,
+            67971,
+            69053,
+            72990,
+            78070,
+            80029,
+            80994,
+            81463,
+            82056,
+            82117,
+            82119,
+            82239,
+            83382
+          ],
+          "person_initiative_score": 74.0
+        }
+      ],
+      "contributor_roles": [
+        "flag cache lifecycle",
+        "evaluation records",
+        "deletion coverage"
+      ],
+      "product_area": "Feature flags",
+      "component_ids": [
+        "flag-cache",
+        "flag-evaluations-table",
+        "flag-deletion"
+      ],
+      "workload_ids": [
+        "local-flag-evaluation",
+        "flag-evaluation-recording",
+        "data-deletion"
+      ],
+      "behavioral_predicate": "A flag definition is cached, evaluated, invalidated, repaired, recorded, or deleted through an affected path.",
+      "breadth_scope": "A shared flag-decision workload plus its evaluation and lifecycle paths.",
+      "breadth_basis": "Kafka/cache/table/delete runtime and dataflow evidence.",
+      "affected_components": [
+        "HyperCache",
+        "local evaluation",
+        "flag evaluations ClickHouse table",
+        "data deletion"
+      ],
+      "affected_products": [
+        "feature flags",
+        "experiments",
+        "shared flag consumers"
+      ],
+      "unresolved_exposure": "affected flag evaluations, teams, cache errors, and deletion runs are unknown",
+      "kpi_relationship": "direct",
+      "kpi_id": "kpi_health",
+      "kpi_hypothesis": "Healthy customer workload rate",
+      "causal_chain": [
+        "flag mutation/evaluation",
+        "cache builder or evaluation table",
+        "flag decision/lifecycle cleanup",
+        "healthy flag workload"
+      ],
+      "outcome_depth_basis": "Improves meaningful consistency and lifecycle reliability but evidence does not establish a severe blocker for each eligible unit.",
+      "dimensions": {
+        "directness": 3,
+        "breadth": 2,
+        "depth": 2,
+        "durability": 3
+      },
+      "technical_delivery_context": "Multiple correlated lifecycle stages are grouped once rather than counted as independent initiatives.",
+      "evidence_grade": "D",
+      "judgment_confidence": "medium",
+      "reviewer_agreement": "adjudicated_grouping_and_boundary",
+      "uncertainties": [
+        "Evaluation records are partly diagnostic.",
+        "Cache/evaluation exposure and outcome are unmeasured.",
+        "Fifth-place membership changes under some registered weights."
+      ],
+      "correlated_initiative_ids": [],
+      "delivery_state": "shipped",
+      "measurement_state": "potential",
+      "reviewer_outputs": [
+        {
+          "model": "gpt-5.6-luna",
+          "dimensions": {
+            "directness": 2,
+            "breadth": 3,
+            "depth": 2,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-terra",
+          "dimensions": {
+            "directness": 2,
+            "breadth": 2,
+            "depth": 2,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "dimensions": {
+            "directness": 3,
+            "breadth": 2,
+            "depth": 2,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "medium"
+        }
+      ],
+      "escalation_result": {
+        "model": "gpt-5.6-sol",
+        "reason": "Feature-chain grouping and fifth-place boundary were disputed.",
+        "result": "One correlated consistency/lifecycle initiative; boundary sensitivity must be disclosed."
+      },
+      "rationale": "Had high potential reach through a shared flag-decision workload, but is just outside the baseline top five and can enter under weight perturbation.",
+      "graph_paths": [
+        {
+          "nodes": [
+            "flag mutation/evaluation",
+            "Kafka/cache builder/HyperCache",
+            "evaluation table and cleanup",
+            "flag decision workload",
+            "KPI 4"
+          ],
+          "edge_types": [
+            "runtime call",
+            "queue/dataflow",
+            "cache write/read",
+            "table access",
+            "curated KPI"
+          ],
+          "unresolved_edges": [
+            "team exposure",
+            "decision correctness outcome"
+          ]
+        }
+      ],
+      "commit_ids": [
+        "1bbce15f02195840df6129d4eff8dd768e88b044",
+        "806bf3cb8a5c4f49a073d454df1ee4c917323e0d",
+        "f56a6696725e990cdf771f72e8d14617146ea177",
+        "624441fc016f862b90e2e5b8956a61cfff21aa01",
+        "e94c989059374700f6bf08abfd828f0688c7032a",
+        "15f169767be40493d3e9130977985c05b0afb1b6",
+        "2448e460fe939563b528508335f1e457ef6aa938",
+        "b38bae0b4607b6905ff2f47b36df7eb1c48a217c",
+        "052f9e9f4f04d23a92690582bd9edca167d09c6d",
+        "3591ba0c2e10708eae507649733c1ebd276062b5",
+        "cf7623543b8e502d2f9e639fabaafcbf2c914710",
+        "7137730e62f8fd963f267a94cd09446cfd2d157c",
+        "fd2bae6b7021bf29d0c1983fff3c1ea4bbaeb1b0",
+        "a53590128502170bf51373d5afeaa6caf35ba616",
+        "57f74c7e4f6a3f18b1caf03a15634935f6662be8",
+        "a77afcbc79af116430da7e5735f2d42f53a2b88a"
+      ],
+      "impact_potential": 74,
+      "evidence": [
+        {
+          "commit_id": "1bbce15f02195840df6129d4eff8dd768e88b044",
+          "subject": "feat(flags): switch flag_evaluations typed columns to DEFAULT (#83382)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/1bbce15f02195840df6129d4eff8dd768e88b044",
+          "pr_number": 83382,
+          "pr_url": "https://github.com/PostHog/posthog/pull/83382"
+        },
+        {
+          "commit_id": "806bf3cb8a5c4f49a073d454df1ee4c917323e0d",
+          "subject": "perf(flags): drop unreferenced inactive flags from cached payloads (#82117)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/806bf3cb8a5c4f49a073d454df1ee4c917323e0d",
+          "pr_number": 82117,
+          "pr_url": "https://github.com/PostHog/posthog/pull/82117"
+        },
+        {
+          "commit_id": "f56a6696725e990cdf771f72e8d14617146ea177",
+          "subject": "feat(flags): sweep flag_evaluations in data deletions (#82056)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/f56a6696725e990cdf771f72e8d14617146ea177",
+          "pr_number": 82056,
+          "pr_url": "https://github.com/PostHog/posthog/pull/82056"
+        },
+        {
+          "commit_id": "624441fc016f862b90e2e5b8956a61cfff21aa01",
+          "subject": "feat(flags): sweep soft-deleted flags' usage dashboards by default (#82239)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/624441fc016f862b90e2e5b8956a61cfff21aa01",
+          "pr_number": 82239,
+          "pr_url": "https://github.com/PostHog/posthog/pull/82239"
+        },
+        {
+          "commit_id": "e94c989059374700f6bf08abfd828f0688c7032a",
+          "subject": "feat(flags): reject usage dashboard generation for deleted flags (#82119)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/e94c989059374700f6bf08abfd828f0688c7032a",
+          "pr_number": 82119,
+          "pr_url": "https://github.com/PostHog/posthog/pull/82119"
+        },
+        {
+          "commit_id": "15f169767be40493d3e9130977985c05b0afb1b6",
+          "subject": "feat(flags): add command to delete auto-generated flag usage insights (#80029)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/15f169767be40493d3e9130977985c05b0afb1b6",
+          "pr_number": 80029,
+          "pr_url": "https://github.com/PostHog/posthog/pull/80029"
+        },
+        {
+          "commit_id": "2448e460fe939563b528508335f1e457ef6aa938",
+          "subject": "perf(flags): drop unreachable filters from cached inactive flags (#81463)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/2448e460fe939563b528508335f1e457ef6aa938",
+          "pr_number": 81463,
+          "pr_url": "https://github.com/PostHog/posthog/pull/81463"
+        },
+        {
+          "commit_id": "b38bae0b4607b6905ff2f47b36df7eb1c48a217c",
+          "subject": "feat(flags): mirror the events schema in flag_evaluations (#80994)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/b38bae0b4607b6905ff2f47b36df7eb1c48a217c",
+          "pr_number": 80994,
+          "pr_url": "https://github.com/PostHog/posthog/pull/80994"
+        },
+        {
+          "commit_id": "052f9e9f4f04d23a92690582bd9edca167d09c6d",
+          "subject": "fix(flags): repair Redis on hypercache S3 hit (#78070)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/052f9e9f4f04d23a92690582bd9edca167d09c6d",
+          "pr_number": 78070,
+          "pr_url": "https://github.com/PostHog/posthog/pull/78070"
+        },
+        {
+          "commit_id": "3591ba0c2e10708eae507649733c1ebd276062b5",
+          "subject": "feat(flags): add flag_evaluations ClickHouse table (#72990)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/3591ba0c2e10708eae507649733c1ebd276062b5",
+          "pr_number": 72990,
+          "pr_url": "https://github.com/PostHog/posthog/pull/72990"
+        },
+        {
+          "commit_id": "cf7623543b8e502d2f9e639fabaafcbf2c914710",
+          "subject": "feat(flags): add staff tools to inspect and manage flag caches (#69053)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/cf7623543b8e502d2f9e639fabaafcbf2c914710",
+          "pr_number": 69053,
+          "pr_url": "https://github.com/PostHog/posthog/pull/69053"
+        },
+        {
+          "commit_id": "7137730e62f8fd963f267a94cd09446cfd2d157c",
+          "subject": "fix(flags): let SoftTimeLimitExceeded propagate in cache verification (#67971)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/7137730e62f8fd963f267a94cd09446cfd2d157c",
+          "pr_number": 67971,
+          "pr_url": "https://github.com/PostHog/posthog/pull/67971"
+        },
+        {
+          "commit_id": "fd2bae6b7021bf29d0c1983fff3c1ea4bbaeb1b0",
+          "subject": "perf(hypercache): skip unchanged writes in ETag-enabled caches (#66209)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/fd2bae6b7021bf29d0c1983fff3c1ea4bbaeb1b0",
+          "pr_number": 66209,
+          "pr_url": "https://github.com/PostHog/posthog/pull/66209"
+        },
+        {
+          "commit_id": "a53590128502170bf51373d5afeaa6caf35ba616",
+          "subject": "feat(flags): add flags-cache-builder Kafka consumer binary (#64073)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/a53590128502170bf51373d5afeaa6caf35ba616",
+          "pr_number": 64073,
+          "pr_url": "https://github.com/PostHog/posthog/pull/64073"
+        },
+        {
+          "commit_id": "57f74c7e4f6a3f18b1caf03a15634935f6662be8",
+          "subject": "feat(flags): produce flags-cache invalidations to Kafka (dual-write) (#62817)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/57f74c7e4f6a3f18b1caf03a15634935f6662be8",
+          "pr_number": 62817,
+          "pr_url": "https://github.com/PostHog/posthog/pull/62817"
+        },
+        {
+          "commit_id": "a77afcbc79af116430da7e5735f2d42f53a2b88a",
+          "subject": "fix(flags): apply grace period to flag definitions cache verification (#60533)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/a77afcbc79af116430da7e5735f2d42f53a2b88a",
+          "pr_number": 60533,
+          "pr_url": "https://github.com/PostHog/posthog/pull/60533"
+        }
+      ]
+    },
+    {
+      "id": "capture-limiter-bounds",
+      "title": "Capture rate-limiter bounds",
+      "objective": "Bound high-cardinality global limiter work to enforceable keys and skip it when person processing is disabled.",
+      "contributions": [
+        {
+          "person_id": "eli-reisman",
+          "role": "limiter bounds lead",
+          "contribution_summary": "Owned dynamic thresholds and the bounded Redis/local pending-work mechanism with integration evidence.",
+          "contribution_share": 0.75,
+          "owned_prs": [
+            71408,
+            71409,
+            83250
+          ],
+          "person_initiative_score": 55.5
+        },
+        {
+          "person_id": "pawel-ledwon",
+          "role": "bypass optimization owner",
+          "contribution_summary": "Owned the person-processing predicate that skips unnecessary global-limiter work.",
+          "contribution_share": 0.25,
+          "owned_prs": [
+            83013
+          ],
+          "person_initiative_score": 18.5
+        }
+      ],
+      "contributor_roles": [
+        "dynamic thresholds",
+        "bounded limiter state",
+        "predicate bypass"
+      ],
+      "product_area": "Event ingestion",
+      "component_ids": [
+        "rust-capture",
+        "global-rate-limiter",
+        "redis"
+      ],
+      "workload_ids": [
+        "event-capture",
+        "person-processing-admission"
+      ],
+      "behavioral_predicate": "The global limiter is enabled and capture traffic produces enforceable person-processing keys, especially under high cardinality.",
+      "breadth_scope": "One shared ingestion workload with capture v0/v1 admission paths.",
+      "breadth_basis": "Runtime request-to-Redis-to-Kafka admission flow.",
+      "affected_components": [
+        "Rust capture",
+        "Redis limiter",
+        "person processing"
+      ],
+      "affected_products": [
+        "shared ingestion",
+        "downstream event products"
+      ],
+      "unresolved_exposure": "eligible traffic, Redis work avoided, latency, and failure-rate changes are unknown",
+      "kpi_relationship": "direct",
+      "kpi_id": "kpi_health",
+      "kpi_hypothesis": "Healthy customer workload rate",
+      "causal_chain": [
+        "capture request",
+        "bounded limiter state and Redis work",
+        "admission/fail-open decision",
+        "event ingestion workload"
+      ],
+      "outcome_depth_basis": "Prevents meaningful shared-ingestion resource and completion failures under the predicate.",
+      "dimensions": {
+        "directness": 3,
+        "breadth": 2,
+        "depth": 2,
+        "durability": 3
+      },
+      "technical_delivery_context": "Bounded queues/commands, safe threshold floor, metrics, benchmarks, and integration tests.",
+      "evidence_grade": "D",
+      "judgment_confidence": "high",
+      "reviewer_agreement": "adjudicated_directness_and_share",
+      "uncertainties": [
+        "No observed Redis/latency/failure outcome.",
+        "Contribution allocation excludes unavailable coordination."
+      ],
+      "correlated_initiative_ids": [],
+      "delivery_state": "shipped",
+      "measurement_state": "awaiting_maturation",
+      "reviewer_outputs": [
+        {
+          "model": "gpt-5.6-luna",
+          "dimensions": {
+            "directness": 2,
+            "breadth": 3,
+            "depth": 3,
+            "durability": 2
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-terra",
+          "dimensions": {
+            "directness": 1,
+            "breadth": 3,
+            "depth": 2,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "dimensions": {
+            "directness": 3,
+            "breadth": 2,
+            "depth": 2,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "high"
+        }
+      ],
+      "escalation_result": {
+        "model": "gpt-5.6-sol",
+        "reason": "Directness and contribution shares were disputed.",
+        "result": "Direct KPI4 mechanism for eligible capture traffic; Eli 75%, Paweł 25%."
+      },
+      "rationale": "Had high potential reach through shared event ingestion, but the high-cardinality/enabled predicate and missing telemetry bound the claim.",
+      "graph_paths": [
+        {
+          "nodes": [
+            "capture v0/v1",
+            "global limiter",
+            "Redis admission state",
+            "Kafka/person processing",
+            "KPI 4"
+          ],
+          "edge_types": [
+            "runtime call",
+            "cache/dataflow",
+            "admission decision",
+            "queue producer",
+            "curated KPI"
+          ],
+          "unresolved_edges": [
+            "eligible traffic",
+            "observed workload health"
+          ]
+        }
+      ],
+      "commit_ids": [
+        "2b63401228baaac7ed6374ba8cb27b5c950b719c",
+        "9a049e9bd9b59d4d9ec2ed0d3504d1c3a8f32aaa",
+        "987ed12fd9650513fcd8a084b1812d443719dc73",
+        "91fd40e11c9204cef8bdb2d009fb99092f5d0bf4"
+      ],
+      "impact_potential": 74,
+      "evidence": [
+        {
+          "commit_id": "2b63401228baaac7ed6374ba8cb27b5c950b719c",
+          "subject": "fix(capture): bound global rate limiter redis work to enforceable keys (#83250)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/2b63401228baaac7ed6374ba8cb27b5c950b719c",
+          "pr_number": 83250,
+          "pr_url": "https://github.com/PostHog/posthog/pull/83250"
+        },
+        {
+          "commit_id": "9a049e9bd9b59d4d9ec2ed0d3504d1c3a8f32aaa",
+          "subject": "perf(capture): skip the global rate limiter when person processing is off (#83013)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/9a049e9bd9b59d4d9ec2ed0d3504d1c3a8f32aaa",
+          "pr_number": 83013,
+          "pr_url": "https://github.com/PostHog/posthog/pull/83013"
+        },
+        {
+          "commit_id": "987ed12fd9650513fcd8a084b1812d443719dc73",
+          "subject": "feat(capture): redis-backed dynamic custom rate-limit thresholds (#71408)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/987ed12fd9650513fcd8a084b1812d443719dc73",
+          "pr_number": 71408,
+          "pr_url": "https://github.com/PostHog/posthog/pull/71408"
+        },
+        {
+          "commit_id": "91fd40e11c9204cef8bdb2d009fb99092f5d0bf4",
+          "subject": "feat(capture): admin for dynamic global rate-limit thresholds (#71409)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/91fd40e11c9204cef8bdb2d009fb99092f5d0bf4",
+          "pr_number": 71409,
+          "pr_url": "https://github.com/PostHog/posthog/pull/71409"
+        }
+      ]
+    },
+    {
+      "id": "warehouse-source-catalog",
+      "title": "Warehouse source catalog expansion",
+      "objective": "Make more surviving, connectable external systems available through the warehouse source registry and setup/sync workflow.",
+      "contributions": [
+        {
+          "person_id": "tom-owers",
+          "role": "catalog and implementation owner",
+          "contribution_summary": "Owned the registered catalog backbone and representative surviving connectable source implementations.",
+          "contribution_share": 1.0,
+          "owned_prs": [
+            62475,
+            63045,
+            63540,
+            63605,
+            65791,
+            69517,
+            69588,
+            71137,
+            72378,
+            72535,
+            72669,
+            73079,
+            73236,
+            73753,
+            73757,
+            73758,
+            73764,
+            73765,
+            73782,
+            73785,
+            73796,
+            78830,
+            78831,
+            78833,
+            78838,
+            78842,
+            78858,
+            78865
+          ],
+          "person_initiative_score": 48.0
+        }
+      ],
+      "contributor_roles": [
+        "source registry",
+        "source setup",
+        "connector implementations"
+      ],
+      "product_area": "Data warehouse",
+      "component_ids": [
+        "source-catalog",
+        "source-registry",
+        "source-implementations"
+      ],
+      "workload_ids": [
+        "source-setup",
+        "source-sync"
+      ],
+      "behavioral_predicate": "A user selects a surviving connectable source and completes its setup and a successful sync.",
+      "breadth_scope": "Several workflows inside the warehouse family; unimplemented/coming-soon tiles receive no runtime credit.",
+      "breadth_basis": "Registry, setup, and importer runtime evidence for representative implemented sources.",
+      "affected_components": [
+        "source catalog",
+        "source setup",
+        "importers"
+      ],
+      "affected_products": [
+        "data warehouse"
+      ],
+      "unresolved_exposure": "source adoption, successful syncs, table use, and cross-product context are unknown",
+      "kpi_relationship": "enabling",
+      "kpi_id": "kpi_context",
+      "kpi_hypothesis": "Multi-product context organizations",
+      "causal_chain": [
+        "connectable source",
+        "configuration and sync",
+        "queryable external table",
+        "potential cross-product context"
+      ],
+      "outcome_depth_basis": "Creates useful context capability, but no evidence establishes meaningful use or a blocker removed for an affected organization.",
+      "dimensions": {
+        "directness": 1,
+        "breadth": 2,
+        "depth": 2,
+        "durability": 2
+      },
+      "technical_delivery_context": "A broad catalog rollout is scored once; connector/commit count does not increase the impact score.",
+      "evidence_grade": "D",
+      "judgment_confidence": "medium",
+      "reviewer_agreement": "adjudicated_directness_and_grouping",
+      "uncertainties": [
+        "Connector availability is not adoption.",
+        "Coming-soon scaffolds do not count as affected runtime.",
+        "Cross-product use is unmeasured."
+      ],
+      "correlated_initiative_ids": [],
+      "delivery_state": "shipped",
+      "measurement_state": "potential",
+      "reviewer_outputs": [
+        {
+          "model": "gpt-5.6-luna",
+          "dimensions": {
+            "directness": 2,
+            "breadth": 2,
+            "depth": 1,
+            "durability": 2
+          },
+          "grade": "D",
+          "confidence": "medium-high"
+        },
+        {
+          "model": "gpt-5.6-terra",
+          "dimensions": {
+            "directness": 3,
+            "breadth": 1,
+            "depth": 2,
+            "durability": 2
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "dimensions": {
+            "directness": 1,
+            "breadth": 2,
+            "depth": 2,
+            "durability": 2
+          },
+          "grade": "D",
+          "confidence": "medium"
+        }
+      ],
+      "escalation_result": {
+        "model": "gpt-5.6-sol",
+        "reason": "Directness, breadth, and grouping differed materially.",
+        "result": "One catalog initiative; enabling KPI3 relationship and no volume credit."
+      },
+      "rationale": "Expanded potential warehouse context through verified connectable sources, without treating the number of connectors as customer reach or realized multi-product use.",
+      "graph_paths": [
+        {
+          "nodes": [
+            "source catalog/registry",
+            "source configuration",
+            "importer/sync",
+            "warehouse table",
+            "KPI 3"
+          ],
+          "edge_types": [
+            "registration",
+            "runtime call",
+            "Temporal/dataflow",
+            "table write",
+            "curated KPI"
+          ],
+          "unresolved_edges": [
+            "organization adoption",
+            "downstream context use"
+          ]
+        }
+      ],
+      "commit_ids": [
+        "68621bddfa8cfc71a9dcfeb012af18b5f0d44fc7",
+        "56385b66a6d9fa9c0d17e2b8ed1fae43a0c756cd",
+        "de33464e32237941be91d19da3e6ab749e2604d0",
+        "1aa46e2dd0e1fbc31f7af071503d8227f806a6fe",
+        "ee8f9bfda5536a8f66378205508a191669892f88",
+        "11219ae927e844238ad72ed8433d00631f66ac6b",
+        "fdd0561e2db9595f064534c60bf25f833d00016f",
+        "a1f19f728aad3c9dddac7cac2c6e37255ed90158",
+        "a54d80ac9d26d30c0ec295ae2c28d05b7a24cb6d",
+        "e1d5e20165712352be35d488e19d44f3bac3461c",
+        "42b7e2bad59bb02cbcf518ca86120037067f2823",
+        "4d74fae306a3fd8d7235e483bd26c1de244d5a84",
+        "bdf5914e0a50e4fe8ce83afa72d433c781a932a0",
+        "1e4689a3cd0e7613bf697867289acffab40a0ecc",
+        "609f3665c2e879eebf0dc452aaba2f7cd23b932f",
+        "03f03c79db2a2cbf9a7bb837ee20c40ccf468094",
+        "27bb29e94c93917f3dec61b4c42483de02f503ff",
+        "e99259070934836899e7193340f9d96407c7ac7e",
+        "2191593e22a2f86ee97350e452e1f53516d96704",
+        "d71a5e36f9170c4aef2239c7d962bef5c2a05904",
+        "75d35383330eaf0e72fc26a23a5d892a2ecf4acf",
+        "ebc80c6e85b408dfc6ee6d13a06a460fdfcc0adf",
+        "35c9e3302c66cd8d59a4528aa2812ed71df250e7",
+        "0f4b6358b9427744eda895867bbb8edde6ebc243",
+        "c5caa044681bc2f42aec7b84448137a1ccc3ec58",
+        "b1a82b4d00844ef836706bb445eb3bcc89cd47e7",
+        "e30273b52f327a3d565563d6c856e1fc90dd72a4",
+        "2587bacf1a090b8e23db9cb294a82a9a4098caf8"
+      ],
+      "impact_potential": 48,
+      "evidence": [
+        {
+          "commit_id": "68621bddfa8cfc71a9dcfeb012af18b5f0d44fc7",
+          "subject": "feat(data-warehouse): implement apple_search_ads source (#73758)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/68621bddfa8cfc71a9dcfeb012af18b5f0d44fc7",
+          "pr_number": 73758,
+          "pr_url": "https://github.com/PostHog/posthog/pull/73758"
+        },
+        {
+          "commit_id": "56385b66a6d9fa9c0d17e2b8ed1fae43a0c756cd",
+          "subject": "feat(data-warehouse): implement dynamics_365_business_central source (#73764)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/56385b66a6d9fa9c0d17e2b8ed1fae43a0c756cd",
+          "pr_number": 73764,
+          "pr_url": "https://github.com/PostHog/posthog/pull/73764"
+        },
+        {
+          "commit_id": "de33464e32237941be91d19da3e6ab749e2604d0",
+          "subject": "feat(data-warehouse): add Sigma Computing source (#78858)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/de33464e32237941be91d19da3e6ab749e2604d0",
+          "pr_number": 78858,
+          "pr_url": "https://github.com/PostHog/posthog/pull/78858"
+        },
+        {
+          "commit_id": "1aa46e2dd0e1fbc31f7af071503d8227f806a6fe",
+          "subject": "feat(data-warehouse): implement power_bi_admin source (#73765)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/1aa46e2dd0e1fbc31f7af071503d8227f806a6fe",
+          "pr_number": 73765,
+          "pr_url": "https://github.com/PostHog/posthog/pull/73765"
+        },
+        {
+          "commit_id": "ee8f9bfda5536a8f66378205508a191669892f88",
+          "subject": "feat(data-warehouse): add Twenty CRM source (#78842)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/ee8f9bfda5536a8f66378205508a191669892f88",
+          "pr_number": 78842,
+          "pr_url": "https://github.com/PostHog/posthog/pull/78842"
+        },
+        {
+          "commit_id": "11219ae927e844238ad72ed8433d00631f66ac6b",
+          "subject": "feat(data-warehouse): add Firebase source (#78831)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/11219ae927e844238ad72ed8433d00631f66ac6b",
+          "pr_number": 78831,
+          "pr_url": "https://github.com/PostHog/posthog/pull/78831"
+        },
+        {
+          "commit_id": "fdd0561e2db9595f064534c60bf25f833d00016f",
+          "subject": "feat(data-warehouse): implement youtube_analytics source (#73785)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/fdd0561e2db9595f064534c60bf25f833d00016f",
+          "pr_number": 73785,
+          "pr_url": "https://github.com/PostHog/posthog/pull/73785"
+        },
+        {
+          "commit_id": "a1f19f728aad3c9dddac7cac2c6e37255ed90158",
+          "subject": "feat(data-warehouse): implement azure_cost_management source (#73796)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/a1f19f728aad3c9dddac7cac2c6e37255ed90158",
+          "pr_number": 73796,
+          "pr_url": "https://github.com/PostHog/posthog/pull/73796"
+        },
+        {
+          "commit_id": "a54d80ac9d26d30c0ec295ae2c28d05b7a24cb6d",
+          "subject": "feat(data-warehouse): implement google_play_console source (#73757)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/a54d80ac9d26d30c0ec295ae2c28d05b7a24cb6d",
+          "pr_number": 73757,
+          "pr_url": "https://github.com/PostHog/posthog/pull/73757"
+        },
+        {
+          "commit_id": "e1d5e20165712352be35d488e19d44f3bac3461c",
+          "subject": "feat(data-warehouse): implement sftp source (#73753)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/e1d5e20165712352be35d488e19d44f3bac3461c",
+          "pr_number": 73753,
+          "pr_url": "https://github.com/PostHog/posthog/pull/73753"
+        },
+        {
+          "commit_id": "42b7e2bad59bb02cbcf518ca86120037067f2823",
+          "subject": "feat(data-warehouse): implement instagram source (#73782)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/42b7e2bad59bb02cbcf518ca86120037067f2823",
+          "pr_number": 73782,
+          "pr_url": "https://github.com/PostHog/posthog/pull/73782"
+        },
+        {
+          "commit_id": "4d74fae306a3fd8d7235e483bd26c1de244d5a84",
+          "subject": "feat(data-warehouse): add Impact.com source (#78838)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/4d74fae306a3fd8d7235e483bd26c1de244d5a84",
+          "pr_number": 78838,
+          "pr_url": "https://github.com/PostHog/posthog/pull/78838"
+        },
+        {
+          "commit_id": "bdf5914e0a50e4fe8ce83afa72d433c781a932a0",
+          "subject": "feat(data-warehouse): add MotherDuck source (#78833)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/bdf5914e0a50e4fe8ce83afa72d433c781a932a0",
+          "pr_number": 78833,
+          "pr_url": "https://github.com/PostHog/posthog/pull/78833"
+        },
+        {
+          "commit_id": "1e4689a3cd0e7613bf697867289acffab40a0ecc",
+          "subject": "feat(data-warehouse): add PlanetScale source (#78830)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/1e4689a3cd0e7613bf697867289acffab40a0ecc",
+          "pr_number": 78830,
+          "pr_url": "https://github.com/PostHog/posthog/pull/78830"
+        },
+        {
+          "commit_id": "609f3665c2e879eebf0dc452aaba2f7cd23b932f",
+          "subject": "feat(data-warehouse): add BigCommerce source (#78865)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/609f3665c2e879eebf0dc452aaba2f7cd23b932f",
+          "pr_number": 78865,
+          "pr_url": "https://github.com/PostHog/posthog/pull/78865"
+        },
+        {
+          "commit_id": "03f03c79db2a2cbf9a7bb837ee20c40ccf468094",
+          "subject": "feat(data-warehouse): add Google Search Console as a self-driving inbox source (#73079)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/03f03c79db2a2cbf9a7bb837ee20c40ccf468094",
+          "pr_number": 73079,
+          "pr_url": "https://github.com/PostHog/posthog/pull/73079"
+        },
+        {
+          "commit_id": "27bb29e94c93917f3dec61b4c42483de02f503ff",
+          "subject": "feat(data-warehouse): lead the source catalog with featured sources (#73236)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/27bb29e94c93917f3dec61b4c42483de02f503ff",
+          "pr_number": 73236,
+          "pr_url": "https://github.com/PostHog/posthog/pull/73236"
+        },
+        {
+          "commit_id": "e99259070934836899e7193340f9d96407c7ac7e",
+          "subject": "feat(data-warehouse): scaffold 379 unimplemented warehouse sources (#72669)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/e99259070934836899e7193340f9d96407c7ac7e",
+          "pr_number": 72669,
+          "pr_url": "https://github.com/PostHog/posthog/pull/72669"
+        },
+        {
+          "commit_id": "2191593e22a2f86ee97350e452e1f53516d96704",
+          "subject": "feat(data-warehouse): add Intercom and HubSpot as self-driving inbox sources (#72535)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/2191593e22a2f86ee97350e452e1f53516d96704",
+          "pr_number": 72535,
+          "pr_url": "https://github.com/PostHog/posthog/pull/72535"
+        },
+        {
+          "commit_id": "d71a5e36f9170c4aef2239c7d962bef5c2a05904",
+          "subject": "feat(data-warehouse): add self-driving inbox signal emitters for 30 sources (#72378)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/d71a5e36f9170c4aef2239c7d962bef5c2a05904",
+          "pr_number": 72378,
+          "pr_url": "https://github.com/PostHog/posthog/pull/72378"
+        },
+        {
+          "commit_id": "75d35383330eaf0e72fc26a23a5d892a2ecf4acf",
+          "subject": "feat(data-warehouse): scaffold 87 eng/support source stubs (#71137)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/75d35383330eaf0e72fc26a23a5d892a2ecf4acf",
+          "pr_number": 71137,
+          "pr_url": "https://github.com/PostHog/posthog/pull/71137"
+        },
+        {
+          "commit_id": "ebc80c6e85b408dfc6ee6d13a06a460fdfcc0adf",
+          "subject": "feat(data-warehouse): scaffold 66 dev-infra and ai source stubs (#69588)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/ebc80c6e85b408dfc6ee6d13a06a460fdfcc0adf",
+          "pr_number": 69588,
+          "pr_url": "https://github.com/PostHog/posthog/pull/69588"
+        },
+        {
+          "commit_id": "35c9e3302c66cd8d59a4528aa2812ed71df250e7",
+          "subject": "feat(data-warehouse): scaffold 25 new saas/ai source stubs (#69517)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/35c9e3302c66cd8d59a4528aa2812ed71df250e7",
+          "pr_number": 69517,
+          "pr_url": "https://github.com/PostHog/posthog/pull/69517"
+        },
+        {
+          "commit_id": "0f4b6358b9427744eda895867bbb8edde6ebc243",
+          "subject": "feat(data-warehouse): publish source table catalogs to public docs (#65791)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/0f4b6358b9427744eda895867bbb8edde6ebc243",
+          "pr_number": 65791,
+          "pr_url": "https://github.com/PostHog/posthog/pull/65791"
+        },
+        {
+          "commit_id": "c5caa044681bc2f42aec7b84448137a1ccc3ec58",
+          "subject": "feat(data-warehouse): scaffold 387 new import source connectors (#63605)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/c5caa044681bc2f42aec7b84448137a1ccc3ec58",
+          "pr_number": 63605,
+          "pr_url": "https://github.com/PostHog/posthog/pull/63605"
+        },
+        {
+          "commit_id": "b1a82b4d00844ef836706bb445eb3bcc89cd47e7",
+          "subject": "feat(data-warehouse): redesign new-source wizard as a category catalog (#63540)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/b1a82b4d00844ef836706bb445eb3bcc89cd47e7",
+          "pr_number": 63540,
+          "pr_url": "https://github.com/PostHog/posthog/pull/63540"
+        },
+        {
+          "commit_id": "e30273b52f327a3d565563d6c856e1fc90dd72a4",
+          "subject": "feat(data-warehouse): scaffold aws import sources (sns, eventbridge, sqs, kinesis, cloudwatch) (#63045)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/e30273b52f327a3d565563d6c856e1fc90dd72a4",
+          "pr_number": 63045,
+          "pr_url": "https://github.com/PostHog/posthog/pull/63045"
+        },
+        {
+          "commit_id": "2587bacf1a090b8e23db9cb294a82a9a4098caf8",
+          "subject": "feat(data-warehouse): scaffold missing warehouse import sources (#62475)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/2587bacf1a090b8e23db9cb294a82a9a4098caf8",
+          "pr_number": 62475,
+          "pr_url": "https://github.com/PostHog/posthog/pull/62475"
+        }
+      ]
+    },
+    {
+      "id": "replay-anonymizer",
+      "title": "Replay anonymizer replacement and library",
+      "objective": "Replace existing TypeScript scrubbers with reusable fail-closed Rust/Neon anonymization for ML mirror and offline consumers.",
+      "contributions": [
+        {
+          "person_id": "robbie",
+          "role": "sole grouped initiative owner",
+          "contribution_summary": "Owned the replacement, parity/snapshot work, publishable library, URL behavior, concurrency, and offline-consumer path.",
+          "contribution_share": 1.0,
+          "owned_prs": [
+            67917,
+            68858,
+            68979,
+            69220,
+            71954,
+            72562,
+            73175,
+            73862,
+            82410
+          ],
+          "person_initiative_score": 44.0
+        }
+      ],
+      "contributor_roles": [
+        "Rust anonymizer",
+        "ML mirror integration",
+        "offline library"
+      ],
+      "product_area": "Session replay",
+      "component_ids": [
+        "replay-anonymizer",
+        "ml-mirror",
+        "image-scrub"
+      ],
+      "workload_ids": [
+        "offline-replay-anonymization"
+      ],
+      "behavioral_predicate": "A recording is routed through ML mirror or an offline consumer using the anonymizer library.",
+      "breadth_scope": "One bounded replay/offline workflow.",
+      "breadth_basis": "ML mirror runtime path and publishable library consumers.",
+      "affected_components": [
+        "ML mirror",
+        "Rust anonymizer",
+        "offline replay consumers"
+      ],
+      "affected_products": [
+        "session replay",
+        "offline AI/research workflows"
+      ],
+      "unresolved_exposure": "recordings routed, privacy failures avoided, throughput, and assisted outcomes are unknown",
+      "kpi_relationship": "enabling",
+      "kpi_id": "kpi_iteration",
+      "kpi_hypothesis": "Validated assisted-iteration outcomes",
+      "causal_chain": [
+        "recording routed to ML/offline path",
+        "fail-closed anonymization",
+        "scrubbed offline record",
+        "potential assisted analysis"
+      ],
+      "outcome_depth_basis": "Provides meaningful privacy/correctness infrastructure, but replaces an existing path and does not directly establish an assisted customer outcome.",
+      "dimensions": {
+        "directness": 1,
+        "breadth": 1,
+        "depth": 2,
+        "durability": 3
+      },
+      "technical_delivery_context": "Reusable Rust/Neon library with parity, snapshot, and integration evidence.",
+      "evidence_grade": "D",
+      "judgment_confidence": "medium",
+      "reviewer_agreement": "adjudicated_directness",
+      "uncertainties": [
+        "This replaced existing TypeScript scrubbers.",
+        "The surviving gain is infrastructure rather than observed customer outcome.",
+        "Offline exposure is unknown."
+      ],
+      "correlated_initiative_ids": [],
+      "delivery_state": "shipped",
+      "measurement_state": "potential",
+      "reviewer_outputs": [
+        {
+          "model": "gpt-5.6-luna",
+          "dimensions": {
+            "directness": 1,
+            "breadth": 2,
+            "depth": 3,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-terra",
+          "dimensions": {
+            "directness": 1,
+            "breadth": 1,
+            "depth": 3,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "high"
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "dimensions": {
+            "directness": 1,
+            "breadth": 1,
+            "depth": 2,
+            "durability": 3
+          },
+          "grade": "D",
+          "confidence": "medium"
+        }
+      ],
+      "escalation_result": {
+        "model": "gpt-5.6-sol",
+        "reason": "KPI directness and breadth were disputed.",
+        "result": "Enabling KPI5 relationship in one bounded offline/replay workflow."
+      },
+      "rationale": "Created reusable anonymization infrastructure with a verified bounded path, but no evidence of a completed or validated assisted customer outcome.",
+      "graph_paths": [
+        {
+          "nodes": [
+            "replay ML mirror",
+            "Rust/Neon anonymizer",
+            "scrubbed offline record",
+            "assisted analysis hypothesis",
+            "KPI 5"
+          ],
+          "edge_types": [
+            "queue/dataflow",
+            "runtime call",
+            "library consumer",
+            "curated KPI"
+          ],
+          "unresolved_edges": [
+            "recording exposure",
+            "validated assisted outcome"
+          ]
+        }
+      ],
+      "commit_ids": [
+        "23086510be3965c8b5d2789c319659476b725f30",
+        "098a1462a0235326d9b4b98d80e007a112a7cb07",
+        "378ba1e22e44a6888769daf053107615c0760f15",
+        "cb180e3c76b175835832c606fa455c6af600bca7",
+        "531f5f40ce5033d655e5b40cc8286d63941e991e",
+        "6e4f7831d413caf530e05e2f35ca5fc4322991f9",
+        "c986e4fa31b06a108baa4ee8c8af6a01b9501eda",
+        "7120e0f4ac69e274f104f6ae2a1c8f96e8f525b5",
+        "a57886eee8ec74f04a39476679ce3bea0ce2fe0f"
+      ],
+      "impact_potential": 44,
+      "evidence": [
+        {
+          "commit_id": "23086510be3965c8b5d2789c319659476b725f30",
+          "subject": "chore(replay): rebuild the anonymizer addon when its core crate changes (#82410)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/23086510be3965c8b5d2789c319659476b725f30",
+          "pr_number": 82410,
+          "pr_url": "https://github.com/PostHog/posthog/pull/82410"
+        },
+        {
+          "commit_id": "098a1462a0235326d9b4b98d80e007a112a7cb07",
+          "subject": "fix(replay): never let a deferred-image token reach anonymizer output (#73862)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/098a1462a0235326d9b4b98d80e007a112a7cb07",
+          "pr_number": 73862,
+          "pr_url": "https://github.com/PostHog/posthog/pull/73862"
+        },
+        {
+          "commit_id": "378ba1e22e44a6888769daf053107615c0760f15",
+          "subject": "feat(replay): scrub images on a parallel worker pool in the anonymizer (#73175)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/378ba1e22e44a6888769daf053107615c0760f15",
+          "pr_number": 73175,
+          "pr_url": "https://github.com/PostHog/posthog/pull/73175"
+        },
+        {
+          "commit_id": "cb180e3c76b175835832c606fa455c6af600bca7",
+          "subject": "feat(replay): stop scrubbing customer domains in replay anonymizer urls (#72562)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/cb180e3c76b175835832c606fa455c6af600bca7",
+          "pr_number": 72562,
+          "pr_url": "https://github.com/PostHog/posthog/pull/72562"
+        },
+        {
+          "commit_id": "531f5f40ce5033d655e5b40cc8286d63941e991e",
+          "subject": "feat(session-replay): make the replay anonymizer crate a first-class library for offline consumers (#71954)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/531f5f40ce5033d655e5b40cc8286d63941e991e",
+          "pr_number": 71954,
+          "pr_url": "https://github.com/PostHog/posthog/pull/71954"
+        },
+        {
+          "commit_id": "6e4f7831d413caf530e05e2f35ca5fc4322991f9",
+          "subject": "chore(replay): delete the TS scrubbers from the ml-mirror pipeline (#69220)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/6e4f7831d413caf530e05e2f35ca5fc4322991f9",
+          "pr_number": 69220,
+          "pr_url": "https://github.com/PostHog/posthog/pull/69220"
+        },
+        {
+          "commit_id": "c986e4fa31b06a108baa4ee8c8af6a01b9501eda",
+          "subject": "feat(session-replay): enable rust anonymizer by default in ml-mirror (#68979)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/c986e4fa31b06a108baa4ee8c8af6a01b9501eda",
+          "pr_number": 68979,
+          "pr_url": "https://github.com/PostHog/posthog/pull/68979"
+        },
+        {
+          "commit_id": "7120e0f4ac69e274f104f6ae2a1c8f96e8f525b5",
+          "subject": "fix(session-replay): url-scrub rr_src attributes in anonymizer (#68858)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/7120e0f4ac69e274f104f6ae2a1c8f96e8f525b5",
+          "pr_number": 68858,
+          "pr_url": "https://github.com/PostHog/posthog/pull/68858"
+        },
+        {
+          "commit_id": "a57886eee8ec74f04a39476679ce3bea0ce2fe0f",
+          "subject": "feat(ai-research): Rust (Neon) session-replay anonymizer for ml-mirror (#67917)",
+          "commit_url": "https://github.com/PostHog/posthog/commit/a57886eee8ec74f04a39476679ce3bea0ce2fe0f",
+          "pr_number": 67917,
+          "pr_url": "https://github.com/PostHog/posthog/pull/67917"
+        }
+      ]
     }
   ]
 }

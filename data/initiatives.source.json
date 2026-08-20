@@ -1,0 +1,1872 @@
+{
+    "snapshot": {
+        "repository": "PostHog/posthog",
+        "repository_url": "https://github.com/PostHog/posthog",
+        "head_sha": "6bc0bf2a1b4019771296528cc8e1766b6648fa85",
+        "window_start": "2026-05-22T05:23:14Z",
+        "window_end": "2026-08-20T05:23:14Z",
+        "window_basis": "Trailing 90 days in UTC, frozen at analysis start and evaluated by committer timestamp.",
+        "rubric_version": "impact-rubric-v1",
+        "prompt_versions": [
+            "screening-v1",
+            "scoring-v1",
+            "adjudication-v1"
+        ],
+        "registered_dimension_weights": {
+            "directness": 3,
+            "breadth": 2,
+            "depth": 2,
+            "durability": 1
+        },
+        "registered_aggregation_weights": {
+            "S1": 1,
+            "S2": 0.1,
+            "S3": 0.05
+        },
+        "models": [
+            {
+                "role": "screening",
+                "model": "gpt-5.6-luna",
+                "reasoning": "high"
+            },
+            {
+                "role": "independent_review",
+                "model": "gpt-5.6-terra",
+                "reasoning": "high"
+            },
+            {
+                "role": "adjudication",
+                "model": "gpt-5.6-sol",
+                "reasoning": "xhigh"
+            }
+        ],
+        "calibration_metrics": {
+            "screening_recall": 1.0,
+            "high_impact_misses": 0,
+            "luna_mean_absolute_dimension_error": 0.325,
+            "terra_mean_absolute_dimension_error": 0.0,
+            "latency_seconds": null,
+            "cost_usd": null,
+            "unavailable_measurement_note": "The agent runtime did not expose per-agent latency or token cost; values were not estimated."
+        },
+        "identity_normalization": "Case-folded author email with a frozen manual alias table; named co-authors receive credit only when material code evidence was visible.",
+        "identity_aliases": [
+            {
+                "identity": "Ross",
+                "emails": [
+                    "ross@posthog.com",
+                    "rossagray@gmail.com"
+                ]
+            },
+            {
+                "identity": "Thomas Oberm\u00fcller",
+                "emails": [
+                    "thomas@posthog.com",
+                    "thomas.obermueller@gmail.com"
+                ]
+            }
+        ],
+        "exclusion_rules": {
+            "excluded_bot": "Author name/email identifies a bot; code remains in coverage but is not attributed to a human.",
+            "excluded_mechanical": "Dependency, generated, translation, or equivalent registered mechanical subject pattern.",
+            "grouped": "Inspected commit belongs to one scored initiative feature chain.",
+            "rejected_after_review": "Title and changed-path screening found no scored nomination, or inspected evidence did not clear grade E."
+        }
+    },
+    "methodology": {
+        "rubric_version": "impact-rubric-v1",
+        "initiative_formula": "round(100 * (3*directness + 2*breadth + 2*depth + durability) / 27)",
+        "engineer_formula": "round((S1 + 0.10*S2 + 0.05*S3) / 1.15)",
+        "claim_limit": "All results are evidence-backed impact potential. Grade D does not establish exposure, affected organizations, or realized KPI movement.",
+        "unit_of_analysis": "A distinct initiative objective/root cause/delivered outcome, with shared contribution allocated once.",
+        "sensitivity": "All 128 high/low \u00b120% perturbations of dimension and aggregation weights, renormalized to their perturbed maximum."
+    },
+    "kpis": [
+        {
+            "id": "kpi_activation",
+            "name": "Meaningfully activated organizations",
+            "hypothesis": "More organizations reach a versioned product-specific value event inside its activation window.",
+            "confidence": "medium"
+        },
+        {
+            "id": "kpi_retention",
+            "name": "Retained-value organizations",
+            "hypothesis": "More mature organization cohorts repeat a meaningful product-value event at D30/D90.",
+            "confidence": "medium"
+        },
+        {
+            "id": "kpi_context",
+            "name": "Multi-product context organizations",
+            "hypothesis": "More organizations use context from multiple product families in one decision workflow.",
+            "confidence": "medium"
+        },
+        {
+            "id": "kpi_health",
+            "name": "Healthy customer workload rate",
+            "hypothesis": "A higher share of eligible tenant workload completes correctly, freshly, and within its latency target.",
+            "confidence": "high where instrumented"
+        },
+        {
+            "id": "kpi_iteration",
+            "name": "Validated assisted-iteration outcomes",
+            "hypothesis": "More assisted actions complete and show a predeclared beneficial outcome without guardrail regression.",
+            "confidence": "low-emerging"
+        }
+    ],
+    "people": {
+        "matt-brooker": {
+            "name": "Matt Brooker",
+            "email": "matt@posthog.com",
+            "primary_kpi": "Healthy customer workload rate",
+            "impact_thesis": "Had high potential reach by enforcing least-privilege OAuth scopes across shared authorization paths."
+        },
+        "jose-sequeira": {
+            "name": "Jos\u00e9 Sequeira",
+            "email": "jose@posthog.com",
+            "primary_kpi": "Healthy customer workload rate",
+            "impact_thesis": "Built a material share of Personhog lifecycle safety for critical identity writes."
+        },
+        "zach-brown": {
+            "name": "Zach Brown",
+            "email": "zach.b@posthog.com",
+            "primary_kpi": "Healthy customer workload rate",
+            "impact_thesis": "Built a material share of Personhog coordination and recovery for critical identity writes."
+        },
+        "nick-best": {
+            "name": "Nick Best",
+            "email": "nick@posthog.com",
+            "primary_kpi": "Healthy customer workload rate",
+            "impact_thesis": "Owned the narrower merge/fold slice of the shared Personhog lifecycle program."
+        },
+        "alex-lider": {
+            "name": "Alex Lider",
+            "email": "alex.lider@posthog.com",
+            "primary_kpi": "Healthy customer workload rate",
+            "impact_thesis": "Had high potential reach by making inherited and default access resolve correctly across protected product resources."
+        },
+        "reece-jones": {
+            "name": "Reece Jones",
+            "email": "reece@posthog.com",
+            "primary_kpi": "Healthy customer workload rate",
+            "impact_thesis": "Provided property-based access-control evidence and a bounded share of the RBAC correctness program."
+        },
+        "tom-piccirello": {
+            "name": "Tom Piccirello",
+            "email": "8296030+Piccirello@users.noreply.github.com",
+            "primary_kpi": "Healthy customer workload rate",
+            "impact_thesis": "Created a durable self-service path that revokes supported leaked credentials and their paired sessions."
+        },
+        "daniel-rc": {
+            "name": "Daniel RC",
+            "email": "daniel.c@posthog.com",
+            "primary_kpi": "Healthy customer workload rate",
+            "impact_thesis": "Owned most of the CDC correctness and recovery paths protecting queryable warehouse data."
+        },
+        "tom-owers": {
+            "name": "Tom Owers",
+            "email": "tom@posthog.com",
+            "primary_kpi": "Multi-product context organizations",
+            "impact_thesis": "Expanded connectable warehouse context and contributed recovery paths, without treating connector count as adoption."
+        },
+        "sandy-spicer": {
+            "name": "Sandy Spicer",
+            "email": "sandy@posthog.com",
+            "primary_kpi": "Healthy customer workload rate",
+            "impact_thesis": "Delivered the mechanism that moves oversized shared query-cache results behind an S3 pointer."
+        },
+        "andy-zhao": {
+            "name": "Andy Zhao",
+            "email": "andy.z@posthog.com",
+            "primary_kpi": "Healthy customer workload rate",
+            "impact_thesis": "Contributed query-cache size handling and low-cardinality operational foundations."
+        },
+        "paul-dambra": {
+            "name": "Paul D'Ambra",
+            "email": "paul@posthog.com",
+            "primary_kpi": "Healthy customer workload rate",
+            "impact_thesis": "Contributed the consolidated process-wide cache client foundation used by large-result storage."
+        },
+        "yasen": {
+            "name": "Yasen",
+            "email": "yasen@posthog.com",
+            "primary_kpi": "Healthy customer workload rate",
+            "impact_thesis": "Closed project, organization, and current-object escape paths for scoped API and OAuth tokens."
+        },
+        "carlos-marchal": {
+            "name": "Carlos Marchal",
+            "email": "carlos@posthog.com",
+            "primary_kpi": "Healthy customer workload rate",
+            "impact_thesis": "Prevented eligible shared frontend requests from failing when a successful response has no body."
+        },
+        "phil-haack": {
+            "name": "Phil Haack",
+            "email": "haacked@gmail.com",
+            "primary_kpi": "Healthy customer workload rate",
+            "impact_thesis": "Made feature-flag evaluation evidence and cache lifecycle behavior more durable and inspectable."
+        },
+        "eli-reisman": {
+            "name": "Eli Reisman",
+            "email": "eli.r@posthog.com",
+            "primary_kpi": "Healthy customer workload rate",
+            "impact_thesis": "Bound shared capture rate-limiter work to enforceable keys under high-cardinality traffic."
+        },
+        "pawel-ledwon": {
+            "name": "Pawe\u0142 Ledwo\u0144",
+            "email": "pawel.l@posthog.com",
+            "primary_kpi": "Healthy customer workload rate",
+            "impact_thesis": "Removed unnecessary global-limiter work when person processing is disabled."
+        },
+        "robbie": {
+            "name": "Robbie",
+            "email": "robbie.coomber@gmail.com",
+            "primary_kpi": "Validated assisted-iteration outcomes",
+            "impact_thesis": "Turned replay anonymization into reusable fail-closed infrastructure for offline consumers."
+        }
+    },
+    "initiatives": [
+        {
+            "id": "oauth-scope-ceiling",
+            "title": "OAuth server-side scope ceiling",
+            "objective": "Prevent OAuth authorization and refresh flows from minting scopes outside the application\u2019s server-held ceiling.",
+            "commit_matchers": [
+                {
+                    "subject_regex": "\\(#(?:60477|61223|61225|61759|61711|61744|62180|62478|62486|62583|64087|65601|70538|71355|74913|77562|80748|83368)\\)$",
+                    "expected_count": 18
+                }
+            ],
+            "contributions": [
+                {
+                    "person_id": "matt-brooker",
+                    "role": "lead implementation",
+                    "contribution_summary": "Owned the scope model, issuance/refresh enforcement, narrowing, migrations, and regression tests.",
+                    "contribution_share": 1.0,
+                    "owned_prs": [
+                        60477,
+                        61223,
+                        61225,
+                        61759,
+                        61711,
+                        61744,
+                        62180,
+                        62478,
+                        62486,
+                        62583,
+                        64087,
+                        65601,
+                        70538,
+                        71355,
+                        74913,
+                        77562,
+                        80748,
+                        83368
+                    ]
+                }
+            ],
+            "contributor_roles": [
+                "authorization model",
+                "token issuance and refresh",
+                "scope tests"
+            ],
+            "product_area": "Identity and OAuth",
+            "component_ids": [
+                "oauth-views",
+                "scope-registry",
+                "oauth-token-model"
+            ],
+            "workload_ids": [
+                "oauth-authorization",
+                "oauth-token-refresh",
+                "api-scope-permission"
+            ],
+            "behavioral_predicate": "An OAuth application requests or refreshes resource scopes that must be clamped to its configured ceiling.",
+            "breadth_scope": "Shared authorization workload with verified API, MCP, and provisioning consumers.",
+            "breadth_basis": "Runtime token issuance and permission checks, not import counts.",
+            "affected_components": [
+                "OAuth authorize",
+                "OAuth refresh",
+                "MCP authorization",
+                "provisioning tokens"
+            ],
+            "affected_products": [
+                "MCP",
+                "agentic provisioning",
+                "shared API"
+            ],
+            "unresolved_exposure": "eligible OAuth applications, token refresh volume, and prevented scope escalation are unknown",
+            "kpi_relationship": "direct",
+            "kpi_id": "kpi_health",
+            "kpi_hypothesis": "Healthy customer workload rate",
+            "causal_chain": [
+                "configured app scope ceiling",
+                "token issuance and refresh clamp",
+                "endpoint scope enforcement",
+                "correctly authorized customer workload"
+            ],
+            "outcome_depth_basis": "Prevents a severe authorization failure for an eligible token rather than changing cosmetic behavior.",
+            "dimensions": {
+                "directness": 3,
+                "breadth": 3,
+                "depth": 3,
+                "durability": 3
+            },
+            "technical_delivery_context": "Introduced durable model state and enforcement across authorize, refresh, DCR/CIMD, consent, and tests.",
+            "evidence_grade": "D",
+            "judgment_confidence": "high",
+            "reviewer_agreement": "adjudicated_material_disagreement",
+            "uncertainties": [
+                "No exposure or security-incident telemetry.",
+                "Current net behavior narrows/clamps rather than preserving the earliest rejection behavior."
+            ],
+            "correlated_initiative_ids": [],
+            "delivery_state": "shipped",
+            "measurement_state": "potential",
+            "reviewer_outputs": [
+                {"model":"gpt-5.6-luna","dimensions":{"directness":1,"breadth":3,"depth":3,"durability":3},"grade":"D","confidence":"high"},
+                {"model":"gpt-5.6-terra","dimensions":{"directness":1,"breadth":3,"depth":3,"durability":3},"grade":"D","confidence":"high"},
+                {
+                    "model": "gpt-5.6-sol",
+                    "dimensions": {
+                        "directness": 3,
+                        "breadth": 3,
+                        "depth": 3,
+                        "durability": 3
+                    },
+                    "grade": "D",
+                    "confidence": "high"
+                }
+            ],
+            "escalation_result": {
+                "model": "gpt-5.6-sol",
+                "reason": "Directness differed by two points.",
+                "result": "Direct KPI4 correctness mechanism; grade D caps directness at 3, not 1."
+            },
+            "rationale": "Had high potential reach through a verified shared authorization path by constraining what OAuth tokens can access. Realized exposure is not measured.",
+            "graph_paths": [
+                {
+                    "nodes": [
+                        "posthog/api/oauth/views.py",
+                        "posthog/scopes.py",
+                        "token issuance/refresh",
+                        "API scope permissions",
+                        "product endpoints",
+                        "KPI 4"
+                    ],
+                    "edge_types": [
+                        "runtime call",
+                        "dataflow",
+                        "permission check",
+                        "registered endpoint",
+                        "curated KPI"
+                    ],
+                    "unresolved_edges": [
+                        "deployment exposure",
+                        "tenant outcome"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "personhog-lifecycle",
+            "title": "Personhog lifecycle, coordination, and recovery",
+            "objective": "Keep shared person identity writes safe through merge/delete lifecycle operations, leadership changes, handoffs, and recovery.",
+            "commit_matchers": [
+                {
+                    "subject_regex": "\\(#(?:70910|71244|71321|71774|73972|74025|74502|76100|76169|76358|79748|79960|81624|74124|74126|74203|77360|78258|81219|82199|82575|78944|79682|80062|79225|79228|81381|81382|82270)\\)$",
+                    "expected_count": 29
+                }
+            ],
+            "contributions": [
+                {
+                    "person_id": "jose-sequeira",
+                    "role": "lifecycle and fencing lead",
+                    "contribution_summary": "Owned lifecycle tables, saga flow, fencing, and the surviving allowlisted re-land.",
+                    "contribution_share": 0.4,
+                    "owned_prs": [
+                        74124,
+                        74126,
+                        74203,
+                        77360,
+                        78258,
+                        81219,
+                        82199,
+                        82575,
+                        80062
+                    ]
+                },
+                {
+                    "person_id": "zach-brown",
+                    "role": "coordination and recovery lead",
+                    "contribution_summary": "Owned coordinator failover, handoff/recovery, lifecycle management, and persons-store work.",
+                    "contribution_share": 0.4,
+                    "owned_prs": [
+                        70910,
+                        71244,
+                        71321,
+                        71774,
+                        73972,
+                        74025,
+                        74502,
+                        76100,
+                        76169,
+                        76358,
+                        79748,
+                        79960,
+                        81624
+                    ]
+                },
+                {
+                    "person_id": "nick-best",
+                    "role": "merge/fold implementation",
+                    "contribution_summary": "Owned the narrower merge saga/RPC slice and contributed to lifecycle evidence.",
+                    "contribution_share": 0.2,
+                    "owned_prs": [
+                        79225,
+                        79228,
+                        81381,
+                        81382,
+                        82270
+                    ]
+                }
+            ],
+            "contributor_roles": [
+                "lifecycle saga",
+                "leader fencing",
+                "coordination recovery",
+                "merge/fold RPC"
+            ],
+            "product_area": "Identity and ingestion",
+            "component_ids": [
+                "personhog-coordinator",
+                "personhog-lifecycle",
+                "persons-store"
+            ],
+            "workload_ids": [
+                "person-write",
+                "person-merge",
+                "person-delete",
+                "partition-handoff"
+            ],
+            "behavioral_predicate": "Personhog store mode, lifecycle RPC, merge/delete, leadership handoff, or recovery executes.",
+            "breadth_scope": "One shared identity workload with verified consumers across analytics, flags, and cohorts.",
+            "breadth_basis": "Ingestion dataflow and downstream identity joins.",
+            "affected_components": [
+                "person writes",
+                "lifecycle saga",
+                "leader election",
+                "merge service"
+            ],
+            "affected_products": [
+                "product analytics",
+                "feature flags",
+                "cohorts",
+                "shared identity"
+            ],
+            "unresolved_exposure": "allowlisted teams, eligible lifecycle operations, and avoided failures are unknown",
+            "kpi_relationship": "direct",
+            "kpi_id": "kpi_health",
+            "kpi_hypothesis": "Healthy customer workload rate",
+            "causal_chain": [
+                "person write or lifecycle request",
+                "coordinator and leader fencing",
+                "persons store and saga",
+                "correct identity for downstream workloads"
+            ],
+            "outcome_depth_basis": "A qualifying failure can strand, duplicate, or misapply critical identity state.",
+            "dimensions": {
+                "directness": 3,
+                "breadth": 3,
+                "depth": 3,
+                "durability": 3
+            },
+            "technical_delivery_context": "A multi-author lifecycle program with chaos/integration tests and an allowlisted net re-land.",
+            "evidence_grade": "D",
+            "judgment_confidence": "medium",
+            "reviewer_agreement": "adjudicated_share_and_grouping",
+            "uncertainties": [
+                "Git cannot measure design, review, or coordination work.",
+                "The first tombstone implementation was fully reverted; only the later allowlisted behavior survives.",
+                "Runtime exposure is unknown."
+            ],
+            "correlated_initiative_ids": [],
+            "delivery_state": "shipped",
+            "measurement_state": "awaiting_maturation",
+            "reviewer_outputs": [
+                {"model":"gpt-5.6-luna","dimensions":{"directness":2,"breadth":3,"depth":3,"durability":3},"grade":"D","confidence":"high"},
+                {"model":"gpt-5.6-terra","dimensions":{"directness":1,"breadth":3,"depth":3,"durability":3},"grade":"D","confidence":"medium"},
+                {
+                    "model": "gpt-5.6-sol",
+                    "dimensions": {
+                        "directness": 3,
+                        "breadth": 3,
+                        "depth": 3,
+                        "durability": 3
+                    },
+                    "grade": "D",
+                    "confidence": "medium"
+                }
+            ],
+            "escalation_result": {
+                "model": "gpt-5.6-sol",
+                "reason": "Contribution shares, grouping, directness, and reverted behavior were disputed.",
+                "result": "One program; Jos\u00e9 and Zach 40% each, Nick 20%; reverted #78944 earns zero surviving credit."
+            },
+            "rationale": "Had high potential reach through the shared person-identity layer, with credit allocated once across the three material code owners.",
+            "graph_paths": [
+                {
+                    "nodes": [
+                        "ingestion person write",
+                        "coordinator/leader fencing",
+                        "lifecycle/persons store",
+                        "identity joins",
+                        "analytics/flags/cohorts",
+                        "KPI 4"
+                    ],
+                    "edge_types": [
+                        "queue/dataflow",
+                        "runtime call",
+                        "RPC",
+                        "table access",
+                        "curated KPI"
+                    ],
+                    "unresolved_edges": [
+                        "allowlist exposure",
+                        "tenant correctness outcome"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "rbac-effective-access",
+            "title": "RBAC effective-access correctness",
+            "objective": "Make inherited, default, settings, and member visibility access resolve from the correct rule without stale or re-derived overrides.",
+            "commit_matchers": [
+                {
+                    "subject_regex": "\\(#(?:76045|77981|83468|83510|85351|63262)\\)$",
+                    "expected_count": 6
+                }
+            ],
+            "contributions": [
+                {
+                    "person_id": "alex-lider",
+                    "role": "lead implementation",
+                    "contribution_summary": "Owned resolver semantics, inherited/default fixes, and protected settings/member consumers.",
+                    "contribution_share": 0.85,
+                    "owned_prs": [
+                        76045,
+                        77981,
+                        83468,
+                        83510,
+                        85351
+                    ]
+                },
+                {
+                    "person_id": "reece-jones",
+                    "role": "property-test foundation",
+                    "contribution_summary": "Provided the stateful property-based test foundation for access-control behavior.",
+                    "contribution_share": 0.15,
+                    "owned_prs": [
+                        63262
+                    ]
+                }
+            ],
+            "contributor_roles": [
+                "RBAC resolver",
+                "protected API consumers",
+                "property-based tests"
+            ],
+            "product_area": "Permissions and RBAC",
+            "component_ids": [
+                "rbac-resolver",
+                "access-control-mixin",
+                "member-visibility"
+            ],
+            "workload_ids": [
+                "object-authorization",
+                "settings-authorization",
+                "member-visibility"
+            ],
+            "behavioral_predicate": "An entitled organization has object, member, default, or inherited rules whose precedence affects a protected request.",
+            "breadth_scope": "Shared authorization resolver with verified consumers in several product families.",
+            "breadth_basis": "Permission runtime calls into protected dashboards, notebooks, replay, AI, and settings paths.",
+            "affected_components": [
+                "effective-access resolver",
+                "object defaults",
+                "settings visibility",
+                "member visibility"
+            ],
+            "affected_products": [
+                "dashboards",
+                "notebooks",
+                "session replay",
+                "PostHog AI",
+                "settings"
+            ],
+            "unresolved_exposure": "organizations using affected rule combinations and prevented authorization errors are unknown",
+            "kpi_relationship": "direct",
+            "kpi_id": "kpi_health",
+            "kpi_hypothesis": "Healthy customer workload rate",
+            "causal_chain": [
+                "stored access rules",
+                "effective-access resolution",
+                "protected API/resource decision",
+                "correctly authorized product workload"
+            ],
+            "outcome_depth_basis": "A qualifying precedence error can expose or block critical protected resources.",
+            "dimensions": {
+                "directness": 3,
+                "breadth": 3,
+                "depth": 3,
+                "durability": 3
+            },
+            "technical_delivery_context": "Systemic resolver and consumer corrections backed by unit and property-based evidence.",
+            "evidence_grade": "D",
+            "judgment_confidence": "high",
+            "reviewer_agreement": "adjudicated_material_disagreement",
+            "uncertainties": [
+                "No tenant exposure or authorization-failure telemetry.",
+                "Unavailable coordination work is not inferred."
+            ],
+            "correlated_initiative_ids": [],
+            "delivery_state": "shipped",
+            "measurement_state": "awaiting_maturation",
+            "reviewer_outputs": [
+                {"model":"gpt-5.6-luna","dimensions":{"directness":1,"breadth":3,"depth":3,"durability":3},"grade":"D","confidence":"high"},
+                {"model":"gpt-5.6-terra","dimensions":{"directness":1,"breadth":3,"depth":3,"durability":3},"grade":"D","confidence":"medium-high"},
+                {
+                    "model": "gpt-5.6-sol",
+                    "dimensions": {
+                        "directness": 3,
+                        "breadth": 3,
+                        "depth": 3,
+                        "durability": 3
+                    },
+                    "grade": "D",
+                    "confidence": "high"
+                }
+            ],
+            "escalation_result": {
+                "model": "gpt-5.6-sol",
+                "reason": "Directness, grouping, contribution share, and fifth-place boundary were disputed.",
+                "result": "Direct KPI4 authorization mechanism; Alex 85%, Reece 15%; fifth place is sensitivity-dependent."
+            },
+            "rationale": "Had high potential reach through verified authorization consumers, with 85% of initiative impact credited to Alex rather than awarding every collaborator the full score.",
+            "graph_paths": [
+                {
+                    "nodes": [
+                        "RBAC rule resolver",
+                        "access-control consumers",
+                        "protected product APIs",
+                        "authorized customer workload",
+                        "KPI 4"
+                    ],
+                    "edge_types": [
+                        "runtime call",
+                        "permission check",
+                        "registered endpoint",
+                        "curated KPI"
+                    ],
+                    "unresolved_edges": [
+                        "tenant rule population",
+                        "observed authorization outcome"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "leaked-credential-revocation",
+            "title": "Leaked-credential self-revocation",
+            "objective": "Let public reports safely identify and atomically revoke supported leaked personal, project, and OAuth credentials plus paired sessions.",
+            "commit_matchers": [
+                {
+                    "subject_regex": "\\(#(?:81587|81631)\\)$",
+                    "expected_count": 2
+                }
+            ],
+            "contributions": [
+                {
+                    "person_id": "tom-piccirello",
+                    "role": "sole implementation owner",
+                    "contribution_summary": "Owned the endpoint, typed detection, throttle, atomic revocation, paired-session handling, notifications, and regression tests.",
+                    "contribution_share": 1.0,
+                    "owned_prs": [
+                        81587,
+                        81631
+                    ]
+                }
+            ],
+            "contributor_roles": [
+                "public revocation endpoint",
+                "credential models",
+                "security regression tests"
+            ],
+            "product_area": "Security and credentials",
+            "component_ids": [
+                "leaked-key-endpoint",
+                "credential-revocation"
+            ],
+            "workload_ids": [
+                "public-key-report",
+                "credential-authentication"
+            ],
+            "behavioral_predicate": "A reporter or GitHub scanner submits the exact supported leaked credential within the endpoint throttle.",
+            "breadth_scope": "Shared authentication boundary covering several credential types.",
+            "breadth_basis": "Typed lookup and atomic model revocation paths.",
+            "affected_components": [
+                "personal API keys",
+                "project secret keys",
+                "OAuth tokens",
+                "refresh sessions"
+            ],
+            "affected_products": [
+                "shared API",
+                "OAuth integrations"
+            ],
+            "unresolved_exposure": "report volume, valid leaks, and compromises prevented are unknown",
+            "kpi_relationship": "direct",
+            "kpi_id": "kpi_health",
+            "kpi_hypothesis": "Healthy customer workload rate",
+            "causal_chain": [
+                "leaked credential report",
+                "typed lookup and atomic revoke",
+                "subsequent authentication rejected",
+                "trusted workload"
+            ],
+            "outcome_depth_basis": "For an eligible leak, revocation removes a severe security failure rather than bounded friction.",
+            "dimensions": {
+                "directness": 3,
+                "breadth": 2,
+                "depth": 3,
+                "durability": 3
+            },
+            "technical_delivery_context": "Public fail-safe endpoint with rate limiting, exact matching, atomic revocation, and broad regression tests.",
+            "evidence_grade": "D",
+            "judgment_confidence": "high",
+            "reviewer_agreement": "adjudicated_directness",
+            "uncertainties": [
+                "No observed leaked-key reports or compromise comparison.",
+                "Only supported credential formats meeting the predicate benefit."
+            ],
+            "correlated_initiative_ids": [],
+            "delivery_state": "shipped",
+            "measurement_state": "awaiting_maturation",
+            "reviewer_outputs": [
+                {"model":"gpt-5.6-luna","dimensions":{"directness":1,"breadth":2,"depth":3,"durability":3},"grade":"D","confidence":"high"},
+                {"model":"gpt-5.6-terra","dimensions":{"directness":1,"breadth":2,"depth":3,"durability":3},"grade":"D","confidence":"high"},
+                {
+                    "model": "gpt-5.6-sol",
+                    "dimensions": {
+                        "directness": 3,
+                        "breadth": 2,
+                        "depth": 3,
+                        "durability": 3
+                    },
+                    "grade": "D",
+                    "confidence": "high"
+                }
+            ],
+            "escalation_result": {
+                "model": "gpt-5.6-sol",
+                "reason": "KPI directness differed by two points.",
+                "result": "Direct workload trust mechanism for eligible credentials; exposure remains unknown."
+            },
+            "rationale": "Had high potential reach at a shared authentication boundary by turning a supported public leak report into durable revocation.",
+            "graph_paths": [
+                {
+                    "nodes": [
+                        "public report endpoint",
+                        "credential lookup",
+                        "atomic revoke",
+                        "authentication rejection",
+                        "KPI 4"
+                    ],
+                    "edge_types": [
+                        "registered route",
+                        "dataflow",
+                        "model write",
+                        "runtime authentication",
+                        "curated KPI"
+                    ],
+                    "unresolved_edges": [
+                        "report exposure",
+                        "prevented compromise"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "warehouse-cdc-correctness",
+            "title": "Warehouse CDC correctness and recovery",
+            "objective": "Keep CDC/xmin extraction correct and recoverable through ordering, delete enrichment, resnapshot, slot loss, redelivery, and buffering.",
+            "commit_matchers": [
+                {
+                    "subject_regex": "\\(#(?:63133|64713|64719|64725|65458|65585|65589|65594|65903|65905|65908|66202|69049|71560|72435|74877|82568|82696|85687|63748|64122|64938|66781|69097|72142|76012|78583|83455)\\)$",
+                    "expected_count": 28
+                }
+            ],
+            "contributions": [
+                {
+                    "person_id": "daniel-rc",
+                    "role": "CDC correctness lead",
+                    "contribution_summary": "Owned extraction ordering, slot/resnapshot recovery, delete/update enrichment, and most CDC workflow behavior.",
+                    "contribution_share": 0.65,
+                    "owned_prs": [
+                        63133,
+                        64713,
+                        64719,
+                        64725,
+                        65458,
+                        65585,
+                        65589,
+                        65594,
+                        65903,
+                        65905,
+                        65908,
+                        66202,
+                        69049,
+                        71560,
+                        72435,
+                        74877,
+                        82568,
+                        82696,
+                        85687
+                    ]
+                },
+                {
+                    "person_id": "tom-owers",
+                    "role": "recovery-path contributor",
+                    "contribution_summary": "Owned complementary sync/retry/recovery behavior in the same delivered CDC chain.",
+                    "contribution_share": 0.35,
+                    "owned_prs": [
+                        63748,
+                        64122,
+                        64938,
+                        66781,
+                        69097,
+                        72142,
+                        76012,
+                        78583,
+                        83455
+                    ]
+                }
+            ],
+            "contributor_roles": [
+                "CDC extraction",
+                "slot and resnapshot recovery",
+                "buffer/import recovery"
+            ],
+            "product_area": "Data warehouse",
+            "component_ids": [
+                "cdc-extractor",
+                "cdc-buffer",
+                "warehouse-importer"
+            ],
+            "workload_ids": [
+                "postgres-cdc",
+                "xmin-sync",
+                "warehouse-table-write"
+            ],
+            "behavioral_predicate": "Postgres CDC/xmin extraction, resnapshot, lost-slot recovery, redelivery, update, or delete enrichment executes.",
+            "breadth_scope": "Several verified correctness/recovery workflows inside one warehouse product family.",
+            "breadth_basis": "Temporal/extractor dataflow from source WAL/table to queryable warehouse table.",
+            "affected_components": [
+                "CDC extractor",
+                "replication slots",
+                "buffering",
+                "delete enrichment",
+                "warehouse writer"
+            ],
+            "affected_products": [
+                "data warehouse"
+            ],
+            "unresolved_exposure": "teams using affected sync methods, freshness, and avoided data errors are unknown",
+            "kpi_relationship": "direct",
+            "kpi_id": "kpi_health",
+            "kpi_hypothesis": "Healthy customer workload rate",
+            "causal_chain": [
+                "source WAL or table",
+                "CDC extraction/recovery",
+                "ordered enriched warehouse write",
+                "correct customer query data"
+            ],
+            "outcome_depth_basis": "Eligible failures can silently stale, delete, or misorder critical customer data.",
+            "dimensions": {
+                "directness": 3,
+                "breadth": 2,
+                "depth": 3,
+                "durability": 3
+            },
+            "technical_delivery_context": "One correlated CDC reliability program across extractors, durable workflows, buffering, and recovery.",
+            "evidence_grade": "D",
+            "judgment_confidence": "medium",
+            "reviewer_agreement": "adjudicated_share_and_grouping",
+            "uncertainties": [
+                "No source-level freshness or tenant error telemetry.",
+                "Git cannot distinguish unavailable coordination work."
+            ],
+            "correlated_initiative_ids": [],
+            "delivery_state": "shipped",
+            "measurement_state": "potential",
+            "reviewer_outputs": [
+                {"model":"gpt-5.6-luna","dimensions":{"directness":2,"breadth":2,"depth":3,"durability":3},"grade":"D","confidence":"high"},
+                {"model":"gpt-5.6-terra","dimensions":{"directness":2,"breadth":1,"depth":3,"durability":2},"grade":"D","confidence":"high"},
+                {
+                    "model": "gpt-5.6-sol",
+                    "dimensions": {
+                        "directness": 3,
+                        "breadth": 2,
+                        "depth": 3,
+                        "durability": 3
+                    },
+                    "grade": "D",
+                    "confidence": "medium"
+                }
+            ],
+            "escalation_result": {
+                "model": "gpt-5.6-sol",
+                "reason": "Breadth, directness, grouping, and contribution shares were disputed.",
+                "result": "One CDC program, Daniel 65% and Tom 35%; separate import-recovery nomination merged here."
+            },
+            "rationale": "Had high potential reach for organizations using affected warehouse sync paths; the initiative protects correctness but does not prove an observed freshness gain.",
+            "graph_paths": [
+                {
+                    "nodes": [
+                        "source WAL/table",
+                        "extractor/slot/buffer",
+                        "warehouse table write",
+                        "warehouse query",
+                        "KPI 4"
+                    ],
+                    "edge_types": [
+                        "dataflow",
+                        "Temporal workflow",
+                        "object-store edge",
+                        "table access",
+                        "curated KPI"
+                    ],
+                    "unresolved_edges": [
+                        "tenant exposure",
+                        "observed freshness/correctness"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "large-result-query-cache",
+            "title": "Large-result query-cache storage",
+            "objective": "Keep shared query results cacheable when compressed payloads exceed Redis-friendly sizes by storing an S3 pointer with safe fallback.",
+            "commit_matchers": [
+                {
+                    "subject_regex": "\\(#(?:82910|72777|73425|82393|60912|61363)\\)$",
+                    "expected_count": 6
+                }
+            ],
+            "contributions": [
+                {
+                    "person_id": "sandy-spicer",
+                    "role": "storage mechanism lead",
+                    "contribution_summary": "Owned the S3-pointer format, rollout behavior, bounded uploads, reads/fallback, metrics, and storage tests.",
+                    "contribution_share": 0.7,
+                    "owned_prs": [
+                        82910
+                    ]
+                },
+                {
+                    "person_id": "andy-zhao",
+                    "role": "size/failure foundation",
+                    "contribution_summary": "Owned earlier cache-size and failure behavior used by the mechanism.",
+                    "contribution_share": 0.2,
+                    "owned_prs": [
+                        72777,
+                        73425,
+                        82393
+                    ]
+                },
+                {
+                    "person_id": "paul-dambra",
+                    "role": "shared client foundation",
+                    "contribution_summary": "Owned consolidated process-wide Redis discovery/client work used by the cache facade.",
+                    "contribution_share": 0.1,
+                    "owned_prs": [
+                        60912,
+                        61363
+                    ]
+                }
+            ],
+            "contributor_roles": [
+                "S3 pointer storage",
+                "cache-size/failure handling",
+                "Redis client foundation"
+            ],
+            "product_area": "Query platform",
+            "component_ids": [
+                "query-cache",
+                "redis-cache",
+                "object-storage"
+            ],
+            "workload_ids": [
+                "query-result-cache-read",
+                "query-result-cache-write"
+            ],
+            "behavioral_predicate": "A compressed result meets the configured large-result threshold and rollout is shadow/on, or a reader encounters an existing S3 pointer.",
+            "breadth_scope": "Shared query facade with verified product analytics, web analytics, and recurring/reminder consumers.",
+            "breadth_basis": "Runtime cache facade consumers and pointer dataflow, not dependency count.",
+            "affected_components": [
+                "query cache facade",
+                "Redis entries",
+                "S3 result storage"
+            ],
+            "affected_products": [
+                "product analytics",
+                "web analytics",
+                "recurring insights",
+                "reminders"
+            ],
+            "unresolved_exposure": "rollout enrollment, qualifying result sizes, latency, cache hits, and query completion changes are unknown",
+            "kpi_relationship": "direct",
+            "kpi_id": "kpi_health",
+            "kpi_hypothesis": "Healthy customer workload rate",
+            "causal_chain": [
+                "large query result",
+                "Redis inline or S3 pointer write",
+                "cache read/fallback",
+                "completed product query"
+            ],
+            "outcome_depth_basis": "Prevents meaningful query completion/reliability failures for qualifying results without claiming every query benefits.",
+            "dimensions": {
+                "directness": 3,
+                "breadth": 3,
+                "depth": 2,
+                "durability": 3
+            },
+            "technical_delivery_context": "Backwards-compatible pointer storage with feature rollout, bounded async behavior, metrics, and extensive tests.",
+            "evidence_grade": "D",
+            "judgment_confidence": "medium",
+            "reviewer_agreement": "adjudicated_share_and_directness",
+            "uncertainties": [
+                "The threshold and rollout sharply narrow exposure.",
+                "No latency or completion telemetry.",
+                "Shares reflect visible code only."
+            ],
+            "correlated_initiative_ids": [],
+            "delivery_state": "shipped",
+            "measurement_state": "awaiting_maturation",
+            "reviewer_outputs": [
+                {"model":"gpt-5.6-luna","dimensions":{"directness":3,"breadth":3,"depth":2,"durability":3},"grade":"D","confidence":"high"},
+                {"model":"gpt-5.6-terra","dimensions":{"directness":1,"breadth":2,"depth":2,"durability":3},"grade":"D","confidence":"high"},
+                {
+                    "model": "gpt-5.6-sol",
+                    "dimensions": {
+                        "directness": 3,
+                        "breadth": 3,
+                        "depth": 2,
+                        "durability": 3
+                    },
+                    "grade": "D",
+                    "confidence": "medium"
+                }
+            ],
+            "escalation_result": {
+                "model": "gpt-5.6-sol",
+                "reason": "Directness, breadth, and contribution shares were disputed.",
+                "result": "Sandy 70%, Andy 20%, Paul 10%; shared verified query consumers support breadth 3, predicate remains explicit."
+            },
+            "rationale": "Had high potential reach through the shared query facade for qualifying oversized results; 70% of impact is credited to Sandy\u2019s delivered storage mechanism.",
+            "graph_paths": [
+                {
+                    "nodes": [
+                        "query runner/cache facade",
+                        "Redis inline or S3 pointer",
+                        "cache read/recompute",
+                        "analytics/reminder consumers",
+                        "KPI 4"
+                    ],
+                    "edge_types": [
+                        "runtime call",
+                        "dataflow",
+                        "object-store pointer",
+                        "verified consumer",
+                        "curated KPI"
+                    ],
+                    "unresolved_edges": [
+                        "rollout exposure",
+                        "latency/completion outcome"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "scoped-token-boundary",
+            "title": "Scoped-token tenant boundary",
+            "objective": "Keep scoped personal, OAuth, and ID-JAG token paths inside their teams and organizations, including current/self and moved-project cases.",
+            "commit_ids": [
+                "989e88e0027cb67eb4d646c93c4029e6b78e82f8"
+            ],
+            "contributions": [
+                {
+                    "person_id": "yasen",
+                    "role": "sole implementation owner",
+                    "contribution_summary": "Owned shared authenticator scope helpers, queryset/current-object fixes, moved-project reconciliation, and cross-authenticator tests.",
+                    "contribution_share": 1.0,
+                    "owned_prs": [
+                        83205
+                    ]
+                }
+            ],
+            "contributor_roles": [
+                "authenticator scope helpers",
+                "project/team APIs",
+                "tenant-boundary tests"
+            ],
+            "product_area": "API tenant isolation",
+            "component_ids": [
+                "api-permissions",
+                "project-viewset",
+                "team-viewset"
+            ],
+            "workload_ids": [
+                "scoped-api-request",
+                "current-project-resolution"
+            ],
+            "behavioral_predicate": "A PAK, OAuth, or ID-JAG token has non-empty team/organization scope and uses an affected project/team/current/self path, including a moved project.",
+            "breadth_scope": "Shared control-plane tenant boundary across multiple authenticator types and project/team APIs.",
+            "breadth_basis": "Runtime permission/queryset/object-resolution paths.",
+            "affected_components": [
+                "project API",
+                "team API",
+                "data management API",
+                "token scope helpers"
+            ],
+            "affected_products": [
+                "shared API",
+                "OAuth",
+                "ID-JAG"
+            ],
+            "unresolved_exposure": "scoped token population, affected paths, and prevented cross-scope access are unknown",
+            "kpi_relationship": "direct",
+            "kpi_id": "kpi_health",
+            "kpi_hypothesis": "Healthy customer workload rate",
+            "causal_chain": [
+                "scoped token",
+                "authenticator scope helper",
+                "queryset/current-object restriction",
+                "tenant-correct API workload"
+            ],
+            "outcome_depth_basis": "An eligible failure crosses a critical tenant authorization boundary.",
+            "dimensions": {
+                "directness": 3,
+                "breadth": 2,
+                "depth": 3,
+                "durability": 2
+            },
+            "technical_delivery_context": "Focused control-plane correction spanning PAK, OAuth, and ID-JAG with regression coverage.",
+            "evidence_grade": "D",
+            "judgment_confidence": "high",
+            "reviewer_agreement": "adjudicated_directness_and_boundary",
+            "uncertainties": [
+                "Very recent work is awaiting maturation.",
+                "No token exposure or observed authorization outcome."
+            ],
+            "correlated_initiative_ids": [],
+            "delivery_state": "shipped",
+            "measurement_state": "awaiting_maturation",
+            "reviewer_outputs": [
+                {"model":"gpt-5.6-luna","dimensions":{"directness":1,"breadth":3,"depth":3,"durability":3},"grade":"D","confidence":"high"},
+                {"model":"gpt-5.6-terra","dimensions":{"directness":1,"breadth":3,"depth":3,"durability":3},"grade":"D","confidence":"high"},
+                {
+                    "model": "gpt-5.6-sol",
+                    "dimensions": {
+                        "directness": 3,
+                        "breadth": 2,
+                        "depth": 3,
+                        "durability": 2
+                    },
+                    "grade": "D",
+                    "confidence": "high"
+                }
+            ],
+            "escalation_result": {
+                "model": "gpt-5.6-sol",
+                "reason": "Directness and top-five boundary required adjudication.",
+                "result": "Direct KPI4 tenant-correctness mechanism; breadth 2 due shared control plane rather than proven multi-product dataflow."
+            },
+            "rationale": "Had high potential reach through scoped API authorization, with a severe outcome for eligible boundary failures and unknown runtime exposure.",
+            "graph_paths": [
+                {
+                    "nodes": [
+                        "PAK/OAuth/ID-JAG authenticator",
+                        "scope helpers",
+                        "project/team queryset or current object",
+                        "control-plane API",
+                        "KPI 4"
+                    ],
+                    "edge_types": [
+                        "runtime authentication",
+                        "permission check",
+                        "query filter",
+                        "registered endpoint",
+                        "curated KPI"
+                    ],
+                    "unresolved_edges": [
+                        "token exposure",
+                        "observed denial/cross-scope outcome"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "shared-204-205",
+            "title": "Shared 204/205 API parsing",
+            "objective": "Resolve successful empty-body responses before the browser attempts to read a body that is not there.",
+            "commit_ids": [
+                "75193ee182145ca6894255cfa58dd4a69c1e8c53"
+            ],
+            "contributions": [
+                {
+                    "person_id": "carlos-marchal",
+                    "role": "sole human implementation owner",
+                    "contribution_summary": "Owned the shared response predicate and regression test; bot/model co-authors receive no human credit.",
+                    "contribution_share": 1.0,
+                    "owned_prs": [
+                        82511
+                    ]
+                }
+            ],
+            "contributor_roles": [
+                "shared API helper",
+                "frontend regression test"
+            ],
+            "product_area": "Shared frontend",
+            "component_ids": [
+                "frontend-api-client"
+            ],
+            "workload_ids": [
+                "frontend-api-response-parse"
+            ],
+            "behavioral_predicate": "A shared frontend API caller receives HTTP 204, HTTP 205, or a null body.",
+            "breadth_scope": "Verified shared helper callers across many product surfaces, bounded by a narrow response predicate.",
+            "breadth_basis": "Typed imports plus the actual shared runtime response path; importer count is not user reach.",
+            "affected_components": [
+                "frontend API client"
+            ],
+            "affected_products": [
+                "shared web app",
+                "multiple product surfaces"
+            ],
+            "unresolved_exposure": "endpoints returning eligible response shapes, browser mix, requests, and failures prevented are unknown",
+            "kpi_relationship": "direct",
+            "kpi_id": "kpi_health",
+            "kpi_hypothesis": "Healthy customer workload rate",
+            "causal_chain": [
+                "successful empty response",
+                "shared API response predicate",
+                "skip empty-body read",
+                "successful frontend mutation"
+            ],
+            "outcome_depth_basis": "Prevents meaningful completion failures for eligible interactions; the predicate prevents assuming every caller benefits.",
+            "dimensions": {
+                "directness": 3,
+                "breadth": 3,
+                "depth": 2,
+                "durability": 2
+            },
+            "technical_delivery_context": "A concise shared behavior correction with an exact regression test; size and difficulty did not score.",
+            "evidence_grade": "D",
+            "judgment_confidence": "high",
+            "reviewer_agreement": "adjudicated_material_disagreement",
+            "uncertainties": [
+                "Static caller breadth is only an upper bound.",
+                "Runtime endpoint and browser exposure are unknown."
+            ],
+            "correlated_initiative_ids": [],
+            "delivery_state": "shipped",
+            "measurement_state": "awaiting_maturation",
+            "reviewer_outputs": [
+                {"model":"gpt-5.6-luna","dimensions":{"directness":3,"breadth":3,"depth":2,"durability":2},"grade":"D","confidence":"high"},
+                {"model":"gpt-5.6-terra","dimensions":{"directness":1,"breadth":1,"depth":1,"durability":2},"grade":"D","confidence":"high"},
+                {
+                    "model": "gpt-5.6-sol",
+                    "dimensions": {
+                        "directness": 3,
+                        "breadth": 3,
+                        "depth": 2,
+                        "durability": 2
+                    },
+                    "grade": "D",
+                    "confidence": "high"
+                }
+            ],
+            "escalation_result": {
+                "model": "gpt-5.6-sol",
+                "reason": "Reviewers differed by 45 initiative points and this candidate was at the top-five boundary.",
+                "result": "Direct KPI4 parsing mechanism and breadth 3 through verified shared callers; behavioral predicate remains explicit."
+            },
+            "rationale": "Had high potential reach through the verified shared API client while benefiting only the unknown subset of requests with empty successful responses.",
+            "graph_paths": [
+                {
+                    "nodes": [
+                        "frontend/src/lib/api.ts",
+                        "shared API callers",
+                        "product mutations",
+                        "successful eligible interaction",
+                        "KPI 4"
+                    ],
+                    "edge_types": [
+                        "runtime call",
+                        "typed import",
+                        "verified product consumer",
+                        "curated KPI"
+                    ],
+                    "unresolved_edges": [
+                        "eligible endpoint population",
+                        "browser exposure",
+                        "failure-rate outcome"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "flags-evaluation-lifecycle",
+            "title": "Feature-flag evaluation, cache, and lifecycle consistency",
+            "objective": "Keep cached flag definitions and durable evaluation records correct, repairable, and deletable across their lifecycle.",
+            "commit_matchers": [
+                {
+                    "subject_regex": "\\(#(?:60533|62817|64073|66209|67971|69053|72990|78070|80029|80994|81463|82056|82117|82119|82239|83382)\\)$",
+                    "expected_count": 16
+                }
+            ],
+            "contributions": [
+                {
+                    "person_id": "phil-haack",
+                    "role": "sole grouped initiative owner",
+                    "contribution_summary": "Owned the correlated cache verification/repair, evaluation-table, schema, and deletion-lifecycle work.",
+                    "contribution_share": 1.0,
+                    "owned_prs": [
+                        60533,
+                        62817,
+                        64073,
+                        66209,
+                        67971,
+                        69053,
+                        72990,
+                        78070,
+                        80029,
+                        80994,
+                        81463,
+                        82056,
+                        82117,
+                        82119,
+                        82239,
+                        83382
+                    ]
+                }
+            ],
+            "contributor_roles": [
+                "flag cache lifecycle",
+                "evaluation records",
+                "deletion coverage"
+            ],
+            "product_area": "Feature flags",
+            "component_ids": [
+                "flag-cache",
+                "flag-evaluations-table",
+                "flag-deletion"
+            ],
+            "workload_ids": [
+                "local-flag-evaluation",
+                "flag-evaluation-recording",
+                "data-deletion"
+            ],
+            "behavioral_predicate": "A flag definition is cached, evaluated, invalidated, repaired, recorded, or deleted through an affected path.",
+            "breadth_scope": "A shared flag-decision workload plus its evaluation and lifecycle paths.",
+            "breadth_basis": "Kafka/cache/table/delete runtime and dataflow evidence.",
+            "affected_components": [
+                "HyperCache",
+                "local evaluation",
+                "flag evaluations ClickHouse table",
+                "data deletion"
+            ],
+            "affected_products": [
+                "feature flags",
+                "experiments",
+                "shared flag consumers"
+            ],
+            "unresolved_exposure": "affected flag evaluations, teams, cache errors, and deletion runs are unknown",
+            "kpi_relationship": "direct",
+            "kpi_id": "kpi_health",
+            "kpi_hypothesis": "Healthy customer workload rate",
+            "causal_chain": [
+                "flag mutation/evaluation",
+                "cache builder or evaluation table",
+                "flag decision/lifecycle cleanup",
+                "healthy flag workload"
+            ],
+            "outcome_depth_basis": "Improves meaningful consistency and lifecycle reliability but evidence does not establish a severe blocker for each eligible unit.",
+            "dimensions": {
+                "directness": 3,
+                "breadth": 2,
+                "depth": 2,
+                "durability": 3
+            },
+            "technical_delivery_context": "Multiple correlated lifecycle stages are grouped once rather than counted as independent initiatives.",
+            "evidence_grade": "D",
+            "judgment_confidence": "medium",
+            "reviewer_agreement": "adjudicated_grouping_and_boundary",
+            "uncertainties": [
+                "Evaluation records are partly diagnostic.",
+                "Cache/evaluation exposure and outcome are unmeasured.",
+                "Fifth-place membership changes under some registered weights."
+            ],
+            "correlated_initiative_ids": [],
+            "delivery_state": "shipped",
+            "measurement_state": "potential",
+            "reviewer_outputs": [
+                {"model":"gpt-5.6-luna","dimensions":{"directness":2,"breadth":3,"depth":2,"durability":3},"grade":"D","confidence":"high"},
+                {"model":"gpt-5.6-terra","dimensions":{"directness":2,"breadth":2,"depth":2,"durability":3},"grade":"D","confidence":"high"},
+                {
+                    "model": "gpt-5.6-sol",
+                    "dimensions": {
+                        "directness": 3,
+                        "breadth": 2,
+                        "depth": 2,
+                        "durability": 3
+                    },
+                    "grade": "D",
+                    "confidence": "medium"
+                }
+            ],
+            "escalation_result": {
+                "model": "gpt-5.6-sol",
+                "reason": "Feature-chain grouping and fifth-place boundary were disputed.",
+                "result": "One correlated consistency/lifecycle initiative; boundary sensitivity must be disclosed."
+            },
+            "rationale": "Had high potential reach through a shared flag-decision workload, but is just outside the baseline top five and can enter under weight perturbation.",
+            "graph_paths": [
+                {
+                    "nodes": [
+                        "flag mutation/evaluation",
+                        "Kafka/cache builder/HyperCache",
+                        "evaluation table and cleanup",
+                        "flag decision workload",
+                        "KPI 4"
+                    ],
+                    "edge_types": [
+                        "runtime call",
+                        "queue/dataflow",
+                        "cache write/read",
+                        "table access",
+                        "curated KPI"
+                    ],
+                    "unresolved_edges": [
+                        "team exposure",
+                        "decision correctness outcome"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "capture-limiter-bounds",
+            "title": "Capture rate-limiter bounds",
+            "objective": "Bound high-cardinality global limiter work to enforceable keys and skip it when person processing is disabled.",
+            "commit_matchers": [
+                {
+                    "subject_regex": "\\(#(?:71408|71409|83013|83250)\\)$",
+                    "expected_count": 4
+                }
+            ],
+            "contributions": [
+                {
+                    "person_id": "eli-reisman",
+                    "role": "limiter bounds lead",
+                    "contribution_summary": "Owned dynamic thresholds and the bounded Redis/local pending-work mechanism with integration evidence.",
+                    "contribution_share": 0.75,
+                    "owned_prs": [
+                        71408,
+                        71409,
+                        83250
+                    ]
+                },
+                {
+                    "person_id": "pawel-ledwon",
+                    "role": "bypass optimization owner",
+                    "contribution_summary": "Owned the person-processing predicate that skips unnecessary global-limiter work.",
+                    "contribution_share": 0.25,
+                    "owned_prs": [
+                        83013
+                    ]
+                }
+            ],
+            "contributor_roles": [
+                "dynamic thresholds",
+                "bounded limiter state",
+                "predicate bypass"
+            ],
+            "product_area": "Event ingestion",
+            "component_ids": [
+                "rust-capture",
+                "global-rate-limiter",
+                "redis"
+            ],
+            "workload_ids": [
+                "event-capture",
+                "person-processing-admission"
+            ],
+            "behavioral_predicate": "The global limiter is enabled and capture traffic produces enforceable person-processing keys, especially under high cardinality.",
+            "breadth_scope": "One shared ingestion workload with capture v0/v1 admission paths.",
+            "breadth_basis": "Runtime request-to-Redis-to-Kafka admission flow.",
+            "affected_components": [
+                "Rust capture",
+                "Redis limiter",
+                "person processing"
+            ],
+            "affected_products": [
+                "shared ingestion",
+                "downstream event products"
+            ],
+            "unresolved_exposure": "eligible traffic, Redis work avoided, latency, and failure-rate changes are unknown",
+            "kpi_relationship": "direct",
+            "kpi_id": "kpi_health",
+            "kpi_hypothesis": "Healthy customer workload rate",
+            "causal_chain": [
+                "capture request",
+                "bounded limiter state and Redis work",
+                "admission/fail-open decision",
+                "event ingestion workload"
+            ],
+            "outcome_depth_basis": "Prevents meaningful shared-ingestion resource and completion failures under the predicate.",
+            "dimensions": {
+                "directness": 3,
+                "breadth": 2,
+                "depth": 2,
+                "durability": 3
+            },
+            "technical_delivery_context": "Bounded queues/commands, safe threshold floor, metrics, benchmarks, and integration tests.",
+            "evidence_grade": "D",
+            "judgment_confidence": "high",
+            "reviewer_agreement": "adjudicated_directness_and_share",
+            "uncertainties": [
+                "No observed Redis/latency/failure outcome.",
+                "Contribution allocation excludes unavailable coordination."
+            ],
+            "correlated_initiative_ids": [],
+            "delivery_state": "shipped",
+            "measurement_state": "awaiting_maturation",
+            "reviewer_outputs": [
+                {"model":"gpt-5.6-luna","dimensions":{"directness":2,"breadth":3,"depth":3,"durability":2},"grade":"D","confidence":"high"},
+                {"model":"gpt-5.6-terra","dimensions":{"directness":1,"breadth":3,"depth":2,"durability":3},"grade":"D","confidence":"high"},
+                {
+                    "model": "gpt-5.6-sol",
+                    "dimensions": {
+                        "directness": 3,
+                        "breadth": 2,
+                        "depth": 2,
+                        "durability": 3
+                    },
+                    "grade": "D",
+                    "confidence": "high"
+                }
+            ],
+            "escalation_result": {
+                "model": "gpt-5.6-sol",
+                "reason": "Directness and contribution shares were disputed.",
+                "result": "Direct KPI4 mechanism for eligible capture traffic; Eli 75%, Pawe\u0142 25%."
+            },
+            "rationale": "Had high potential reach through shared event ingestion, but the high-cardinality/enabled predicate and missing telemetry bound the claim.",
+            "graph_paths": [
+                {
+                    "nodes": [
+                        "capture v0/v1",
+                        "global limiter",
+                        "Redis admission state",
+                        "Kafka/person processing",
+                        "KPI 4"
+                    ],
+                    "edge_types": [
+                        "runtime call",
+                        "cache/dataflow",
+                        "admission decision",
+                        "queue producer",
+                        "curated KPI"
+                    ],
+                    "unresolved_edges": [
+                        "eligible traffic",
+                        "observed workload health"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "warehouse-source-catalog",
+            "title": "Warehouse source catalog expansion",
+            "objective": "Make more surviving, connectable external systems available through the warehouse source registry and setup/sync workflow.",
+            "commit_matchers": [
+                {
+                    "subject_regex": "\\(#(?:62475|63045|63540|63605|65791|69517|69588|71137|72378|72535|72669|73079|73236|73753|73757|73758|73764|73765|73782|73785|73796|78830|78831|78833|78838|78842|78858|78865)\\)$",
+                    "expected_count": 28
+                }
+            ],
+            "contributions": [
+                {
+                    "person_id": "tom-owers",
+                    "role": "catalog and implementation owner",
+                    "contribution_summary": "Owned the registered catalog backbone and representative surviving connectable source implementations.",
+                    "contribution_share": 1.0,
+                    "owned_prs": [
+                        62475,
+                        63045,
+                        63540,
+                        63605,
+                        65791,
+                        69517,
+                        69588,
+                        71137,
+                        72378,
+                        72535,
+                        72669,
+                        73079,
+                        73236,
+                        73753,
+                        73757,
+                        73758,
+                        73764,
+                        73765,
+                        73782,
+                        73785,
+                        73796,
+                        78830,
+                        78831,
+                        78833,
+                        78838,
+                        78842,
+                        78858,
+                        78865
+                    ]
+                }
+            ],
+            "contributor_roles": [
+                "source registry",
+                "source setup",
+                "connector implementations"
+            ],
+            "product_area": "Data warehouse",
+            "component_ids": [
+                "source-catalog",
+                "source-registry",
+                "source-implementations"
+            ],
+            "workload_ids": [
+                "source-setup",
+                "source-sync"
+            ],
+            "behavioral_predicate": "A user selects a surviving connectable source and completes its setup and a successful sync.",
+            "breadth_scope": "Several workflows inside the warehouse family; unimplemented/coming-soon tiles receive no runtime credit.",
+            "breadth_basis": "Registry, setup, and importer runtime evidence for representative implemented sources.",
+            "affected_components": [
+                "source catalog",
+                "source setup",
+                "importers"
+            ],
+            "affected_products": [
+                "data warehouse"
+            ],
+            "unresolved_exposure": "source adoption, successful syncs, table use, and cross-product context are unknown",
+            "kpi_relationship": "enabling",
+            "kpi_id": "kpi_context",
+            "kpi_hypothesis": "Multi-product context organizations",
+            "causal_chain": [
+                "connectable source",
+                "configuration and sync",
+                "queryable external table",
+                "potential cross-product context"
+            ],
+            "outcome_depth_basis": "Creates useful context capability, but no evidence establishes meaningful use or a blocker removed for an affected organization.",
+            "dimensions": {
+                "directness": 1,
+                "breadth": 2,
+                "depth": 2,
+                "durability": 2
+            },
+            "technical_delivery_context": "A broad catalog rollout is scored once; connector/commit count does not increase the impact score.",
+            "evidence_grade": "D",
+            "judgment_confidence": "medium",
+            "reviewer_agreement": "adjudicated_directness_and_grouping",
+            "uncertainties": [
+                "Connector availability is not adoption.",
+                "Coming-soon scaffolds do not count as affected runtime.",
+                "Cross-product use is unmeasured."
+            ],
+            "correlated_initiative_ids": [],
+            "delivery_state": "shipped",
+            "measurement_state": "potential",
+            "reviewer_outputs": [
+                {"model":"gpt-5.6-luna","dimensions":{"directness":2,"breadth":2,"depth":1,"durability":2},"grade":"D","confidence":"medium-high"},
+                {"model":"gpt-5.6-terra","dimensions":{"directness":3,"breadth":1,"depth":2,"durability":2},"grade":"D","confidence":"high"},
+                {
+                    "model": "gpt-5.6-sol",
+                    "dimensions": {
+                        "directness": 1,
+                        "breadth": 2,
+                        "depth": 2,
+                        "durability": 2
+                    },
+                    "grade": "D",
+                    "confidence": "medium"
+                }
+            ],
+            "escalation_result": {
+                "model": "gpt-5.6-sol",
+                "reason": "Directness, breadth, and grouping differed materially.",
+                "result": "One catalog initiative; enabling KPI3 relationship and no volume credit."
+            },
+            "rationale": "Expanded potential warehouse context through verified connectable sources, without treating the number of connectors as customer reach or realized multi-product use.",
+            "graph_paths": [
+                {
+                    "nodes": [
+                        "source catalog/registry",
+                        "source configuration",
+                        "importer/sync",
+                        "warehouse table",
+                        "KPI 3"
+                    ],
+                    "edge_types": [
+                        "registration",
+                        "runtime call",
+                        "Temporal/dataflow",
+                        "table write",
+                        "curated KPI"
+                    ],
+                    "unresolved_edges": [
+                        "organization adoption",
+                        "downstream context use"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "replay-anonymizer",
+            "title": "Replay anonymizer replacement and library",
+            "objective": "Replace existing TypeScript scrubbers with reusable fail-closed Rust/Neon anonymization for ML mirror and offline consumers.",
+            "commit_matchers": [
+                {
+                    "subject_regex": "\\(#(?:67917|68858|68979|69220|71954|72562|73175|73862|82410)\\)$",
+                    "expected_count": 9
+                }
+            ],
+            "contributions": [
+                {
+                    "person_id": "robbie",
+                    "role": "sole grouped initiative owner",
+                    "contribution_summary": "Owned the replacement, parity/snapshot work, publishable library, URL behavior, concurrency, and offline-consumer path.",
+                    "contribution_share": 1.0,
+                    "owned_prs": [
+                        67917,
+                        68858,
+                        68979,
+                        69220,
+                        71954,
+                        72562,
+                        73175,
+                        73862,
+                        82410
+                    ]
+                }
+            ],
+            "contributor_roles": [
+                "Rust anonymizer",
+                "ML mirror integration",
+                "offline library"
+            ],
+            "product_area": "Session replay",
+            "component_ids": [
+                "replay-anonymizer",
+                "ml-mirror",
+                "image-scrub"
+            ],
+            "workload_ids": [
+                "offline-replay-anonymization"
+            ],
+            "behavioral_predicate": "A recording is routed through ML mirror or an offline consumer using the anonymizer library.",
+            "breadth_scope": "One bounded replay/offline workflow.",
+            "breadth_basis": "ML mirror runtime path and publishable library consumers.",
+            "affected_components": [
+                "ML mirror",
+                "Rust anonymizer",
+                "offline replay consumers"
+            ],
+            "affected_products": [
+                "session replay",
+                "offline AI/research workflows"
+            ],
+            "unresolved_exposure": "recordings routed, privacy failures avoided, throughput, and assisted outcomes are unknown",
+            "kpi_relationship": "enabling",
+            "kpi_id": "kpi_iteration",
+            "kpi_hypothesis": "Validated assisted-iteration outcomes",
+            "causal_chain": [
+                "recording routed to ML/offline path",
+                "fail-closed anonymization",
+                "scrubbed offline record",
+                "potential assisted analysis"
+            ],
+            "outcome_depth_basis": "Provides meaningful privacy/correctness infrastructure, but replaces an existing path and does not directly establish an assisted customer outcome.",
+            "dimensions": {
+                "directness": 1,
+                "breadth": 1,
+                "depth": 2,
+                "durability": 3
+            },
+            "technical_delivery_context": "Reusable Rust/Neon library with parity, snapshot, and integration evidence.",
+            "evidence_grade": "D",
+            "judgment_confidence": "medium",
+            "reviewer_agreement": "adjudicated_directness",
+            "uncertainties": [
+                "This replaced existing TypeScript scrubbers.",
+                "The surviving gain is infrastructure rather than observed customer outcome.",
+                "Offline exposure is unknown."
+            ],
+            "correlated_initiative_ids": [],
+            "delivery_state": "shipped",
+            "measurement_state": "potential",
+            "reviewer_outputs": [
+                {"model":"gpt-5.6-luna","dimensions":{"directness":1,"breadth":2,"depth":3,"durability":3},"grade":"D","confidence":"high"},
+                {"model":"gpt-5.6-terra","dimensions":{"directness":1,"breadth":1,"depth":3,"durability":3},"grade":"D","confidence":"high"},
+                {
+                    "model": "gpt-5.6-sol",
+                    "dimensions": {
+                        "directness": 1,
+                        "breadth": 1,
+                        "depth": 2,
+                        "durability": 3
+                    },
+                    "grade": "D",
+                    "confidence": "medium"
+                }
+            ],
+            "escalation_result": {
+                "model": "gpt-5.6-sol",
+                "reason": "KPI directness and breadth were disputed.",
+                "result": "Enabling KPI5 relationship in one bounded offline/replay workflow."
+            },
+            "rationale": "Created reusable anonymization infrastructure with a verified bounded path, but no evidence of a completed or validated assisted customer outcome.",
+            "graph_paths": [
+                {
+                    "nodes": [
+                        "replay ML mirror",
+                        "Rust/Neon anonymizer",
+                        "scrubbed offline record",
+                        "assisted analysis hypothesis",
+                        "KPI 5"
+                    ],
+                    "edge_types": [
+                        "queue/dataflow",
+                        "runtime call",
+                        "library consumer",
+                        "curated KPI"
+                    ],
+                    "unresolved_edges": [
+                        "recording exposure",
+                        "validated assisted outcome"
+                    ]
+                }
+            ]
+        }
+    ]
+}
